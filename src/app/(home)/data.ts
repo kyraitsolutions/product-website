@@ -1,6 +1,6 @@
 /**
  * Home page content. Change any text here; the page reads everything from this file.
- * `highlight` = the part of a title shown in the brand gradient (must appear in the title).
+ * `highlight` = the part of a title shown in the brand colour (must appear in the title).
  */
 import {
   AlertTriangle,
@@ -37,10 +37,9 @@ export const homeData = {
   },
 
   hero: {
-    badge: "AI-powered lead intelligence",
-    titleLead: "3X your revenue.",
-    title: "Convert up to 30% more leads automatically with AI chatbots",
-    highlight: "AI chatbots",
+    badge: "CRM for WhatsApp, Instagram and website leads",
+    title: "Capture, qualify and close leads from every chat",
+    highlight: "every chat",
     description:
       "Build intelligent chatbots that capture leads, qualify prospects and turn conversations into revenue — on your website, WhatsApp and Instagram, all from one CRM dashboard.",
     primaryCta: "Try Kyra for free",

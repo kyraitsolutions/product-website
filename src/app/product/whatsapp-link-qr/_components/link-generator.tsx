@@ -56,7 +56,7 @@ export function LinkGenerator() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr]">
-      <div className="rounded-[24px] border border-ky-border bg-ky-bg-surface p-6 shadow-ky-md sm:p-8">
+      <div className="rounded-ky-xl border border-ky-border bg-ky-bg-surface p-6 shadow-ky-md sm:p-8">
         <h2 className="font-ky-heading text-xl font-semibold text-ky-text">{form.title}</h2>
         <form onSubmit={generate} className="mt-6 space-y-5">
           <Field id="wa-phone" label={form.phoneLabel} hint={form.phoneHint} error={error} required>
@@ -112,7 +112,7 @@ export function LinkGenerator() {
 
       {/* Phone preview */}
       <div className="flex justify-center lg:sticky lg:top-24 lg:self-start">
-        <div className="w-full max-w-[340px] rounded-[40px] border-[10px] border-ky-bg-sidebar bg-ky-bg-sidebar shadow-ky-xl">
+        <div className="w-full max-w-[340px] rounded-ky-xl border-[10px] border-ky-bg-sidebar bg-ky-bg-sidebar shadow-ky-xl">
           <div className="overflow-hidden rounded-[30px] bg-[#efeae2] dark:bg-[#0b141a]">
             <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3 text-white dark:bg-[#202c33]">
               <span className="flex size-9 items-center justify-center rounded-full bg-white/20"><FaWhatsapp className="size-5" aria-hidden /></span>

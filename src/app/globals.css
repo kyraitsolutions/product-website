@@ -230,24 +230,10 @@
   }
   @media (min-width: 640px) { .ky-container { padding-inline: 2rem; } }
 
-  .ky-grid-bg {
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--ky-text) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--ky-text) 6%, transparent) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%);
-  }
-  .ky-text-gradient {
-    background: linear-gradient(100deg, var(--ky-brand-700), var(--ky-brand-500) 60%, #F59E0B);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .dark .ky-text-gradient {
-    background: linear-gradient(100deg, var(--ky-brand-400), var(--ky-brand-300) 60%, #FBBF24);
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
+  /* Highlighted words in headings: plain brand colour, no gradient. */
+  .ky-text-gradient { color: var(--ky-primary-text); }
+  /* Thin rule used to separate editorial sections. */
+  .ky-rule { border-top: 1px solid var(--ky-border); }
   .ky-no-scrollbar { scrollbar-width: none; }
   .ky-no-scrollbar::-webkit-scrollbar { display: none; }
 }

@@ -23,15 +23,11 @@ export function ProductPage({ data, href }: { data: ProductData; href: string })
     <>
       {/* Hero */}
       <section className="relative isolate overflow-hidden pb-16 pt-12 sm:pt-16 lg:pb-24">
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="ky-grid-bg absolute inset-0" />
-          <div className="absolute -right-40 top-0 h-[30rem] w-[40rem] rounded-full bg-ky-primary-subtle blur-3xl" />
-        </div>
         <div className="ky-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <Reveal><Eyebrow>{hero.badge}</Eyebrow></Reveal>
             <Reveal delay={0.08}>
-              <h1 className="mt-5 font-ky-heading text-4xl font-semibold leading-[1.1] tracking-tight text-ky-text sm:text-5xl">
+              <h1 className="mt-5 font-ky-heading text-[34px] font-semibold leading-[1.15] tracking-tight text-ky-text sm:text-[44px]">
                 <Highlight text={hero.title} highlight={hero.highlight} />
               </h1>
             </Reveal>
@@ -61,8 +57,7 @@ export function ProductPage({ data, href }: { data: ProductData; href: string })
             </Reveal>
           </div>
           <Reveal direction="left" delay={0.2} duration={0.8} className="relative">
-            <div aria-hidden className="absolute -inset-6 -z-10 rounded-[36px] bg-gradient-to-br from-ky-brand-300/35 via-transparent to-amber-200/30 blur-2xl" />
-            <div className="overflow-hidden rounded-[22px] border border-ky-border bg-ky-bg-surface p-2 shadow-ky-xl">
+            <div className="overflow-hidden rounded-ky-xl border border-ky-border bg-ky-bg-surface p-2 shadow-ky-xl">
               <ImageSlot image={hero.image} priority className="rounded-[16px]" />
             </div>
           </Reveal>
@@ -82,7 +77,7 @@ export function ProductPage({ data, href }: { data: ProductData; href: string })
           {steps.items.map(({ icon: Icon, title, description, image, cta: stepCta }, i) => (
             <div key={title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <Reveal direction={i % 2 ? "left" : "right"} className={cn(i % 2 && "lg:order-2")}>
-                <div className="overflow-hidden rounded-[22px] border border-ky-border bg-ky-bg-canvas p-2 shadow-ky-md">
+                <div className="overflow-hidden rounded-ky-xl border border-ky-border bg-ky-bg-canvas p-2 shadow-ky-md">
                   <ImageSlot image={image} className="rounded-[16px]" />
                 </div>
               </Reveal>

@@ -4,24 +4,19 @@ import { Stagger, StaggerItem } from "@/components/motion/reveal";
 
 export type StepItem = { icon: LucideIcon; title: string; subtitle?: string; description: string };
 
-/** Numbered steps joined by a line (a timeline on phones). */
+/** Numbered steps: a ruled row on wide screens, a list on phones. */
 export function Steps({ items }: { items: StepItem[] }) {
   return (
-    <Stagger gap={0.12} className="relative grid gap-6 lg:grid-cols-4 lg:gap-5">
-      <div aria-hidden className="absolute left-[23px] top-6 bottom-6 w-px bg-gradient-to-b from-ky-primary via-ky-primary-subtle-border to-transparent lg:left-6 lg:right-6 lg:top-[23px] lg:bottom-auto lg:h-px lg:w-auto lg:bg-gradient-to-r" />
+    <Stagger gap={0.1} className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
       {items.map(({ icon: Icon, title, subtitle, description }, i) => (
-        <StaggerItem key={title} className="relative flex gap-5 lg:flex-col lg:gap-0">
-          <span className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border-4 border-ky-bg-surface bg-ky-primary text-ky-primary-foreground shadow-[0_8px_20px_-8px_var(--ky-brand-700)]">
-            <Icon className="size-5" aria-hidden />
-          </span>
-          <div className="lg:mt-6">
-            <p className="font-ky-heading text-xs font-semibold uppercase tracking-wider text-ky-primary-text">
-              Step {String(i + 1).padStart(2, "0")}
-              {subtitle && <span className="text-ky-text-secondary"> · {subtitle}</span>}
-            </p>
-            <h3 className="mt-2 font-ky-heading text-lg font-semibold text-ky-text">{title}</h3>
-            <p className="mt-2 text-sm leading-6 text-ky-text-secondary">{description}</p>
+        <StaggerItem key={title} className="border-t-2 border-ky-border pb-8 pt-5 first:border-ky-primary">
+          <div className="flex items-center justify-between">
+            <span className="font-ky-heading text-sm font-semibold tabular-nums text-ky-primary-text">{String(i + 1).padStart(2, "0")}</span>
+            <Icon className="size-5 text-ky-text-secondary" aria-hidden />
           </div>
+          <h3 className="mt-4 font-ky-heading text-base font-semibold text-ky-text">{title}</h3>
+          {subtitle && <p className="mt-1 text-xs font-medium text-ky-text-secondary">{subtitle}</p>}
+          <p className="mt-2 text-sm leading-6 text-ky-text-secondary">{description}</p>
         </StaggerItem>
       ))}
     </Stagger>

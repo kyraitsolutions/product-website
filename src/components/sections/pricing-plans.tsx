@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -50,15 +50,15 @@ export function PricingPlans() {
             <StaggerItem
               key={plan.id}
               className={cn(
-                "relative flex flex-col rounded-[24px] border bg-ky-bg-surface p-7 transition-shadow duration-300 sm:p-8",
+                "relative flex flex-col rounded-ky-xl border bg-ky-bg-surface p-7 transition-shadow duration-300 sm:p-8",
                 plan.featured
-                  ? "border-ky-primary shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--ky-brand-700)_55%,transparent)] lg:-my-4 lg:py-12"
-                  : "border-ky-border hover:shadow-ky-md",
+                  ? "border-ky-primary ring-1 ring-ky-primary"
+                  : "border-ky-border",
               )}
             >
               {plan.featured && (
-                <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-ky-primary px-3 py-1 text-xs font-semibold text-ky-primary-foreground">
-                  <Sparkles className="size-3.5" aria-hidden /> Most popular
+                <span className="absolute -top-3 left-7 inline-flex items-center rounded-ky-sm bg-ky-primary px-2.5 py-1 text-xs font-semibold text-ky-primary-foreground sm:left-8">
+                  Most popular
                 </span>
               )}
               <h3 className="font-ky-heading text-lg font-semibold text-ky-text">{plan.name}</h3>

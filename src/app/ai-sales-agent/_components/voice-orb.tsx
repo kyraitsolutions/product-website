@@ -18,7 +18,7 @@ export function VoiceOrb() {
           style={{ scale: 0.55 + i * 0.15 }}
         />
       ))}
-      <div className="relative flex size-48 flex-col items-center justify-center gap-4 rounded-full bg-ky-bg-sidebar shadow-[0_30px_60px_-20px_var(--ky-brand-700)]">
+      <div className="relative flex size-48 flex-col items-center justify-center gap-4 rounded-full bg-ky-bg-sidebar shadow-ky-xl">
         <span className="flex size-12 items-center justify-center rounded-full bg-ky-primary text-white"><Phone className="size-5" /></span>
         <div className="flex h-8 items-center gap-1">
           {bars.map((h, i) => (

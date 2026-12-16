@@ -19,7 +19,7 @@ const BASE =
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-ky-primary text-ky-primary-foreground shadow-[0_8px_20px_-8px_color-mix(in_srgb,var(--ky-brand-700)_60%,transparent)] hover:bg-ky-primary-hover",
+    "bg-ky-primary text-ky-primary-foreground shadow-ky-xs hover:bg-ky-primary-hover",
   secondary:
     "border border-ky-border-strong bg-ky-bg-surface text-ky-text hover:bg-ky-bg-surface-sunken",
   ghost: "text-ky-text hover:bg-ky-bg-surface-sunken",

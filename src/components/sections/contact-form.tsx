@@ -55,7 +55,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="relative rounded-[24px] border border-ky-border bg-ky-bg-surface p-6 shadow-ky-md sm:p-8">
+    <div className="relative rounded-ky-xl border border-ky-border bg-ky-bg-surface p-6 shadow-ky-md sm:p-8">
       <AnimatePresence mode="wait" initial={false}>
         {status === "sent" ? (
           <motion.div

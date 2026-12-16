@@ -39,12 +39,11 @@ export function ImageSlot({ image, className, priority, sizes }: { image: ImageD
       aria-label={image.alt}
       style={{ aspectRatio: `${image.width} / ${image.height}` }}
       className={cn(
-        "relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden bg-gradient-to-br from-ky-primary-subtle via-ky-bg-surface-sunken to-ky-bg-surface text-center",
+        "relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden bg-ky-bg-surface-sunken text-center",
         className,
       )}
     >
-      <div aria-hidden className="ky-grid-bg absolute inset-0 opacity-60" />
-      <ImageIcon className="relative size-8 text-ky-primary-text/70" aria-hidden />
+      <ImageIcon className="relative size-8 text-ky-text-disabled" aria-hidden />
       <p className="relative max-w-[80%] text-sm font-medium text-ky-text-secondary">{image.alt}</p>
       {process.env.NODE_ENV !== "production" && (
         <code className="relative rounded bg-ky-bg-surface px-2 py-0.5 text-[11px] text-ky-text-secondary">public{image.src}</code>

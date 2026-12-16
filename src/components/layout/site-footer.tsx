@@ -9,7 +9,6 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden bg-ky-bg-sidebar text-slate-300">
-      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-ky-brand-700/15 blur-3xl" />
       <div className="ky-container relative grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr] lg:py-20">
         <div className="space-y-6">
           <Logo tone="light" />

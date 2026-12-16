@@ -38,7 +38,7 @@ export default function HomePage() {
       <Section tone="muted">
         <SectionHeading {...d.solution.heading} />
         <FeatureGrid items={d.solution.items} columns={4} className="mt-14" />
-        <Reveal className="mx-auto mt-10 max-w-4xl rounded-[24px] border border-ky-primary-subtle-border bg-ky-bg-surface p-7 sm:p-9">
+        <Reveal className="mx-auto mt-10 max-w-4xl rounded-ky-xl border border-ky-primary-subtle-border bg-ky-bg-surface p-7 sm:p-9">
           <h3 className="text-center font-ky-heading text-lg font-semibold text-ky-text">{d.solution.benefitsTitle}</h3>
           <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             {d.solution.benefits.map((b) => (

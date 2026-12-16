@@ -25,8 +25,8 @@ export default function TeamPage() {
               const src = `/images/team/${m.photo}.webp`;
               const hasPhoto = existsSync(path.join(process.cwd(), "public", src));
               return (
-                <StaggerItem key={m.name} className="group overflow-hidden rounded-[24px] border border-ky-border bg-ky-bg-surface">
-                  <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-ky-primary-subtle to-ky-bg-surface-sunken">
+                <StaggerItem key={m.name} className="group overflow-hidden rounded-ky-xl border border-ky-border bg-ky-bg-surface">
+                  <div className="relative aspect-square overflow-hidden bg-ky-bg-surface-sunken">
                     {hasPhoto ? (
                       <Image src={src} alt={m.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                     ) : (

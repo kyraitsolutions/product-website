@@ -108,7 +108,7 @@ export default async function JobPage({ params }: PageProps<"/careers/[jobId]">)
         </article>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <Reveal direction="left" className="rounded-[24px] border border-ky-border bg-ky-bg-surface p-6 shadow-ky-md">
+          <Reveal direction="left" className="rounded-ky-xl border border-ky-border bg-ky-bg-surface p-6 shadow-ky-md">
             <h2 className="font-ky-heading font-semibold text-ky-text">Job overview</h2>
             <dl className="mt-5 space-y-4 text-sm">
               {[

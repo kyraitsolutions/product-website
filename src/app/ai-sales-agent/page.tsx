@@ -16,12 +16,11 @@ export default function SalesAgentPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden pb-20 pt-12 sm:pt-16">
-        <div aria-hidden className="absolute inset-0 -z-10"><div className="ky-grid-bg absolute inset-0" /></div>
         <div className="ky-container grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <Reveal><Eyebrow>{d.hero.badge}</Eyebrow></Reveal>
             <Reveal delay={0.08}>
-              <h1 className="mt-5 font-ky-heading text-4xl font-semibold leading-[1.1] tracking-tight text-ky-text sm:text-5xl">
+              <h1 className="mt-5 font-ky-heading text-[34px] font-semibold leading-[1.15] tracking-tight text-ky-text sm:text-[44px]">
                 <Highlight text={d.hero.title} highlight={d.hero.highlight} />
               </h1>
             </Reveal>
@@ -56,10 +55,9 @@ export default function SalesAgentPage() {
 
       <section className="pb-24">
         <div className="ky-container">
-          <Reveal className="relative isolate overflow-hidden rounded-[28px] bg-ky-bg-sidebar px-6 py-14 text-center sm:px-12 sm:py-20">
-            <div aria-hidden className="absolute -left-24 -top-24 -z-10 size-96 rounded-full bg-ky-brand-700/40 blur-3xl" />
+          <Reveal className="relative isolate overflow-hidden rounded-ky-xl bg-ky-bg-sidebar px-6 py-14 text-center sm:px-12 sm:py-20">
             <span className="mx-auto flex size-14 items-center justify-center rounded-ky-lg bg-white/10 text-ky-brand-300"><Mail className="size-6" aria-hidden /></span>
-            <h2 className="mt-6 font-ky-heading text-[28px] font-semibold text-white sm:text-4xl">{d.waitlist.title}</h2>
+            <h2 className="mt-6 font-ky-heading text-[26px] font-semibold text-white sm:text-[32px]">{d.waitlist.title}</h2>
             <p className="mx-auto mt-3 max-w-xl text-slate-300">{d.waitlist.description}</p>
             <div className="mt-8 flex justify-center"><WaitlistForm interest="AI Sales Agent" tone="dark" /></div>
           </Reveal>

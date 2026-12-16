@@ -9,10 +9,6 @@ export default function NotFound() {
   const popular = productGroups.flatMap((g) => g.items).slice(0, 4);
   return (
     <section className="relative isolate overflow-hidden py-24 sm:py-32">
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="ky-grid-bg absolute inset-0" />
-        <div className="absolute left-1/2 top-10 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-ky-primary-subtle blur-3xl" />
-      </div>
       <div className="ky-container text-center">
         <Reveal>
           <p className="ky-text-gradient font-ky-heading text-8xl font-semibold tracking-tight sm:text-9xl">404</p>

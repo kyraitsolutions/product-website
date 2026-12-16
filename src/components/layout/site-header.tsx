@@ -191,7 +191,6 @@ function FeaturedTool() {
         href={tool.href}
         className="group relative flex flex-col justify-between overflow-hidden rounded-xl bg-ky-bg-sidebar p-4 text-white outline-none focus-visible:ring-2 focus-visible:ring-ky-ring"
       >
-        <span aria-hidden className="absolute -right-10 -top-10 size-36 rounded-full bg-ky-brand-700/40 blur-2xl transition-transform duration-500 group-hover:scale-125" />
         <span className="relative">
           <span className="inline-flex rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">Free tool</span>
           <Icon className="mt-4 size-6 text-ky-brand-300" aria-hidden />

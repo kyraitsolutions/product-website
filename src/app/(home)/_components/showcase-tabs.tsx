@@ -68,8 +68,7 @@ export function ShowcaseTabs({ tabs, images }: { tabs: Tab[]; images: ReactNode[
       </div>
 
       <div className="relative">
-        <div aria-hidden className="absolute -inset-6 -z-10 rounded-[36px] bg-gradient-to-br from-ky-brand-300/30 via-transparent to-ky-brand-600/20 blur-2xl" />
-        <div className="overflow-hidden rounded-[22px] border border-ky-border bg-ky-bg-surface p-2 shadow-ky-xl">
+        <div className="overflow-hidden rounded-ky-xl border border-ky-border bg-ky-bg-surface p-2 shadow-ky-xl">
           <AnimatePresence mode="wait">
             <motion.div
               key={tab.id}
