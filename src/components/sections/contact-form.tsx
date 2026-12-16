@@ -72,7 +72,7 @@ export function ContactForm() {
             >
               <CheckCircle2 className="size-8" aria-hidden />
             </motion.span>
-            <h3 className="mt-6 font-ky-heading text-xl font-semibold text-ky-text">Thanks — we&apos;ve got it</h3>
+            <h3 className="mt-6 font-ky-heading text-xl font-semibold text-ky-text">Thanks, we&apos;ve got it</h3>
             <p className="mt-2 max-w-sm text-sm leading-6 text-ky-text-secondary">{contact.responseTime}</p>
             <Button variant="secondary" className="mt-6" onClick={() => setStatus("idle")}>Send another message</Button>
           </motion.div>

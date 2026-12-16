@@ -6,7 +6,9 @@ import { FloatingContact } from "@/components/layout/floating-contact";
 import { Providers } from "@/components/layout/providers";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { brand, social } from "@/data/site";
+import { JsonLd } from "@/components/seo/json-ld";
+import { pricing } from "@/data/pricing";
+import { brand, contact, social } from "@/data/site";
 import { env } from "@/lib/env";
 import "./globals.css";
 
@@ -14,42 +16,47 @@ import "./globals.css";
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const title = "Kyra IT Solutions | AI CRM, WhatsApp Business API, AI Chatbots & Business Automation";
+const title = "Kyra: WhatsApp CRM, Website Chatbot & Lead Management";
 const description =
-  "Kyra is an AI-powered customer engagement platform: CRM, WhatsApp Business API, AI chatbots, unified inbox, lead management, WhatsApp & email marketing and analytics in one affordable dashboard.";
+  "A WhatsApp CRM for Indian businesses. Capture leads with website and WhatsApp chatbots, reply from one inbox and track every deal. Free plan, no card.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
-  title: { default: title, template: "%s | Kyra" },
+  title: { default: title, template: `%s | ${brand.name}` },
   description,
-  applicationName: brand.company,
-  authors: [{ name: brand.company }],
+  applicationName: brand.product,
+  authors: [{ name: brand.company, url: env.siteUrl }],
+  creator: brand.company,
+  publisher: brand.company,
+  category: "Business software",
+  // Search engines mostly ignore this tag; kept short and honest for the ones that read it.
   keywords: [
-    "AI CRM", "CRM software", "WhatsApp Business API", "WhatsApp chatbot", "AI chatbot", "Instagram chatbot",
-    "unified inbox", "lead management software", "sales automation", "marketing automation", "WhatsApp marketing",
-    "email marketing", "WhatsApp CRM", "CRM India", "omnichannel inbox", "pipeline management",
-    "Zoho CRM alternative", "HubSpot alternative", "AiSensy alternative", "WATI alternative", "Interakt alternative",
+    "WhatsApp CRM", "CRM software India", "WhatsApp Business API", "WhatsApp chatbot", "website chatbot",
+    "AI chatbot", "lead management software", "unified inbox", "WhatsApp marketing", "Instagram DM automation",
   ],
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true, "max-image-preview": "large" },
-  formatDetection: { telephone: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
     siteName: brand.company,
     url: "/",
-    title: "One AI platform for CRM, WhatsApp, chatbots & business automation",
-    description:
-      "Replace multiple software subscriptions with one AI-powered platform: CRM, WhatsApp Business API, AI chatbots, unified inbox, sales and marketing automation, and analytics.",
-    locale: "en_US",
+    title,
+    description,
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
     site: "@kyraitsolutions",
     creator: "@kyraitsolutions",
-    title: "Kyra IT Solutions | AI CRM & customer engagement platform",
-    description: "Manage CRM, WhatsApp, Instagram, AI chatbots, unified inbox, sales and marketing from one dashboard.",
+    title,
+    description,
   },
-  other: { "geo.region": "IN", "geo.country": "India" },
+  other: { "geo.region": "IN-UP", "geo.placename": "Noida" },
 };
 
 export const viewport: Viewport = {
@@ -59,33 +66,66 @@ export const viewport: Viewport = {
   ],
 };
 
+const prices = pricing.plans.flatMap((p) => [p.price.monthly, p.price.annually]);
+
+/** Site-wide structured data: who we are, the website, and the product with its price range. */
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${env.siteUrl}/#organization`,
     name: brand.company,
+    legalName: brand.legalName,
     url: env.siteUrl,
     logo: `${env.siteUrl}/icon.png`,
-    description: "AI-powered CRM, WhatsApp Business API, AI chatbots, unified inbox and business automation platform.",
+    email: contact.email,
+    telephone: contact.phone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Sector 62",
+      addressLocality: "Noida",
+      addressRegion: "Uttar Pradesh",
+      addressCountry: "IN",
+    },
+    contactPoint: [
+      { "@type": "ContactPoint", contactType: "sales", telephone: contact.phone, email: contact.email, areaServed: "IN", availableLanguage: ["en", "hi"] },
+    ],
     sameAs: social.map((s) => s.href),
   },
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${env.siteUrl}/#website`,
+    name: brand.product,
+    url: env.siteUrl,
+    inLanguage: "en-IN",
+    publisher: { "@id": `${env.siteUrl}/#organization` },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Kyra AI Platform",
+    name: brand.product,
     applicationCategory: "BusinessApplication",
+    applicationSubCategory: "CRM",
     operatingSystem: "Web",
     url: env.siteUrl,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-    publisher: { "@type": "Organization", name: brand.company },
+    description,
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "INR",
+      lowPrice: Math.min(...prices),
+      highPrice: Math.max(...prices),
+      offerCount: pricing.plans.length,
+    },
+    publisher: { "@id": `${env.siteUrl}/#organization` },
   },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${montserrat.variable} ${inter.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${montserrat.variable} ${inter.variable}`}>
       <body className="min-h-dvh overflow-x-clip">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <JsonLd data={jsonLd} />
         <a href="#main" className="sr-only z-[100] rounded-lg bg-ky-primary px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>

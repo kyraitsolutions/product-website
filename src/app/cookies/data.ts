@@ -65,6 +65,21 @@ export const data: LegalData = {
     },
 
     {
+      id: "cookies-we-use",
+      title: "Cookies and storage we use",
+      table: {
+        headers: ["Name or tool", "Set by", "Purpose", "How long"],
+        rows: [
+          ["Sign-in session", "Kyra", "Keeps you signed in to the dashboard", "Until you sign out, up to 30 days"],
+          ["theme", "Kyra", "Remembers light or dark mode (browser storage)", "Until you clear it"],
+          ["Chatbot visitor ID", "Kyra", "Links a website chat to the same visitor on return visits (browser storage)", "Until you clear it"],
+          ["_ga, _ga_*", "Google Analytics", "Counts visits and shows which pages are used, without identifying you", "Up to 2 years"],
+          ["_clck, _clsk, CLID", "Microsoft Clarity", "Shows how visitors use pages so we can fix problems", "Up to 1 year"],
+        ],
+      },
+    },
+
+    {
       id: "manage",
 
       title: "Managing Cookies",

@@ -7,22 +7,22 @@ const img = (name: string, alt: string) => productImage("email-marketing", name,
 
 export const data: ProductData = {
   seo: {
-    title: "Email Marketing — Campaigns & Automations",
-    description: "Design email campaigns, send to groups, automate follow-ups and protect deliverability — inside the same CRM as your leads.",
+    title: "Email Marketing Software with CRM",
+    description: "Design email campaigns, send to groups, automate follow-ups and protect deliverability, all inside the CRM that holds your leads.",
   },
   hero: {
     badge: "Campaigns, automations & newsletters",
     title: "Email marketing that lives next to your leads",
     highlight: "next to your leads",
     description:
-      "Build beautiful emails, send them to the right groups, automate follow-ups and see who opened and clicked — without another tool.",
+      "Build beautiful emails, send them to the right groups, automate follow-ups and see who opened and clicked, without paying for another tool.",
     points: ["Templates & drag-and-drop editor", "Groups and automations", "Deliverability tools built in"],
     image: img("hero", "Kyra email campaign editor and performance report"),
   },
   benefits: {
     heading: { title: "Why send email from Kyra", highlight: "from Kyra" },
     items: [
-      { icon: Users, title: "One list, no syncing", description: "Your CRM contacts are your email list — always up to date." },
+      { icon: Users, title: "One list, no syncing", description: "Your CRM contacts are your email list, so it is always current." },
       { icon: Workflow, title: "Automate the follow-up", description: "Send the right email when a lead signs up, changes stage or goes quiet." },
       { icon: ShieldCheck, title: "Land in the inbox", description: "Domain checks, suppression lists and unsubscribe handling keep your sender name healthy." },
     ],
@@ -38,7 +38,7 @@ export const data: ProductData = {
   },
   capabilities: {
     heading: { title: "Built-in email essentials" },
-    items: ["Template library", "Email signatures", "Contact groups", "Automations", "Scheduled sending", "Deliverability checks (SPF, DKIM)", "Suppression list", "Open & click tracking", "Pay per email — no monthly minimum"],
+    items: ["Template library", "Email signatures", "Contact groups", "Automations", "Scheduled sending", "Deliverability checks (SPF, DKIM)", "Suppression list", "Open & click tracking", "Pay per email, no monthly minimum"],
   },
-  cta: { title: "Send your next campaign from Kyra", description: "Email, WhatsApp and your leads — finally in one place." },
+  cta: { title: "Send your next campaign from Kyra", description: "Email, WhatsApp and your leads, in one place at last." },
 };

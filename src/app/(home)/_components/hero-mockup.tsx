@@ -13,7 +13,7 @@ const SCRIPT = [
   { from: "lead", text: "Hi! Do you offer packages for a 20-person team?" },
   { from: "bot", text: "Yes! What's your monthly budget and when would you like to start?" },
   { from: "lead", text: "Around ₹50k, ideally this month." },
-  { from: "bot", text: "Perfect — I've booked a call with our team for tomorrow at 11 am." },
+  { from: "bot", text: "Perfect, I've booked a call with our team for tomorrow at 11 am." },
 ] as const;
 
 const CHATS = [
@@ -147,7 +147,7 @@ export function HeroMockup() {
               <div className="flex items-center justify-between text-[11px] text-ky-text-secondary">
                 <span>Intent score</span>
                 <motion.span key={String(qualified)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-semibold text-ky-text">
-                  {qualified ? "92 / 100" : "—"}
+                  {qualified ? "92 / 100" : "Pending"}
                 </motion.span>
               </div>
               <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ky-bg-surface-sunken">

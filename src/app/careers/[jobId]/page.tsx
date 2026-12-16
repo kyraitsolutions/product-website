@@ -1,5 +1,7 @@
 import { ArrowLeft, Briefcase, Building2, CheckCircle2, Clock, MapPin, Send } from "lucide-react";
 import type { Metadata } from "next";
+
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/careers/[jobId]">
   const { jobId } = await params;
   const job = jobs.find((j) => j.id === jobId);
   if (!job) return {};
-  return { title: `${job.title} — Careers`, description: job.overview, alternates: { canonical: `/careers/${job.id}` } };
+  return pageMetadata({ title: `${job.title} | Careers`, description: job.overview, path: `/careers/${job.id}` });
 }
 
 export default async function JobPage({ params }: PageProps<"/careers/[jobId]">) {
@@ -26,7 +28,7 @@ export default async function JobPage({ params }: PageProps<"/careers/[jobId]">)
   const job = jobs.find((j) => j.id === jobId);
   if (!job) notFound();
 
-  const applyHref = `mailto:${contact.careersEmail}?subject=${encodeURIComponent(`Application — ${job.title}`)}`;
+  const applyHref = `mailto:${contact.careersEmail}?subject=${encodeURIComponent(`Application: ${job.title}`)}`;
   const lists = [
     { title: "Responsibilities", items: job.responsibilities },
     { title: "Requirements", items: job.requirements },

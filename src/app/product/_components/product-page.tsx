@@ -10,17 +10,29 @@ import { ImageSlot } from "@/components/sections/image-slot";
 import { Eyebrow, Section, SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
 import { productGroups } from "@/data/site";
-import { appLinks } from "@/lib/env";
+import { JsonLd } from "@/components/seo/json-ld";
+import { appLinks, env } from "@/lib/env";
+import { breadcrumbLd, faqLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import type { ProductData } from "./types";
 
 /** One layout for every product page; each page passes its own data.ts. */
 export function ProductPage({ data, href }: { data: ProductData; href: string }) {
   const { hero, benefits, steps, capabilities, faq, cta } = data;
-  const related = productGroups.flatMap((g) => g.items).filter((p) => p.href !== href).slice(0, 3);
+  const all = productGroups.flatMap((g) => g.items);
+  const related = all.filter((p) => p.href !== href).slice(0, 3);
+  const name = all.find((p) => p.href === href)?.title ?? data.seo.title;
+  const ld: object[] = [
+    breadcrumbLd(env.siteUrl, [
+      { name: "Home", path: "/" },
+      { name, path: href },
+    ]),
+  ];
+  if (faq?.length) ld.push(faqLd(faq));
 
   return (
     <>
+      <JsonLd data={ld} />
       {/* Hero */}
       <section className="relative isolate overflow-hidden pb-16 pt-12 sm:pt-16 lg:pb-24">
         <div className="ky-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">

@@ -9,9 +9,10 @@ import { ImageSlot } from "@/components/sections/image-slot";
 import { PageHero } from "@/components/sections/page-hero";
 import { Eyebrow, Section, SectionHeading } from "@/components/sections/section-heading";
 import { Stats } from "@/components/sections/stats";
+import { pageMetadata } from "@/lib/seo";
 import { aboutData as d } from "./data";
 
-export const metadata: Metadata = { title: d.seo.title, description: d.seo.description, alternates: { canonical: "/about" } };
+export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/about" });
 
 export default function AboutPage() {
   return (

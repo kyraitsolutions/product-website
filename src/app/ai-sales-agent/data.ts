@@ -2,7 +2,7 @@
 import { Bot, BrainCircuit, PhoneCall, PhoneIncoming, RefreshCcw, ShieldCheck, Sparkles, UserCheck, Workflow } from "lucide-react";
 
 export const salesAgentData = {
-  seo: { title: "AI Sales Agent — Coming Soon", description: "An AI voice agent that answers calls, qualifies leads, handles objections and books appointments — synced to your Kyra CRM." },
+  seo: { title: "AI Voice Sales Agent (Coming Soon)", description: "An AI voice agent that answers calls, qualifies leads, handles objections and books appointments, then saves everything to your Kyra CRM." },
   hero: {
     badge: "Coming soon",
     title: "An AI sales agent that answers calls, qualifies leads & books meetings",

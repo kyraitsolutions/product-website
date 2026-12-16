@@ -4,7 +4,7 @@
  * public/images/team/<photo>.webp (square, at least 600×600). Until a photo exists, initials show.
  */
 export const teamData = {
-  seo: { title: "Our team", description: "Meet the people building Kyra." },
+  seo: { title: "Our Team", description: "Meet the people in Noida who build, sell and support Kyra CRM, the WhatsApp CRM and chatbot platform for Indian businesses." },
   hero: { eyebrow: "Our team", title: "Meet the people behind Kyra", highlight: "behind Kyra", description: "Passionate people building products that businesses love." },
   members: [
     { name: "John Anderson", role: "Founder & CEO", photo: "john-anderson", linkedin: "", email: "" },

@@ -1,6 +1,9 @@
 import { CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/seo/json-ld";
+import { faqLd, pageMetadata } from "@/lib/seo";
+
 import { Reveal } from "@/components/motion/reveal";
 import { ContactSection } from "@/components/sections/contact-section";
 import { CtaBanner } from "@/components/sections/cta-banner";
@@ -18,14 +21,12 @@ import { ComparisonTable, WhyUsTable } from "./_components/tables";
 import { UseCases } from "./_components/use-cases";
 import { homeData as d } from "./data";
 
-export const metadata: Metadata = {
-  title: { absolute: d.seo.title },
-  description: d.seo.description,
-};
+export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/", absoluteTitle: true });
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={faqLd(d.faq.items)} />
       <Hero />
       <ChannelMarquee />
 

@@ -4,14 +4,9 @@ import { Highlight } from "./highlight";
 
 export type HeadingData = { eyebrow?: string; title: string; highlight?: string; description?: string };
 
-/** Small label above a heading: plain brand-coloured text with a short rule, no pill. */
+/** Small label above a heading: plain brand-coloured text. */
 export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <span className={cn("inline-flex items-center gap-2.5 text-[13px] font-semibold text-ky-primary-text", className)}>
-      <span aria-hidden className="h-px w-5 bg-current" />
-      {children}
-    </span>
-  );
+  return <span className={cn("inline-block text-[13px] font-semibold text-ky-primary-text", className)}>{children}</span>;
 }
 
 /**

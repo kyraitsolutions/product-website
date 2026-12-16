@@ -4,7 +4,7 @@ import { Code, DollarSign, Eye, Heart, Shield, Target, Users, Zap } from "lucide
 import type { ImageData } from "@/components/sections/image-slot";
 
 export const aboutData = {
-  seo: { title: "About Kyra", description: "Kyra builds an AI CRM that understands conversations, not just stores them." },
+  seo: { title: "About Kyra IT Solutions", description: "Kyra IT Solutions is a Noida-based team building a WhatsApp CRM and chatbot platform for Indian businesses. Read our story and how we work." },
   hero: {
     eyebrow: "About Kyra",
     title: "We're building the future of lead intelligence",
@@ -21,7 +21,7 @@ export const aboutData = {
     eyebrow: "Our story",
     title: "From frustration to a better CRM",
     paragraphs: [
-      "Every conversation with a customer holds valuable insight — what they need, what they can spend and when they want to buy. Yet most CRMs leave that insight buried in chat logs.",
+      "Every conversation with a customer tells you something useful: what they need, what they can spend and when they want to buy. Most CRMs leave that buried in chat logs.",
       "We started Kyra to close the gap between capturing a lead and understanding it: one platform where chatbots, WhatsApp, Instagram and email feed a CRM that qualifies leads for you.",
     ],
     image: { src: "/images/about/team.webp", alt: "The Kyra team working together in the office", width: 1280, height: 960 } satisfies ImageData,
@@ -30,23 +30,23 @@ export const aboutData = {
     {
       icon: Target,
       title: "Our mission",
-      description: "To eliminate the gap between lead capture and lead understanding. Every conversation contains valuable insights — and AI should help you unlock them instantly.",
+      description: "To close the gap between collecting a lead and understanding it. The answers are already in the chat, and software should bring them out for you.",
       points: ["Make lead qualification instant, not manual", "Turn chats into actionable intelligence", "Help sales teams focus on closing, not researching"],
     },
     {
       icon: Eye,
       title: "Our vision",
-      description: "A world where every business — from solo founders to enterprise teams — has intelligent lead management that was once only available to the biggest players.",
+      description: "Every business, from a one-person shop to a large sales team, should have lead management that used to be affordable only for big companies.",
       points: ["Democratise AI-powered sales intelligence", "Build tools that adapt to how you work", "A platform that scales with your growth"],
     },
   ],
   principles: {
-    heading: { eyebrow: "Our principles", title: "How we build products", description: "These principles guide every decision — from product features to customer support." },
+    heading: { eyebrow: "Our principles", title: "How we build products", description: "We use these to decide what to build and how we support customers." },
     items: [
       { icon: Zap, title: "Speed over perfection", description: "We ship fast and iterate on real feedback. Every feature should make you faster." },
       { icon: Shield, title: "Privacy by design", description: "Your data is yours. Security and privacy are core requirements, not afterthoughts." },
       { icon: DollarSign, title: "Transparent pricing", description: "No hidden fees, no surprise charges. You control AI usage and cost." },
-      { icon: Users, title: "Built for teams", description: "Collaboration is native, not bolted on — for teams of every size." },
+      { icon: Users, title: "Built for teams", description: "Sharing leads and chats is part of the product, not an add-on, whatever your team size." },
       { icon: Heart, title: "Customer-obsessed", description: "We talk to customers every day. Every request is read; every bug is investigated." },
       { icon: Code, title: "Developer-friendly", description: "Clean APIs, webhooks and integrations that just work." },
     ],

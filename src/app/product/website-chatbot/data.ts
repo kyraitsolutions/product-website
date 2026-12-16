@@ -8,14 +8,14 @@ const img = (name: string, alt: string) => productImage("website-chatbot", name,
 export const data: ProductData = {
   seo: {
     title: "No-code Website Chatbot Builder",
-    description: "Build a website chatbot with a drag-and-drop flow builder. Capture leads, qualify prospects and support customers 24×7 — no code.",
+    description: "Build a website chatbot with a drag-and-drop flow builder. Capture leads, qualify prospects and support customers around the clock, with no code.",
   },
   hero: {
     badge: "No-code website chatbot",
     title: "Build no-code website chatbots in minutes",
     highlight: "website chatbots",
     description:
-      "Build a smart website chatbot with a drag-and-drop flow builder. Capture leads, qualify prospects and support customers 24×7 — without writing a single line of code.",
+      "Build a smart website chatbot with a drag-and-drop flow builder. Capture leads, qualify prospects and answer customers around the clock, without writing any code.",
     points: ["Drag-and-drop flow builder", "Leads saved straight to your CRM", "One snippet to install"],
     image: img("hero", "Kyra website chatbot capturing a lead on a business website"),
   },
@@ -23,11 +23,11 @@ export const data: ProductData = {
     heading: {
       title: "Why build website chatbots with Kyra",
       highlight: "with Kyra",
-      description: "Stop losing leads to slow replies. Any team — not just developers — can automate support, qualify leads and drive sales around the clock.",
+      description: "Stop losing leads to slow replies. Anyone on your team can build it, not only developers, and it keeps qualifying leads after office hours.",
     },
     items: [
       { icon: MessageSquare, title: "Automate common questions", description: "Answer repeat visitor questions instantly and hand complex ones to your team." },
-      { icon: DollarSign, title: "Qualify leads automatically", description: "Ask about need, budget and timeline in a friendly chat — not a long form." },
+      { icon: DollarSign, title: "Qualify leads automatically", description: "Ask about need, budget and timeline in a short chat instead of a long form." },
       { icon: Clock, title: "Stay active 24×7", description: "Your chatbot replies at night and on weekends, so no visitor waits." },
     ],
   },
@@ -48,7 +48,7 @@ export const data: ProductData = {
   faq: [
     { question: "Do I need a developer to install it?", answer: "No. Copy one line of code into your website (or ask whoever manages it). It works with WordPress, Shopify, Wix, Webflow and custom sites." },
     { question: "Where do the leads go?", answer: "Straight into your Kyra Lead Centre with the full conversation, so your team can follow up right away." },
-    { question: "Can I use the same chatbot on WhatsApp?", answer: "Yes — Kyra's flow builder powers both website and WhatsApp chatbots." },
+    { question: "Can I use the same chatbot on WhatsApp?", answer: "Yes. The same flow builder runs both website and WhatsApp chatbots." },
   ],
-  cta: { title: "Ready to launch your website chatbot?", description: "Capture leads, qualify prospects and convert more visitors — on autopilot." },
+  cta: { title: "Ready to launch your website chatbot?", description: "Capture and qualify leads from your website while your team gets on with selling." },
 };

@@ -7,10 +7,11 @@ import { Highlight } from "@/components/sections/highlight";
 import { Eyebrow, Section, SectionHeading } from "@/components/sections/section-heading";
 import { Steps } from "@/components/sections/steps";
 import { WaitlistForm } from "@/components/sections/waitlist-form";
+import { pageMetadata } from "@/lib/seo";
 import { salesAgentData as d } from "./data";
 import { VoiceOrb } from "./_components/voice-orb";
 
-export const metadata: Metadata = { title: d.seo.title, description: d.seo.description, alternates: { canonical: "/ai-sales-agent" } };
+export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/ai-sales-agent" });
 
 export default function SalesAgentPage() {
   return (

@@ -1,5 +1,7 @@
 import { Activity, BadgeCheck, Bot, Bug, Database, FileText, HelpCircle, Lock, Mail, Server, ShieldCheck, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
+
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
@@ -8,11 +10,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { cn } from "@/lib/utils";
 import { data } from "./data";
 
-export const metadata: Metadata = {
-  title: "Trust & Security",
-  description: data.trustCenter.subtitle,
-  alternates: { canonical: "/trust-and-security" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Trust & Security", description: data.trustCenter.subtitle, path: "/trust-and-security" });
 
 const ICONS: Record<string, LucideIcon> = { ShieldCheck, Lock, Bot, BadgeCheck, FileText, Server, Database, HelpCircle, Bug, Activity };
 

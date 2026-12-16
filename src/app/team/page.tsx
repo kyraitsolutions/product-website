@@ -1,5 +1,7 @@
 import { ArrowRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
+
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { existsSync } from "node:fs";
@@ -12,7 +14,7 @@ import { Section } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
 import { teamData as d } from "./data";
 
-export const metadata: Metadata = { title: d.seo.title, description: d.seo.description, alternates: { canonical: "/team" } };
+export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/team" });
 
 export default function TeamPage() {
   return (

@@ -8,14 +8,14 @@ const img = (name: string, alt: string) => productImage("ai-chatbot", name, alt)
 export const data: ProductData = {
   seo: {
     title: "AI Website Chatbot Trained on Your Docs",
-    description: "Upload your PDFs, docs and FAQs — Kyra's AI chatbot learns your business and answers customers instantly, 24×7.",
+    description: "Upload your PDFs, docs and FAQs. Kyra's AI chatbot answers customer questions from them, any time of day.",
   },
   hero: {
     badge: "Powered by generative AI",
     title: "AI-powered smart chatbots trained on your docs",
     highlight: "smart chatbots",
     description:
-      "No flows. No scripts. Upload your PDFs, docs and knowledge files — Kyra's AI learns your business and resolves customer questions in seconds.",
+      "No flows and no scripts. Upload your PDFs, docs and help articles, and Kyra answers customer questions from them in seconds.",
     points: ["Trained on your own content", "Answers in real time", "Hands off to a human when needed"],
     image: img("hero", "Kyra AI chatbot answering a customer question from a knowledge base"),
   },
@@ -23,10 +23,10 @@ export const data: ProductData = {
     heading: {
       title: "Why build AI chatbots with Kyra",
       highlight: "AI chatbots",
-      description: "Skip the flow building. Feed Kyra your documents and let AI handle conversations — instant, accurate and on-brand.",
+      description: "Skip the flow building. Give Kyra your documents and it handles the common questions in your own tone.",
     },
     items: [
-      { icon: Brain, title: "Instant answers, zero flows", description: "AI reads your knowledge base and answers questions — no rules to write." },
+      { icon: Brain, title: "Instant answers, zero flows", description: "It reads your knowledge base and answers from it. There are no rules to write." },
       { icon: FileUp, title: "Upload & train in minutes", description: "Add PDFs, Word docs, FAQs or website pages. Kyra trains on them automatically." },
       { icon: Zap, title: "Fewer tickets for your team", description: "AI understands intent and context, and hands off only when a person is really needed." },
     ],

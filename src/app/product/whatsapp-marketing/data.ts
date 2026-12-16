@@ -7,7 +7,7 @@ const img = (name: string, alt: string) => productImage("whatsapp-marketing", na
 
 export const data: ProductData = {
   seo: {
-    title: "WhatsApp Marketing — Broadcast Campaigns",
+    title: "WhatsApp Marketing & Broadcast Software",
     description: "Send WhatsApp broadcast campaigns with Meta-approved templates, schedule them, and track delivery, reads and replies in Kyra.",
   },
   hero: {
@@ -15,7 +15,7 @@ export const data: ProductData = {
     title: "WhatsApp campaigns your customers actually read",
     highlight: "actually read",
     description:
-      "Send offers, reminders and updates to thousands of opted-in customers on WhatsApp — with approved templates, scheduling and live reports.",
+      "Send offers, reminders and updates to thousands of opted-in customers on WhatsApp using approved templates, scheduling and live reports.",
     points: ["Meta-approved message templates", "Schedule or send now", "Delivery, read & reply reports"],
     image: img("hero", "Kyra WhatsApp campaign report showing delivered, read and replied counts"),
   },

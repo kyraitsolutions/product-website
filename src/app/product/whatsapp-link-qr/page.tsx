@@ -4,14 +4,11 @@ import { CtaBanner } from "@/components/sections/cta-banner";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeading } from "@/components/sections/section-heading";
+import { pageMetadata } from "@/lib/seo";
 import { LinkGenerator } from "./_components/link-generator";
 import { data } from "./data";
 
-export const metadata: Metadata = {
-  title: data.seo.title,
-  description: data.seo.description,
-  alternates: { canonical: "/product/whatsapp-link-qr" },
-};
+export const metadata: Metadata = pageMetadata({ title: data.seo.title, description: data.seo.description, path: "/product/whatsapp-link-qr" });
 
 export default function WhatsappLinkQrPage() {
   return (

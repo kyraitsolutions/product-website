@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
  * To use a designed image instead, delete this file and drop `opengraph-image.png`
  * (1200×630) into src/app/.
  */
-export const alt = "Kyra — AI CRM, WhatsApp, chatbots and unified inbox in one dashboard";
+export const alt = "Kyra: AI CRM, WhatsApp, chatbots and unified inbox in one dashboard";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

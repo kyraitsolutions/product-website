@@ -1,6 +1,6 @@
 /** /contact — edit the text here. Contact details themselves are in src/data/site.ts. */
 export const contactData = {
-  seo: { title: "Contact us", description: "Questions about Kyra CRM, WhatsApp automation or a demo? Send us a message — our team replies within 24 hours." },
+  seo: { title: "Contact us", description: "Questions about Kyra CRM, WhatsApp automation or a demo? Send us a message and our team will reply within 24 hours." },
   hero: {
     eyebrow: "Contact us",
     title: "We'd love to hear from you",

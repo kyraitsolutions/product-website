@@ -1,5 +1,7 @@
 import { ArrowRight, Briefcase, Clock, MapPin, Send } from "lucide-react";
 import type { Metadata } from "next";
+
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
@@ -10,11 +12,7 @@ import { Button } from "@/components/ui/button";
 import { contact } from "@/data/site";
 import { careersData as d, jobs } from "./data";
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description: d.hero.description,
-  alternates: { canonical: "/careers" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Careers at Kyra IT Solutions, Noida", description: d.hero.description, path: "/careers" });
 
 export default function CareersPage() {
   return (
@@ -63,7 +61,7 @@ export default function CareersPage() {
           <h2 className="font-ky-heading text-2xl font-semibold text-ky-text sm:text-3xl">{d.noRole.title}</h2>
           <p className="mt-3 leading-7 text-ky-text-secondary">{d.noRole.description}</p>
           <Button asChild size="lg" className="mt-7">
-            <a href={`mailto:${contact.careersEmail}?subject=${encodeURIComponent("Resume — general application")}`}><Send aria-hidden /> {d.noRole.cta}</a>
+            <a href={`mailto:${contact.careersEmail}?subject=${encodeURIComponent("Resume: general application")}`}><Send aria-hidden /> {d.noRole.cta}</a>
           </Button>
         </Reveal>
       </Section>

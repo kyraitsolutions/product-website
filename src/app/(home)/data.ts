@@ -31,9 +31,9 @@ import type { ImageData } from "@/components/sections/image-slot";
 
 export const homeData = {
   seo: {
-    title: "Kyra IT Solutions | AI CRM, WhatsApp Business API, AI Chatbots & Business Automation",
+    title: "Kyra: WhatsApp CRM, Website Chatbot & Lead Management",
     description:
-      "Convert up to 30% more leads with AI chatbots, a unified WhatsApp & Instagram inbox, and a CRM that qualifies every lead for you. Start free.",
+      "A WhatsApp CRM for Indian businesses. Capture leads with website and WhatsApp chatbots, reply from one inbox and track every deal. Free plan, no card.",
   },
 
   hero: {
@@ -41,10 +41,10 @@ export const homeData = {
     title: "Capture, qualify and close leads from every chat",
     highlight: "every chat",
     description:
-      "Build intelligent chatbots that capture leads, qualify prospects and turn conversations into revenue — on your website, WhatsApp and Instagram, all from one CRM dashboard.",
-    primaryCta: "Try Kyra for free",
+      "Kyra answers enquiries on your website, WhatsApp and Instagram, asks the questions your sales team would ask, and saves every answer as a lead. Your team picks up from there in one shared inbox.",
+    primaryCta: "Start free",
     secondaryCta: "Book a live demo",
-    note: ["No credit card required", "Setup in minutes", "Built for modern teams"],
+    note: ["Free plan, no card needed", "Live in about 10 minutes", "Made in India, priced in rupees"],
     stats: [
       { value: "3x", label: "Faster lead qualification" },
       { value: "30%", label: "More conversions" },
@@ -54,47 +54,47 @@ export const homeData = {
 
   /** Logos row under the hero: the channels Kyra connects. */
   channels: {
-    label: "One inbox for every channel your customers use",
+    label: "Works with the channels your customers already use",
     items: ["WhatsApp", "Instagram", "Facebook", "Telegram", "Website chat", "Email", "Lead forms", "Webhooks"],
   },
 
   problem: {
     heading: {
       eyebrow: "The problem",
-      title: "Your CRM is quietly killing your deals",
-      highlight: "quietly killing",
-      description: "Traditional CRMs were built to store data — not to understand your customers or help you sell faster.",
+      title: "Most leads go cold before anyone replies",
+      highlight: "go cold",
+      description: "A typical sales setup keeps chats in one app, leads in a spreadsheet and follow-ups in someone's head. Here is what that costs you.",
     },
     items: [
-      { icon: FileQuestion, title: "Data entry, not insights", description: "Traditional CRMs are glorified databases. You spend hours logging data instead of acting on it." },
-      { icon: Clock, title: "Slow lead follow-up", description: "By the time you manually qualify a lead, they've already moved on to your competitor." },
-      { icon: AlertTriangle, title: "No context, no action", description: "Your team opens a lead and sees… a phone number. Where's the intent? The budget? The timeline?" },
-      { icon: XCircle, title: "Lost in spreadsheets", description: "Marketing captures leads in one tool, sales uses another. Leads fall through the cracks daily." },
+      { icon: FileQuestion, title: "Hours lost to copy and paste", description: "Your team copies names and numbers from chats into a sheet. That is an hour a day nobody spends selling." },
+      { icon: Clock, title: "Slow lead follow-up", description: "An enquiry that waits until tomorrow has usually spoken to two other vendors by then." },
+      { icon: AlertTriangle, title: "A number, but no story", description: "The lead record says Priya, 98xxx. It doesn't say what she wanted, her budget or when she plans to buy." },
+      { icon: XCircle, title: "Leads split across tools", description: "Ads, forms, WhatsApp and Instagram each keep their own list, so some enquiries never reach sales at all." },
     ],
-    closing: "Sound familiar? There's a better way.",
+    closing: "Kyra puts all of it in one place, and keeps it up to date for you.",
   },
 
   solution: {
     heading: {
       eyebrow: "The solution",
-      title: "A smart AI CRM that understands your sales workflow",
-      highlight: "understands",
-      description: "Kyra doesn't just store conversations — it reads them, qualifies them and tells you exactly what to do next.",
+      title: "A CRM that starts with the conversation",
+      highlight: "the conversation",
+      description: "Kyra reads each chat, fills in the lead for you and shows your team who to call first.",
     },
     items: [
-      { icon: MessageSquare, title: "Conversational lead capture", description: "Deploy an AI chatbot on any page or WhatsApp number in minutes. It asks the right questions, at the right time, naturally." },
-      { icon: Brain, title: "Instant AI qualification", description: "Every lead is scored on intent, budget, timeline and fit — no manual work required." },
-      { icon: Zap, title: "Actionable summaries", description: "Your team gets structured lead briefs with clear next steps, not raw chat logs to decode." },
-      { icon: Target, title: "A pipeline that works", description: "A visual pipeline with timeline tracking. Know exactly where every lead stands and what's next." },
+      { icon: MessageSquare, title: "Conversational lead capture", description: "Put a chatbot on your website or WhatsApp number. It greets visitors, asks your questions and saves the answers." },
+      { icon: Brain, title: "Qualified as they chat", description: "Budget, timeline and need are collected in the chat itself, so sales gets a filled-in lead instead of a bare number." },
+      { icon: Zap, title: "Short lead summaries", description: "One click turns a long chat into a few lines: what they want, what they can spend and what to do next." },
+      { icon: Target, title: "A pipeline you can trust", description: "Every lead has a stage, an owner and a timeline, so nobody has to ask where a deal stands." },
     ],
-    benefitsTitle: "What you get",
+    benefitsTitle: "Included on every plan",
     benefits: [
-      "24/7 automated lead capture",
-      "Instant AI-powered qualification",
-      "Clear, actionable next steps",
-      "Full conversation history",
-      "Team collaboration tools",
-      "Real-time notifications",
+      "Lead capture that runs day and night",
+      "Questions that qualify leads for you",
+      "Full chat history on every lead",
+      "Shared inbox for your whole team",
+      "Alerts when a new lead arrives",
+      "Data stored securely in the cloud",
     ],
   },
 
@@ -102,9 +102,9 @@ export const homeData = {
   showcase: {
     heading: {
       eyebrow: "The platform",
-      title: "Everything your team needs, in one dashboard",
+      title: "Chats, leads and campaigns in one dashboard",
       highlight: "one dashboard",
-      description: "Conversations, leads and campaigns live together — so nothing falls between tools.",
+      description: "Your team works from one screen, so nothing gets lost between apps.",
     },
     tabs: [
       {
@@ -129,7 +129,7 @@ export const homeData = {
         id: "chatbots",
         label: "Chatbot builder",
         title: "Build chatbots without code",
-        description: "Drag, drop and connect steps to qualify visitors, answer questions and book meetings — then publish to your website or WhatsApp.",
+        description: "Connect steps on a canvas to greet visitors, ask questions and book meetings. Publish the same bot to your website or WhatsApp.",
         points: ["Visual flow builder", "AI answers from your knowledge", "Publish to web & WhatsApp"],
         href: "/product/whatsapp-chatbot",
         image: { src: "/images/home/showcase-chatbot.webp", alt: "Kyra visual chatbot flow builder", width: 1600, height: 1000 },
@@ -149,19 +149,19 @@ export const homeData = {
   features: {
     heading: {
       eyebrow: "Features",
-      title: "Everything you need to convert more leads",
-      highlight: "convert more leads",
-      description: "Powerful features designed for speed, clarity and results. No bloat — just what works.",
+      title: "The features sales teams actually use",
+      highlight: "actually use",
+      description: "We kept the list short on purpose. Each of these saves your team time every day.",
     },
     items: [
-      { icon: Workflow, title: "No-code chatbot builder", description: "Create conversation flows visually. Drag, drop and deploy — no developers needed.", tag: "Visual editor" },
-      { icon: Brain, title: "AI lead summaries", description: "Every conversation analysed for intent, budget, timeline and the best next action.", tag: "On-demand AI" },
-      { icon: Kanban, title: "Pipeline & timeline", description: "See every lead's stage and every interaction. Never lose context on a deal.", tag: "Full visibility" },
+      { icon: Workflow, title: "No-code chatbot builder", description: "Build chat flows on a visual canvas. No developer needed, and changes go live in seconds.", tag: "Visual editor" },
+      { icon: Brain, title: "AI lead summaries", description: "Ask for a summary of any chat and get intent, budget, timeline and a suggested next step.", tag: "On-demand AI" },
+      { icon: Kanban, title: "Pipeline & timeline", description: "See each lead's stage and every message, note and call in order.", tag: "Full visibility" },
       { icon: Building2, title: "Multi-account workspaces", description: "Agencies and enterprises manage many brands from one login. Data stays separate.", tag: "Scale ready" },
-      { icon: Users, title: "Team access & roles", description: "Assign leads and chats. Set permissions by role — everyone sees what they need.", tag: "Collaboration" },
-      { icon: Bell, title: "Smart notifications", description: "Instant alerts for new leads, replies and high-value prospects. Never miss a hot lead.", tag: "Real-time" },
+      { icon: Users, title: "Team access & roles", description: "Assign leads and chats to people. Roles decide who can see and change what.", tag: "Collaboration" },
+      { icon: Bell, title: "Smart notifications", description: "Get told the moment a new lead or reply comes in, on the web or your phone.", tag: "Real-time" },
       { icon: IndianRupee, title: "Cost-controlled AI", description: "AI runs when you ask for it, not on every message. You control usage and spend.", tag: "Predictable" },
-      { icon: Shield, title: "Secure & scalable", description: "Encrypted data, role-based access and infrastructure that handles thousands of chats.", tag: "Enterprise grade" },
+      { icon: Shield, title: "Secure & scalable", description: "Encrypted data, role-based access and servers sized for thousands of chats a day.", tag: "Enterprise grade" },
     ],
   },
 
@@ -169,25 +169,25 @@ export const homeData = {
     heading: {
       eyebrow: "Use cases",
       title: "Built for how you work",
-      description: "Different teams, same goal: convert more leads with less effort.",
+      description: "Who uses Kyra, and what they use it for.",
     },
     items: [
       {
         icon: Users,
         title: "Marketing teams",
-        description: "Capture leads from every campaign, landing page and ad. See which channels bring the highest-intent prospects.",
+        description: "Collect leads from every ad, landing page and form, and see which channel sends buyers rather than browsers.",
         benefits: ["Unified lead capture across channels", "Campaign performance by lead quality", "Automatic lead scoring"],
       },
       {
         icon: TrendingUp,
         title: "Sales teams",
-        description: "Get pre-qualified leads with full context. Every lead comes with an AI brief so you can personalise your pitch.",
-        benefits: ["Pre-call intelligence on every lead", "Pipeline visibility", "Follow-up reminders"],
+        description: "Open a lead and see the whole chat, the answers and a short summary before you dial.",
+        benefits: ["Lead summary before every call", "Pipeline visibility", "Follow-up reminders"],
       },
       {
         icon: Rocket,
         title: "Founders & startups",
-        description: "Validate your market faster. Capture early interest without building complex systems.",
+        description: "Start collecting enquiries this week without hiring a developer or paying for five tools.",
         benefits: ["Quick setup, no technical skills", "Learn what customers actually want", "Scale lead capture as you grow"],
       },
       {
@@ -203,27 +203,27 @@ export const homeData = {
     heading: {
       eyebrow: "How it works",
       title: "From visitor to qualified lead in 4 steps",
-      description: "Simple setup, powerful results.",
+      description: "Most teams finish setup in one sitting.",
     },
     steps: [
-      { icon: MessageCircle, title: "Capture", subtitle: "Deploy in minutes", description: "Add the chatbot to your website or WhatsApp. It starts engaging visitors immediately with natural questions." },
-      { icon: Filter, title: "Qualify", subtitle: "Smart questions", description: "Your flow asks about budget, timeline and needs. Visitors answer naturally — no boring forms." },
-      { icon: FileText, title: "Summarise", subtitle: "AI intelligence", description: "AI turns each conversation into a summary with intent, key requirements and the recommended next step." },
-      { icon: Trophy, title: "Convert", subtitle: "Close faster", description: "Your team gets pre-qualified leads with full context. No more research — just pick up the phone." },
+      { icon: MessageCircle, title: "Capture", subtitle: "Deploy in minutes", description: "Paste one line of code on your website or connect your WhatsApp number. The bot starts greeting visitors straight away." },
+      { icon: Filter, title: "Qualify", subtitle: "Your questions", description: "The bot asks what you would ask: budget, timeline, what they need. It feels like a chat, not a form." },
+      { icon: FileText, title: "Summarise", subtitle: "Read in seconds", description: "Each chat can be summed up in a few lines, with the main requirement and a suggested next step." },
+      { icon: Trophy, title: "Convert", subtitle: "Close faster", description: "Sales gets a lead that already has the answers. They can skip the discovery call and talk about the offer." },
     ],
   },
 
   whyUs: {
     heading: {
       eyebrow: "Why Kyra",
-      title: "Not another CRM. A different approach.",
-      description: "Traditional CRMs store data. Kyra understands conversations and turns them into action.",
+      title: "Why teams switch to Kyra",
+      description: "Most CRMs wait for you to type data in. Kyra fills it in from the chat.",
     },
     items: [
-      { icon: Brain, title: "AI with purpose", description: "Every AI feature solves a real problem — qualifying leads, summarising conversations, recommending actions." },
+      { icon: Brain, title: "AI where it helps", description: "We use AI for three jobs: answering questions, qualifying leads and summarising chats. Nothing for show." },
       { icon: DollarSign, title: "Predictable costs", description: "AI summaries run when you request them, not on every message. No surprise bills." },
-      { icon: Zap, title: "Built for speed", description: "From sign-up to first chatbot: 5 minutes. From lead to AI summary: seconds." },
-      { icon: Shield, title: "Scale without worry", description: "Grow from startup to enterprise on the same platform, with the same data." },
+      { icon: Zap, title: "Built for speed", description: "Sign up and publish your first chatbot in about ten minutes. Summaries take a few seconds." },
+      { icon: Shield, title: "Scale without worry", description: "Start on the free plan and keep the same account and data as your team grows." },
     ],
     /** [what, Kyra, traditional CRM] */
     table: {
@@ -242,7 +242,7 @@ export const homeData = {
     heading: {
       eyebrow: "Comparison",
       title: "How we stack up",
-      description: "See why teams are switching from traditional CRMs to Kyra.",
+      description: "A fair comparison with the usual CRM setup.",
     },
     columns: ["Kyra AI CRM", "Other CRMs"],
     /** true = included, "partial" = partial or paid add-on, false = not available */
@@ -265,25 +265,27 @@ export const homeData = {
   faq: {
     heading: {
       eyebrow: "FAQ",
-      title: "Frequently asked questions",
-      description: "Everything you need to know about Kyra CRM and how it turns conversations into revenue.",
+      title: "Questions people ask us",
+      description: "Short answers about Kyra, WhatsApp and pricing. Ask us anything else on chat.",
     },
     items: [
-      { question: "What is Kyra CRM?", answer: "Kyra CRM is a chatbot-driven CRM that helps businesses turn website, WhatsApp and Instagram conversations into qualified leads through intelligent conversations, automated workflows and real-time analytics — all from one dashboard." },
-      { question: "How do smart chatbots work in Kyra?", answer: "Kyra's chatbots engage visitors in real time, ask the right questions, capture details like name, email, phone and intent, and automatically turn conversations into CRM leads." },
+      { question: "What is Kyra CRM?", answer: "Kyra CRM is lead management software built around chat. It collects enquiries from your website, WhatsApp and Instagram, saves them as leads and lets your team reply and follow up from one dashboard." },
+      { question: "How do smart chatbots work in Kyra?", answer: "You set the questions in a visual builder. When someone starts a chat, the bot asks them in order, checks emails and phone numbers, and saves each answer to a lead in your CRM." },
       { question: "Do I need coding skills to build chatbots?", answer: "No. Kyra has a no-code visual chatbot builder, so you design flows with drag-and-drop steps without writing any code." },
-      { question: "What information can Kyra chatbots capture?", answer: "Name, email, phone number, intent and the conversation's context — every interaction becomes a structured lead in your CRM." },
-      { question: "How is Kyra different from traditional chat tools?", answer: "Kyra is CRM-first: every conversation becomes a lead, moves through pipeline stages and is measured for performance and conversions." },
+      { question: "What information can Kyra chatbots capture?", answer: "Name, email, phone number, business name and any custom question you add, such as budget or city. The full chat is saved with the lead." },
+      { question: "How is Kyra different from traditional chat tools?", answer: "A chat tool stops at the conversation. In Kyra, each chat becomes a lead with a stage and an owner, so you can see which chats turned into sales." },
       { question: "Can I track leads through different stages?", answer: "Yes. Leads move through stages such as Intake, Qualified and Converted, giving you full visibility from first conversation to final sale." },
       { question: "Is Kyra suitable for teams and agencies?", answer: "Yes. You can manage multiple workspaces, chatbots, leads and analytics from one login, with role-based access for admins, agents and viewers." },
-      { question: "What are workspaces in Kyra?", answer: "Workspaces are separate environments for different teams, departments or clients — each with its own chatbots, leads, analytics and access controls." },
-      { question: "What kind of analytics does Kyra provide?", answer: "Real-time dashboards for chatbot performance, lead stages, campaign delivery and conversions, so you can make data-driven decisions." },
-      { question: "Can I get started without a credit card?", answer: "Yes. Create your first chatbot and start using Kyra without a credit card. Setup takes only a few minutes." },
+      { question: "What are workspaces in Kyra?", answer: "A workspace is a separate account for one brand, team or client. Each has its own chatbots, leads, reports and users." },
+      { question: "What kind of analytics does Kyra provide?", answer: "Live reports on chatbot conversations, leads by stage and source, and WhatsApp campaign delivery and read rates." },
+      { question: "Does Kyra work with the WhatsApp Business API?", answer: "Yes. Kyra connects to the official WhatsApp Business API through Meta, so you can use chatbots, a shared inbox and approved template campaigns on your business number." },
+      { question: "How much does Kyra cost?", answer: "There is a free plan. Paid plans start at ₹999 a month, billed in rupees, and you can save on annual billing. See the pricing page for what each plan includes." },
+      { question: "Can I get started without a credit card?", answer: "Yes. The free plan needs no card. You can build a chatbot and collect leads on it before deciding to upgrade." },
     ],
   },
 
   cta: {
-    title: "Ready to transform your business?",
-    description: "Join businesses capturing leads, automating conversations and growing revenue with Kyra CRM.",
+    title: "Reply to every lead, even after hours",
+    description: "Set up your first chatbot today. If you get stuck, our team in Noida will help you on WhatsApp.",
   },
 };

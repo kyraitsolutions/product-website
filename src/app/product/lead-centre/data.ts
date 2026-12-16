@@ -7,12 +7,12 @@ const img = (name: string, alt: string) => productImage("lead-centre", name, alt
 
 export const data: ProductData = {
   seo: {
-    title: "Lead Centre — Lead Management CRM",
-    description: "Every lead from chatbots, WhatsApp, Meta ads, forms and webhooks in one place — with stages, history and AI summaries.",
+    title: "Lead Management Software: Kyra Lead Centre",
+    description: "Every lead from chatbots, WhatsApp, Meta ads, forms and webhooks in one list, with stages, history and AI summaries.",
   },
   hero: {
     badge: "Manage, track & organise",
-    title: "Every lead, its stage and its story — in one place",
+    title: "Every lead, its stage and its story in one place",
     highlight: "in one place",
     description:
       "Leads from your chatbots, WhatsApp, Instagram, Facebook lead ads, forms and website arrive in one Lead Centre, ready for your team to follow up.",
@@ -22,7 +22,7 @@ export const data: ProductData = {
   benefits: {
     heading: { title: "Why teams run their pipeline in Kyra", highlight: "pipeline" },
     items: [
-      { icon: Inbox, title: "Nothing slips through", description: "Every channel feeds the same list — no more lost leads in spreadsheets." },
+      { icon: Inbox, title: "Nothing slips through", description: "Every channel feeds the same list, so no lead is stuck in a spreadsheet." },
       { icon: Brain, title: "Context before the call", description: "AI summarises the conversation: need, budget, timeline and next step." },
       { icon: Kanban, title: "Clear next steps", description: "Stages, owners and follow-ups show who does what, and when." },
     ],
@@ -40,5 +40,5 @@ export const data: ProductData = {
     heading: { title: "Lead management essentials" },
     items: ["Leads from every channel", "Stages & pipeline", "Owner assignment", "Lead timeline", "AI lead summary", "Filters & search", "CSV import with field mapping", "Export to CSV & PDF", "Role-based access"],
   },
-  cta: { title: "Bring all your leads together", description: "Set up your Lead Centre in minutes — free to start." },
+  cta: { title: "Bring all your leads together", description: "Set up your Lead Centre in minutes. It's free to start." },
 };

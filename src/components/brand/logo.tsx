@@ -31,7 +31,7 @@ export function KyraMark({ className, tone = "auto" }: { className?: string; ton
 /** Mark + wordmark, linking home. Used in the header, mobile menu and footer. */
 export function Logo({ tone = "auto", className }: { tone?: "auto" | "light"; className?: string }) {
   return (
-    <Link href="/" aria-label="Kyra — home" className={cn("flex items-center gap-2", className)}>
+    <Link href="/" aria-label="Kyra home" className={cn("flex items-center gap-2", className)}>
       <KyraMark tone={tone} className="h-8 w-auto" />
       <span className={cn("font-ky-heading text-[22px] font-bold tracking-tight", tone === "light" ? "text-white" : "text-ky-text")}>Kyra</span>
     </Link>

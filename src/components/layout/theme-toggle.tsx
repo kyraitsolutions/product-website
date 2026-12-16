@@ -1,47 +1,43 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 
 import { cn } from "@/lib/utils";
 
-const OPTIONS = [
-  { value: "light", label: "Light", icon: Sun },
-  { value: "dark", label: "Dark", icon: Moon },
-  { value: "system", label: "System", icon: Monitor },
-] as const;
-
 const subscribe = () => () => {};
 
-/** Light / dark / system switch, like the dashboard's theme toggle. */
+/**
+ * One button that flips between light and dark. It shows the sun in light mode and the moon
+ * in dark mode. A first-time visitor gets their device's setting; a click saves their choice.
+ */
 export function ThemeToggle({ className }: { className?: string }) {
-  const { theme, setTheme } = useTheme();
-  // The saved theme is only known in the browser; render neutral on the server.
+  const { resolvedTheme, setTheme } = useTheme();
+  // The theme is only known in the browser; render the light icon on the server.
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  const dark = mounted && resolvedTheme === "dark";
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
 
   return (
-    <div role="radiogroup" aria-label="Colour theme" className={cn("inline-flex items-center gap-0.5 rounded-xl border border-ky-border bg-ky-bg-surface-sunken p-0.5", className)}>
-      {OPTIONS.map(({ value, label, icon: Icon }) => {
-        const active = mounted && theme === value;
-        return (
-          <button
-            key={value}
-            type="button"
-            role="radio"
-            aria-checked={active}
-            aria-label={label}
-            title={label}
-            onClick={() => setTheme(value)}
-            className={cn(
-              "flex size-8 items-center justify-center rounded-[10px] text-ky-text-secondary transition-colors hover:text-ky-text",
-              active && "bg-ky-bg-surface text-ky-text shadow-ky-xs",
-            )}
-          >
-            <Icon className="size-4" aria-hidden />
-          </button>
-        );
-      })}
-    </div>
+    <button
+      type="button"
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      aria-label={label}
+      title={label}
+      className={cn(
+        "relative inline-flex size-10 items-center justify-center overflow-hidden rounded-xl border border-ky-border bg-ky-bg-surface text-ky-text-secondary transition-colors hover:bg-ky-bg-surface-sunken hover:text-ky-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ky-ring",
+        className,
+      )}
+    >
+      <Sun
+        aria-hidden
+        className={cn("absolute size-[18px] transition-all duration-300", dark ? "-rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100")}
+      />
+      <Moon
+        aria-hidden
+        className={cn("absolute size-[18px] transition-all duration-300", dark ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-50 opacity-0")}
+      />
+    </button>
   );
 }

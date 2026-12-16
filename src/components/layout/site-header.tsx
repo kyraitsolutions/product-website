@@ -132,7 +132,7 @@ export function SiteHeader() {
         </NavigationMenu.Root>
 
         <div className="ml-auto flex items-center gap-2">
-          <ThemeToggle className="hidden xl:inline-flex" />
+          <ThemeToggle className="hidden md:inline-flex" />
           <Button asChild variant="ghost" className="hidden sm:inline-flex">
             <a href={appLinks.login}>Log in</a>
           </Button>

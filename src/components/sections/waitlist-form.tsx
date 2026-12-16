@@ -32,7 +32,7 @@ export function WaitlistForm({ interest, placeholder = "Your work email", button
   if (status === "sent") {
     return (
       <p role="status" className={cn("inline-flex items-center gap-2 rounded-ky-lg px-4 py-3 text-sm font-medium", tone === "dark" ? "bg-white/10 text-white" : "bg-ky-success-bg text-ky-success")}>
-        <CheckCircle2 className="size-5" aria-hidden /> You&apos;re on the list — we&apos;ll email you at launch.
+        <CheckCircle2 className="size-5" aria-hidden /> You&apos;re on the list. We&apos;ll email you at launch.
       </p>
     );
   }

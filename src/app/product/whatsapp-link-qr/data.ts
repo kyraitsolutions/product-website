@@ -4,7 +4,7 @@ import { Check, Link2, QrCode } from "lucide-react";
 export const data = {
   seo: {
     title: "Free WhatsApp Link & QR Code Generator",
-    description: "Create a wa.me WhatsApp link and QR code for your business in seconds — with a pre-filled message. Free, no sign-up.",
+    description: "Create a wa.me WhatsApp link and QR code for your business in seconds, with a pre-filled message. Free, no sign-up.",
   },
   hero: {
     eyebrow: "Free tool · No sign-up",

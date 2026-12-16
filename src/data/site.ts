@@ -27,7 +27,7 @@ export const brand = {
   company: "Kyra IT Solutions",
   product: "Kyra CRM",
   tagline:
-    "Capture leads, talk to customers on WhatsApp, Instagram and your website, and turn conversations into revenue — from one AI-powered CRM.",
+    "Capture leads, talk to customers on WhatsApp, Instagram and your website, and turn those conversations into sales from one CRM.",
 };
 
 export const contact = {
@@ -107,6 +107,8 @@ export const legalLinks = [
   { title: "Privacy Policy", href: "/privacy-policy" },
   { title: "Terms of Service", href: "/terms" },
   { title: "Cookie Policy", href: "/cookies" },
+  { title: "Refund & Cancellation", href: "/refund-policy" },
+  { title: "Data Deletion", href: "/data-deletion" },
 ];
 
 export const footerColumns = [
