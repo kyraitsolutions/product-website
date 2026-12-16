@@ -13,6 +13,9 @@ export const env = {
     "https://api.v1.kyraitsolutions.com/api/webhook/6a7c854242116e6531df0bcb/lead",
   /** Webhook token. It is sent from the browser, so it only allows creating leads. */
   leadWebhookToken: process.env.NEXT_PUBLIC_LEAD_WEBHOOK_TOKEN ?? "",
+  /** Kyra chatbot loader. Point it at a local chat-script (http://localhost:3000/widget/chatbot-script.js) to test. */
+  chatbotScriptUrl:
+    process.env.NEXT_PUBLIC_CHATBOT_SCRIPT_URL ?? "https://chatbot.kyraitsolutions.com/widget/chatbot-script.js",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "G-9ZL99B2QL2",
   clarityId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "xftnwo02br",
 };

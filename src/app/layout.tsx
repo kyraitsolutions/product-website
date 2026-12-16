@@ -106,10 +106,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
 
         {/* Kyra's own website chatbot (built in Kyra), bottom-right. */}
-        <Script id="kyra-chatbot-config" strategy="lazyOnload">
+        {/* The config must exist before the loader runs, so it goes in first. */}
+        <Script id="kyra-chatbot-config" strategy="afterInteractive">
           {`window.eazbotConfig={accountId:"6a7c854242116e6531df0bcb",chatbotId:"6a93035db874f632f99017ea"};`}
         </Script>
-        <Script src="https://chatbot.kyraitsolutions.com/widget/chatbot-script.js" strategy="lazyOnload" />
+        <Script src={env.chatbotScriptUrl} strategy="lazyOnload" />
       </body>
     </html>
   );
