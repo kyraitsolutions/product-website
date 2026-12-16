@@ -1,110 +1,85 @@
-# React + TypeScript + Vite
+# Kyra website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The marketing site for Kyra (kyraitsolutions.com). It is built with Next.js 16 (App Router),
+React 19, Tailwind CSS 4 and Motion. Every page is pre-rendered as static HTML at build time.
+Fonts and colours match the Kyra dashboard: Montserrat for headings, Inter for UI text, and
+brand pink `#D6336C`. There is a light, dark and system theme.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build; every route is static
+npm run typecheck && npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Changing content
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Each page keeps its text in its own `data.ts`, next to its `page.tsx`. To change wording,
+prices, FAQs, links or images, edit only that file. You don't need to touch layout code.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Page | Edit |
+| --- | --- |
+| Home `/` | `src/app/(home)/data.ts` |
+| Products `/product/*` | `src/app/product/<product>/data.ts` |
+| WhatsApp link & QR tool | `src/app/product/whatsapp-link-qr/data.ts` |
+| Pricing `/pricing` | plans: `src/data/pricing.ts`; page text and FAQ: `src/app/pricing/data.ts` |
+| About, Contact, Team, Careers, AI Sales Agent | `src/app/<page>/data.ts` |
+| Job openings | `src/app/careers/data.ts` (`jobs`); each job gets its own `/careers/<id>` page |
+| Privacy, Terms, Cookies, Trust & Security | `src/app/<page>/data.ts` |
+| Menu, footer, contact details, social links, product list | `src/data/site.ts` |
+
+Titles use `{ title, highlight }`. The `highlight` words appear in the brand gradient.
+
+**Adding a product:** copy one folder in `src/app/product/` (for example `lead-centre`),
+rename it, edit its `data.ts`, and add it to `productGroups` in `src/data/site.ts`. The menu,
+footer, related-products strip and sitemap then pick it up.
+
+## Folder layout
+
+```
+src/
+  app/                      routes; each page = page.tsx + data.ts (+ _components/ if needed)
+    (home)/                 the home page
+    product/_components/    the shared product-page template
+    <page>/_components/     components only that page uses
+  components/               components shared across pages
+    layout/                 header, mega menu, mobile menu, footer, theme toggle
+    sections/               page sections (hero, FAQ, pricing, contact form, legal doc…)
+    ui/                     button, inputs, SelectField dropdown
+    motion/                 Reveal / Stagger scroll animations, CountUp
+  data/                     content shared across pages (site.ts, pricing.ts, countries.ts)
+  lib/                      env, helpers
 ```
 
-```ts
-import { alertManager } from "@/stores/alert.store";
+Rule: a component used by one page goes in that page's `_components/`. A component used by
+two or more pages goes in `src/components/`.
 
-alertManager.show({
-  type: "warning",
-  title: "Delete Confirmation",
-  message: "Are you sure you want to delete this item?",
-  confirmText: "Delete",
-  cancelText: "Cancel",
-  onConfirm: () => console.log("✅ Deleted!"),
-});
+Dropdowns always use `components/ui/select-field.tsx`. It supports search and full keyboard
+control, and works on phones. Don't use a native `<select>`. Buttons use `components/ui/button.tsx`.
 
-alertManager.show({
-  type: "success",
-  title: "Upload Complete",
-  message: "Your file has been uploaded successfully.",
-  confirmText: "Okay",
-  autoClose: true,
-});
+## Images
 
-alertManager.show({
-  type: "error",
-  title: "Something went wrong!",
-  message: "We couldn’t process your request. Please try again.",
-  confirmText: "Retry",
-});
+Put images in `public/images/...` at the paths listed in **[IMAGE-PROMPTS.md](IMAGE-PROMPTS.md)**.
+That file has a prompt for each image. A missing image shows a placeholder, so pages never break.
+Run a new build to pick up added images.
 
-alertManager.show({
-  type: "info",
-  title: "Heads Up",
-  message: "Your session will expire in 5 minutes.",
-  confirmText: "Got it",
-});
-```
+## Environment variables
+
+Copy `.env.example` to `.env.local` for local work. In Vercel, set the same variables under
+Project → Settings → Environment Variables. Most have the live values as defaults, but
+**`NEXT_PUBLIC_LEAD_WEBHOOK_TOKEN` has no default and must be set**, or the contact and
+waitlist forms will show an error.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_APP_URL` | The CRM app. The Log in / Start free buttons go to `/login` and `/register` there |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (used by the sitemap, OG tags and structured data) |
+| `NEXT_PUBLIC_LEAD_WEBHOOK_URL` / `_TOKEN` | Where the contact and waitlist forms send leads (Kyra lead webhook) |
+| `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID` | Google Analytics and Microsoft Clarity |
+
+Never commit `.env` or `.env.local`.
+
+## Deploying
+
+Vercel builds the site with no extra settings (framework preset: Next.js). The live branch is
+`pre-prod`. Do the work on a feature branch and merge it only after a review.

@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* Dark mode follows the .dark class that next-themes puts on <html>, like the dashboard. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Kyra design tokens, copied from the dashboard (crm-frontend/src/styles/kyra-tokens.css)
+ * so the website and the app look like one product. Brand = pink, the dashboard default.
+ * Change colours there first, then mirror them here.
+ */
+:root {
+  --ky-brand-50: #FFF0F6;
+  --ky-brand-100: #FFDEEB;
+  --ky-brand-200: #FCC2D7;
+  --ky-brand-300: #FAA2C1;
+  --ky-brand-400: #F783AC;
+  --ky-brand-500: #F06595;
+  --ky-brand-600: #E64980;
+  --ky-brand-700: #D6336C;
+  --ky-brand-800: #C2255C;
+  --ky-brand-900: #A61E4D;
+  --ky-brand-950: #7A1238;
+  --ky-brand-solid: var(--ky-brand-700);
+  --ky-brand-on-solid: #FFFFFF;
+
+  --ky-bg-canvas: #F9FAFB;
+  --ky-bg-surface: #FFFFFF;
+  --ky-bg-surface-raised: #FFFFFF;
+  --ky-bg-surface-sunken: #F3F4F6;
+  --ky-bg-sidebar: #0F172A;
+  --ky-bg-sidebar-hover: #1E293B;
+  --ky-border: #E5E7EB;
+  --ky-border-strong: #D1D5DB;
+  --ky-text: #1F2937;
+  --ky-text-secondary: #6B7280;
+  --ky-text-disabled: #9CA3AF;
+
+  --ky-primary: var(--ky-brand-solid);
+  --ky-primary-hover: var(--ky-brand-800);
+  --ky-primary-pressed: var(--ky-brand-900);
+  --ky-primary-foreground: var(--ky-brand-on-solid);
+  --ky-primary-text: var(--ky-brand-700);
+  --ky-primary-subtle: var(--ky-brand-50);
+  --ky-primary-subtle-hover: var(--ky-brand-100);
+  --ky-primary-subtle-border: var(--ky-brand-200);
+  --ky-ring: color-mix(in srgb, var(--ky-brand-400) 50%, transparent);
+
+  --ky-success: #16A34A;
+  --ky-success-bg: #F0FDF4;
+  --ky-warning: #B45309;
+  --ky-warning-bg: #FFFBEB;
+  --ky-danger: #DC2626;
+  --ky-danger-bg: #FEF2F2;
+  --ky-info: #2563EB;
+  --ky-info-bg: #EFF6FF;
+
+  --ky-radius-sm: 6px;
+  --ky-radius-md: 10px;
+  --ky-radius-lg: 14px;
+  --ky-radius-xl: 20px;
+
+  --ky-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --ky-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
+  --ky-shadow-xl: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+
+  /* Fonts are loaded by next/font in app/layout.tsx and exposed as these variables. */
+  --ky-font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --ky-font-ui: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  --ky-bg-canvas: #0D1117;
+  --ky-bg-surface: #151A21;
+  --ky-bg-surface-raised: #1B212A;
+  --ky-bg-surface-sunken: #10151B;
+  --ky-border: #2A313C;
+  --ky-border-strong: #3A4350;
+  --ky-text: #EEF1F5;
+  --ky-text-secondary: #A7B0BD;
+  --ky-text-disabled: #6B7686;
+
+  --ky-primary-hover: var(--ky-brand-600);
+  --ky-primary-pressed: var(--ky-brand-800);
+  --ky-primary-text: var(--ky-brand-400);
+  --ky-primary-subtle: color-mix(in srgb, var(--ky-brand-500) 16%, transparent);
+  --ky-primary-subtle-hover: color-mix(in srgb, var(--ky-brand-500) 24%, transparent);
+  --ky-primary-subtle-border: color-mix(in srgb, var(--ky-brand-500) 35%, transparent);
+  --ky-ring: color-mix(in srgb, var(--ky-brand-400) 55%, transparent);
+
+  --ky-success: #4ADE80;
+  --ky-success-bg: rgba(34, 197, 94, 0.14);
+  --ky-warning: #FBBF24;
+  --ky-warning-bg: rgba(245, 158, 11, 0.14);
+  --ky-danger: #F87171;
+  --ky-danger-bg: rgba(239, 68, 68, 0.14);
+  --ky-info: #60A5FA;
+  --ky-info-bg: rgba(59, 130, 246, 0.14);
+
+  --ky-shadow-xs: 0 0 0 1px var(--ky-border);
+  --ky-shadow-md: 0 0 0 1px var(--ky-border);
+  --ky-shadow-xl: 0 0 0 1px var(--ky-border-strong);
+}
+
+/* Tailwind utilities: bg-ky-primary, text-ky-text, rounded-ky-md, font-ky-heading, ... */
+@theme inline {
+  --color-ky-brand-50: var(--ky-brand-50);
+  --color-ky-brand-100: var(--ky-brand-100);
+  --color-ky-brand-200: var(--ky-brand-200);
+  --color-ky-brand-300: var(--ky-brand-300);
+  --color-ky-brand-400: var(--ky-brand-400);
+  --color-ky-brand-500: var(--ky-brand-500);
+  --color-ky-brand-600: var(--ky-brand-600);
+  --color-ky-brand-700: var(--ky-brand-700);
+  --color-ky-brand-800: var(--ky-brand-800);
+  --color-ky-brand-900: var(--ky-brand-900);
+  --color-ky-brand-950: var(--ky-brand-950);
+  --color-ky-bg-canvas: var(--ky-bg-canvas);
+  --color-ky-bg-surface: var(--ky-bg-surface);
+  --color-ky-bg-surface-raised: var(--ky-bg-surface-raised);
+  --color-ky-bg-surface-sunken: var(--ky-bg-surface-sunken);
+  --color-ky-bg-sidebar: var(--ky-bg-sidebar);
+  --color-ky-bg-sidebar-hover: var(--ky-bg-sidebar-hover);
+  --color-ky-border: var(--ky-border);
+  --color-ky-border-strong: var(--ky-border-strong);
+  --color-ky-text: var(--ky-text);
+  --color-ky-text-secondary: var(--ky-text-secondary);
+  --color-ky-text-disabled: var(--ky-text-disabled);
+  --color-ky-primary: var(--ky-primary);
+  --color-ky-primary-hover: var(--ky-primary-hover);
+  --color-ky-primary-pressed: var(--ky-primary-pressed);
+  --color-ky-primary-foreground: var(--ky-primary-foreground);
+  --color-ky-primary-text: var(--ky-primary-text);
+  --color-ky-primary-subtle: var(--ky-primary-subtle);
+  --color-ky-primary-subtle-hover: var(--ky-primary-subtle-hover);
+  --color-ky-primary-subtle-border: var(--ky-primary-subtle-border);
+  --color-ky-ring: var(--ky-ring);
+  --color-ky-success: var(--ky-success);
+  --color-ky-success-bg: var(--ky-success-bg);
+  --color-ky-warning: var(--ky-warning);
+  --color-ky-warning-bg: var(--ky-warning-bg);
+  --color-ky-danger: var(--ky-danger);
+  --color-ky-danger-bg: var(--ky-danger-bg);
+  --color-ky-info: var(--ky-info);
+  --color-ky-info-bg: var(--ky-info-bg);
+  --radius-ky-sm: var(--ky-radius-sm);
+  --radius-ky-md: var(--ky-radius-md);
+  --radius-ky-lg: var(--ky-radius-lg);
+  --radius-ky-xl: var(--ky-radius-xl);
+  --shadow-ky-xs: var(--ky-shadow-xs);
+  --shadow-ky-md: var(--ky-shadow-md);
+  --shadow-ky-xl: var(--ky-shadow-xl);
+  --font-ky-heading: var(--ky-font-heading);
+  --font-ky-ui: var(--ky-font-ui);
+  --font-sans: var(--ky-font-ui);
+
+  --animate-marquee: ky-marquee 40s linear infinite;
+  --animate-float: ky-float 6s ease-in-out infinite;
+  --animate-blink: ky-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes ky-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes ky-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes ky-blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+/* Header dropdown (Radix NavigationMenu): the panel slides from the side the pointer came from. */
+@keyframes ky-enter-from-right { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes ky-enter-from-left { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes ky-exit-to-right { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(24px); } }
+@keyframes ky-exit-to-left { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-24px); } }
+@keyframes ky-scale-in { from { opacity: 0; transform: rotateX(-12deg) scale(0.96); } to { opacity: 1; transform: rotateX(0) scale(1); } }
+@keyframes ky-scale-out { from { opacity: 1; transform: rotateX(0) scale(1); } to { opacity: 0; transform: rotateX(-8deg) scale(0.96); } }
+@keyframes ky-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ky-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ky-sheet-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes ky-sheet-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes ky-expand { from { height: 0; opacity: 0; } to { height: var(--radix-accordion-content-height); opacity: 1; } }
+@keyframes ky-collapse { from { height: var(--radix-accordion-content-height); opacity: 1; } to { height: 0; opacity: 0; } }
+@keyframes ky-pop-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.ky-nav-content[data-motion="from-start"] { animation: ky-enter-from-left 220ms ease; }
+.ky-nav-content[data-motion="from-end"] { animation: ky-enter-from-right 220ms ease; }
+.ky-nav-content[data-motion="to-start"] { animation: ky-exit-to-left 220ms ease; }
+.ky-nav-content[data-motion="to-end"] { animation: ky-exit-to-right 220ms ease; }
+.ky-nav-viewport[data-state="open"] { animation: ky-scale-in 200ms ease; }
+.ky-nav-viewport[data-state="closed"] { animation: ky-scale-out 160ms ease; }
+.ky-pop[data-state="open"] { animation: ky-pop-in 160ms ease; }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--ky-bg-surface);
+    color: var(--ky-text);
+    font-family: var(--ky-font-ui);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--ky-font-heading);
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--ky-brand-200); color: var(--ky-brand-950); }
+  :focus-visible { outline: 2px solid var(--ky-ring); outline-offset: 2px; }
+}
+
+@layer utilities {
+  /* Page column: full width on phones, roomy gutters, capped on very wide screens. */
+  .ky-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) { .ky-container { padding-inline: 2rem; } }
+
+  .ky-grid-bg {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--ky-text) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ky-text) 6%, transparent) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+  .ky-text-gradient {
+    background: linear-gradient(100deg, var(--ky-brand-700), var(--ky-brand-500) 60%, #F59E0B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .ky-text-gradient {
+    background: linear-gradient(100deg, var(--ky-brand-400), var(--ky-brand-300) 60%, #FBBF24);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .ky-no-scrollbar { scrollbar-width: none; }
+  .ky-no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,54 @@
+/** /product/website-chatbot — edit the text here. Images: public/images/products/website-chatbot/ */
+import { Clock, DollarSign, MessageSquare, MousePointerClick, Save, Sparkles, Target, Zap } from "lucide-react";
+
+import { productImage, type ProductData } from "../_components/types";
+
+const img = (name: string, alt: string) => productImage("website-chatbot", name, alt);
+
+export const data: ProductData = {
+  seo: {
+    title: "No-code Website Chatbot Builder",
+    description: "Build a website chatbot with a drag-and-drop flow builder. Capture leads, qualify prospects and support customers 24×7 — no code.",
+  },
+  hero: {
+    badge: "No-code website chatbot",
+    title: "Build no-code website chatbots in minutes",
+    highlight: "website chatbots",
+    description:
+      "Build a smart website chatbot with a drag-and-drop flow builder. Capture leads, qualify prospects and support customers 24×7 — without writing a single line of code.",
+    points: ["Drag-and-drop flow builder", "Leads saved straight to your CRM", "One snippet to install"],
+    image: img("hero", "Kyra website chatbot capturing a lead on a business website"),
+  },
+  benefits: {
+    heading: {
+      title: "Why build website chatbots with Kyra",
+      highlight: "with Kyra",
+      description: "Stop losing leads to slow replies. Any team — not just developers — can automate support, qualify leads and drive sales around the clock.",
+    },
+    items: [
+      { icon: MessageSquare, title: "Automate common questions", description: "Answer repeat visitor questions instantly and hand complex ones to your team." },
+      { icon: DollarSign, title: "Qualify leads automatically", description: "Ask about need, budget and timeline in a friendly chat — not a long form." },
+      { icon: Clock, title: "Stay active 24×7", description: "Your chatbot replies at night and on weekends, so no visitor waits." },
+    ],
+  },
+  steps: {
+    heading: { eyebrow: "How it works", title: "Go live in five simple steps" },
+    items: [
+      { icon: Zap, title: "Create your Kyra account", description: "Sign up free and open Chatbots in your dashboard.", image: img("step-1", "Kyra dashboard with the Chatbots page open"), cta: { label: "See plans & pricing", href: "/pricing" } },
+      { icon: MousePointerClick, title: "Create a new chatbot", description: "Click “Create chatbot”, give it a name and pick your website.", image: img("step-2", "Creating a new chatbot in Kyra") },
+      { icon: Sparkles, title: "Design the conversation", description: "Drag and drop messages, quick replies, questions, media and conditions to build your flow.", image: img("step-3", "Kyra visual flow builder with connected chatbot steps") },
+      { icon: Target, title: "Choose when it appears", description: "Set the greeting, colours and which pages show the chatbot.", image: img("step-4", "Chatbot appearance and trigger settings in Kyra") },
+      { icon: Save, title: "Publish and capture leads", description: "Paste one snippet on your site. Every chat is saved and every lead lands in your Lead Centre.", image: img("step-5", "Website with the Kyra chatbot live and a new lead in the CRM") },
+    ],
+  },
+  capabilities: {
+    heading: { title: "Everything you need to build great chatbots" },
+    items: ["Quick replies & buttons", "Questions that validate email & phone", "Images, video & files", "Carousels", "Conditions & branching", "Delays", "Hand-off to a human", "Custom colours & greeting", "Leads synced to the CRM"],
+  },
+  faq: [
+    { question: "Do I need a developer to install it?", answer: "No. Copy one line of code into your website (or ask whoever manages it). It works with WordPress, Shopify, Wix, Webflow and custom sites." },
+    { question: "Where do the leads go?", answer: "Straight into your Kyra Lead Centre with the full conversation, so your team can follow up right away." },
+    { question: "Can I use the same chatbot on WhatsApp?", answer: "Yes — Kyra's flow builder powers both website and WhatsApp chatbots." },
+  ],
+  cta: { title: "Ready to launch your website chatbot?", description: "Capture leads, qualify prospects and convert more visitors — on autopilot." },
+};
