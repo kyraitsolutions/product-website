@@ -4,7 +4,7 @@ import { NavigationMenu } from "radix-ui";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,24 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // The dropdown panel sits right under the open menu's button (Radix centres nothing for us).
+  const rootRef = useRef<HTMLElement>(null);
+  const [menu, setMenu] = useState("");
+  const [panel, setPanel] = useState({ left: 0, moving: false });
+  const onMenuChange = (value: string) => {
+    const root = rootRef.current;
+    const trigger = root?.querySelector<HTMLElement>(`[data-menu="${value}"]`);
+    if (root && trigger) {
+      const rootLeft = root.getBoundingClientRect().left;
+      let left = trigger.getBoundingClientRect().left - rootLeft;
+      // Keep the panel on screen: shift it left if it would run past the right edge.
+      const maxLeft = window.innerWidth - 16 - rootLeft - (MENU_WIDTH[value] ?? 0);
+      left = Math.max(0, Math.min(left, maxLeft));
+      setPanel({ left, moving: menu !== "" });
+    }
+    setMenu(value);
+  };
+
   const isActive = (prefix: string) => pathname === prefix || pathname.startsWith(`${prefix}/`);
 
   return (
@@ -39,10 +57,10 @@ export function SiteHeader() {
       <div className="ky-container flex h-16 items-center gap-6 lg:h-[72px]">
         <Logo />
 
-        <NavigationMenu.Root className="relative z-10 hidden flex-1 lg:flex" delayDuration={80}>
+        <NavigationMenu.Root ref={rootRef} value={menu} onValueChange={onMenuChange} className="relative z-10 hidden flex-1 lg:flex" delayDuration={80}>
           <NavigationMenu.List className="flex items-center gap-1">
-            <NavigationMenu.Item>
-              <Trigger active={isActive("/product") || pathname === "/ai-sales-agent"}>Products</Trigger>
+            <NavigationMenu.Item value="products">
+              <Trigger value="products" active={isActive("/product") || pathname === "/ai-sales-agent"}>Products</Trigger>
               <NavigationMenu.Content className="ky-nav-content absolute left-0 top-0 w-[760px] p-3">
                 <div className="grid grid-cols-[1fr_1fr_220px] gap-2">
                   {productGroups.map((group) => (
@@ -62,8 +80,8 @@ export function SiteHeader() {
               </NavigationMenu.Content>
             </NavigationMenu.Item>
 
-            <NavigationMenu.Item>
-              <Trigger>Resources</Trigger>
+            <NavigationMenu.Item value="resources">
+              <Trigger value="resources">Resources</Trigger>
               <NavigationMenu.Content className="ky-nav-content absolute left-0 top-0 w-[360px] p-3">
                 <ul>
                   {resourceItems.map((item) => (
@@ -75,8 +93,8 @@ export function SiteHeader() {
               </NavigationMenu.Content>
             </NavigationMenu.Item>
 
-            <NavigationMenu.Item>
-              <Trigger active={companyLinks.some((l) => isActive(l.href))}>Company</Trigger>
+            <NavigationMenu.Item value="company">
+              <Trigger value="company" active={companyLinks.some((l) => isActive(l.href))}>Company</Trigger>
               <NavigationMenu.Content className="ky-nav-content absolute left-0 top-0 w-[260px] p-2">
                 <ul>
                   {companyLinks.map((link) => (
@@ -105,7 +123,10 @@ export function SiteHeader() {
             </NavigationMenu.Item>
           </NavigationMenu.List>
 
-          <div className="absolute left-0 top-full flex justify-start pt-2">
+          <div
+            className={cn("absolute top-full flex justify-start pt-2", panel.moving && "transition-[left] duration-300 ease-out")}
+            style={{ left: panel.left }}
+          >
             <NavigationMenu.Viewport className="ky-nav-viewport relative h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] origin-top-left overflow-hidden rounded-2xl border border-ky-border bg-ky-bg-surface-raised shadow-ky-xl transition-[width,height] duration-300 ease-out" />
           </div>
         </NavigationMenu.Root>
@@ -128,6 +149,9 @@ export function SiteHeader() {
   );
 }
 
+/** Panel widths (content width + 2px border), used to keep a panel inside the window. */
+const MENU_WIDTH: Record<string, number> = { products: 762, resources: 362, company: 262 };
+
 function triggerClass(active?: boolean) {
   return cn(
     "group inline-flex h-10 items-center gap-1 rounded-xl px-3.5 text-sm font-medium text-ky-text-secondary outline-none transition-colors",
@@ -136,9 +160,9 @@ function triggerClass(active?: boolean) {
   );
 }
 
-function Trigger({ children, active }: { children: ReactNode; active?: boolean }) {
+function Trigger({ children, active, value }: { children: ReactNode; active?: boolean; value: string }) {
   return (
-    <NavigationMenu.Trigger className={triggerClass(active)}>
+    <NavigationMenu.Trigger data-menu={value} className={triggerClass(active)}>
       {children}
       <ChevronDown aria-hidden className="size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180" />
     </NavigationMenu.Trigger>
