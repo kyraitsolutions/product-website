@@ -32,8 +32,11 @@ Rules:
   "House style" paragraph.
 - Size: page banners 1200 x 900, product images 1280 x 960. No text you can't read, no logos,
   no watermarks.
-- Save each as .webp, under 250 KB, at exactly the path given, inside public/. If you can't
-  save files, show each image right after the line naming its path.
+- Save each as .webp, under 250 KB, at exactly the path given, inside public/.
+- If you can't save files (for example inside Figma), put EACH image on the canvas as its own
+  frame of the size above, named with its path (for example "banners/careers.webp"), side by
+  side in one row. The images themselves must be on the canvas: a list or table saying "Done"
+  is not enough. Never report an image as done unless it is visible on the canvas or saved.
 - If an image fails, try once more with a simpler version of its prompt. If it fails again, skip
   it, note why, and go straight on to the next one.
 - Don't change any code, and don't touch any other file.
