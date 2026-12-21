@@ -32,12 +32,14 @@ export const brand = {
 
 export const contact = {
   email: "support@kyraitsolutions.com",
-  careersEmail: "kyraitsolutions@gmail.com",
+  careersEmail: "support@kyraitsolutions.com",
   phone: "+91 7906351589",
   phoneHref: "tel:+917906351589",
   whatsappNumber: "917906351589",
   whatsappMessage: "Hi, I'd like to know more about Kyra CRM.",
   address: ["Noida Sector 62, Delhi NCR", "Uttar Pradesh, India"],
+  /** What the Contact page map searches for. Put the full office address (building, street) here to pin the exact door. */
+  mapQuery: "Sector 62, Noida, Uttar Pradesh 201309, India",
   responseTime: "Our team replies within 24 hours.",
 };
 
@@ -91,13 +93,14 @@ export const freeTools: NavItem[] = [
 
 export const resourceItems: NavItem[] = [
   { title: "All features", description: "Everything Kyra does, at a glance", href: "/#features", icon: LayoutGrid },
-  { title: "API & webhooks", description: "Send leads to Kyra from any website", href: "https://api.kyraitsolutions.com/api/docs", icon: Webhook, external: true },
+  { title: "API & webhooks", description: "Send leads to Kyra from any website", href: "https://api.v1.kyraitsolutions.com/api/docs", icon: Webhook, external: true },
   { title: "Trust & Security", description: "How we protect your data", href: "/trust-and-security", icon: BookOpen },
 ];
 
 export const companyLinks = [
   { title: "About", href: "/about" },
-  { title: "Team", href: "/team" },
+  // Team page is hidden for now (the route 404s); add this link back with it.
+  // { title: "Team", href: "/team" },
   { title: "Careers", href: "/careers" },
   { title: "Contact", href: "/contact" },
 ];

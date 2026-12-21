@@ -29,6 +29,7 @@ export function SelectField({
   className,
   triggerClassName,
   renderValue,
+  minPanelWidth = 220,
 }: {
   id?: string;
   name?: string;
@@ -43,6 +44,8 @@ export function SelectField({
   triggerClassName?: string;
   /** Custom text in the closed trigger (e.g. just a dial code). */
   renderValue?: (option: SelectOption) => ReactNode;
+  /** The open list is at least this wide (px), e.g. when the trigger is narrow but names are long. */
+  minPanelWidth?: number;
 }) {
   const autoId = useId();
   const listId = `${id ?? autoId}-list`;
@@ -138,13 +141,14 @@ export function SelectField({
             sideOffset={6}
             collisionPadding={12}
             onKeyDown={onKeyDown}
+            style={{ "--panel-min": `${minPanelWidth}px` } as React.CSSProperties}
             onOpenAutoFocus={(e) => {
               if (!searchable) {
                 e.preventDefault();
                 listRef.current?.focus();
               }
             }}
-            className="ky-pop z-[60] flex max-h-[min(var(--radix-popover-content-available-height),340px)] w-[max(var(--radix-popover-trigger-width),220px)] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-xl border border-ky-border bg-ky-bg-surface-raised shadow-ky-xl"
+            className="ky-pop z-[60] flex max-h-[min(var(--radix-popover-content-available-height),340px)] w-[max(var(--radix-popover-trigger-width),var(--panel-min))] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-xl border border-ky-border bg-ky-bg-surface-raised shadow-ky-xl"
           >
             {searchable && (
               <div className="flex items-center gap-2 border-b border-ky-border px-3">

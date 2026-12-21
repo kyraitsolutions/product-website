@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { freeTools, legalLinks, productGroups } from "@/data/site";
 import { env } from "@/lib/env";
-import { jobs } from "./careers/data";
+import { jobs } from "./(site)/careers/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/about",
     "/contact",
-    "/team",
     "/careers",
     ...productGroups.flatMap((g) => g.items.map((i) => i.href)),
     ...freeTools.map((t) => t.href),

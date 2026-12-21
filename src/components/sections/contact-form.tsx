@@ -2,32 +2,69 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { SelectField } from "@/components/ui/select-field";
-import { countryOptions, dialFor } from "@/data/countries";
+import { PhoneCountrySelect } from "@/components/ui/phone-country-select";
+import { dialFor } from "@/data/countries";
 import { contact, services } from "@/data/site";
 import { env } from "@/lib/env";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-/** Sends the enquiry to Kyra's own CRM through its lead webhook. */
+/** Where a successful send lands: the conversion page (no header, footer or chat buttons). */
+const THANK_YOU = "/thank-you";
+/** The same enquiry sent again within this window is not sent twice. */
+const REPEAT_WINDOW_MS = 10 * 60 * 1000;
+const SENT_KEY = "kyra:last-enquiry";
+
+declare global {
+  interface Window { gtag?: (...args: unknown[]) => void }
+}
+
+/** A fingerprint of one enquiry, so a double click, a back-button resubmit or a refresh doesn't create a second lead. */
+const fingerprint = (email: string, phone: string, service: string) => `${email.trim().toLowerCase()}|${phone.replace(/\D/g, "")}|${service}`;
+
+function sentRecently(key: string) {
+  try {
+    const last = JSON.parse(localStorage.getItem(SENT_KEY) ?? "null") as { key: string; at: number } | null;
+    return !!last && last.key === key && Date.now() - last.at < REPEAT_WINDOW_MS;
+  } catch {
+    return false;
+  }
+}
+
+/** Sends the enquiry to Kyra's own CRM through its lead webhook, then opens the thank-you page. */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  // A ref, not state: it blocks a second submit in the same tick, before React re-renders.
+  const sending = useRef(false);
   const [country, setCountry] = useState("IN");
   const [service, setService] = useState("");
   const [serviceError, setServiceError] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending.current) return;
     if (!service) {
       setServiceError(true);
       return;
     }
     const form = new FormData(e.currentTarget);
+    // Honeypot: people never see this field; bots fill it. Pretend it worked.
+    if (String(form.get("company_website") ?? "")) {
+      window.location.assign(THANK_YOU);
+      return;
+    }
     const phone = `+${dialFor(country)} ${String(form.get("phone") ?? "").trim()}`;
+    const key = fingerprint(String(form.get("email") ?? ""), phone, service);
+    if (sentRecently(key)) {
+      window.location.assign(THANK_YOU);
+      return;
+    }
+    sending.current = true;
     setStatus("sending");
     try {
       const res = await fetch(env.leadWebhookUrl, {
@@ -48,8 +85,18 @@ export function ContactForm() {
         }),
       });
       if (!res.ok) throw new Error(`Webhook replied ${res.status}`);
+      try {
+        localStorage.setItem(SENT_KEY, JSON.stringify({ key, at: Date.now() }));
+      } catch {
+        /* private mode: the button lock still stops double clicks */
+      }
+      window.gtag?.("event", "generate_lead", { form: "contact", service });
       setStatus("sent");
+      // A full page load (not client routing): the thank-you page has no chatbot, and analytics
+      // records a clean page view for the conversion.
+      window.location.assign(THANK_YOU);
     } catch {
+      sending.current = false;
       setStatus("error");
     }
   }
@@ -86,14 +133,7 @@ export function ContactForm() {
             </Field>
             <Field id="cf-phone" label="Phone" required className="sm:col-span-2">
               <div className="flex gap-2">
-                <SelectField
-                  value={country}
-                  onChange={setCountry}
-                  options={countryOptions}
-                  searchPlaceholder="Search country"
-                  className="w-[112px] shrink-0"
-                  renderValue={(o) => <span className="font-medium text-ky-text">{o.hint}</span>}
-                />
+                <PhoneCountrySelect value={country} onChange={setCountry} />
                 <Input id="cf-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="98765 43210" pattern="[0-9 ()-]{6,}" required />
               </div>
             </Field>
@@ -111,8 +151,13 @@ export function ContactForm() {
             <Field id="cf-message" label="Message" className="sm:col-span-2">
               <Textarea id="cf-message" name="message" rows={4} placeholder="Tell us a little about your business and what you need." />
             </Field>
+            {/* Honeypot for bots: hidden from people and screen readers. */}
+            <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+              <label htmlFor="cf-company-website">Leave this empty</label>
+              <input id="cf-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
             <div className="sm:col-span-2">
-              <Button type="submit" size="lg" className="w-full" loading={status === "sending"} loadingText="Sending…">
+              <Button type="submit" disabled={status === "sending"} size="lg" className="w-full" loading={status === "sending"} loadingText="Sending…">
                 <Send aria-hidden /> Send message
               </Button>
               {status === "error" && (

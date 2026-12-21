@@ -1,9 +1,9 @@
-import { ImageIcon } from "lucide-react";
 import Image from "next/image";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
 import { cn } from "@/lib/utils";
+import { Illustration, illustrationFor } from "./illustrations";
 
 export type ImageData = {
   /** Path inside /public, e.g. "/images/home/hero.webp". */
@@ -33,20 +33,28 @@ export function ImageSlot({ image, className, priority, sizes }: { image: ImageD
       />
     );
   }
+  // No file yet: show an on-brand SVG illustration instead of an empty grey box.
   return (
     <div
       role="img"
       aria-label={image.alt}
       style={{ aspectRatio: `${image.width} / ${image.height}` }}
       className={cn(
-        "relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden bg-ky-bg-surface-sunken text-center",
+        "relative flex w-full items-center justify-center overflow-hidden bg-linear-to-br from-ky-brand-50 via-ky-bg-surface to-ky-bg-canvas dark:from-ky-brand-950/40",
         className,
       )}
     >
-      <ImageIcon className="relative size-8 text-ky-text-disabled" aria-hidden />
-      <p className="relative max-w-[80%] text-sm font-medium text-ky-text-secondary">{image.alt}</p>
+      <svg aria-hidden className="absolute inset-0 size-full text-ky-border mask-[radial-gradient(ellipse_at_center,black,transparent_75%)]">
+        <defs>
+          <pattern id="slot-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r="1.2" fill="currentColor" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#slot-dots)" />
+      </svg>
+      <Illustration kind={illustrationFor(image.src)} className="relative h-[86%] w-auto max-w-[92%]" />
       {process.env.NODE_ENV !== "production" && (
-        <code className="relative rounded bg-ky-bg-surface px-2 py-0.5 text-[11px] text-ky-text-secondary">public{image.src}</code>
+        <code className="absolute bottom-2 right-2 rounded bg-ky-bg-surface/90 px-2 py-0.5 text-[10px] text-ky-text-secondary">public{image.src}</code>
       )}
     </div>
   );

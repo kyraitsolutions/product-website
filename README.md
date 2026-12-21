@@ -30,6 +30,24 @@ prices, FAQs, links or images, edit only that file. You don't need to touch layo
 
 Titles use `{ title, highlight }`. The `highlight` words appear in the brand gradient.
 
+**Product steps:** each step has a `description` (2–4 sentences) and up to three `points`
+(a short checklist). Keep both true to what the step's screenshot shows.
+
+**Hidden pages:** the Team page (`/team`) is switched off: it returns 404 and is out of the
+menu and sitemap. To bring it back, set `TEAM_PAGE_LIVE = true` in `src/app/team/page.tsx`,
+restore the link in `companyLinks` (`src/data/site.ts`) and add `/team` back to `src/app/sitemap.ts`.
+
+### Later: careers connected to the dashboard
+
+The Kyra dashboard has no jobs or careers module yet, so open roles live in
+`src/app/careers/data.ts` and applicants apply by email. When the dashboard gets one:
+
+- Post and close jobs from the dashboard; the website reads them from the API (rebuild or
+  revalidate on change) instead of `jobs` in `data.ts`.
+- Replace the email "Apply now" with an application form (name, email, phone, resume upload,
+  cover note) that creates an applicant in the dashboard.
+- Keep the URL shape `/careers/<id>` so existing links and the sitemap keep working.
+
 **Adding a product:** copy one folder in `src/app/product/` (for example `lead-centre`),
 rename it, edit its `data.ts`, and add it to `productGroups` in `src/data/site.ts`. The menu,
 footer, related-products strip and sitemap then pick it up.

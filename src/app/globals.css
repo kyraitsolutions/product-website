@@ -179,6 +179,8 @@
 @keyframes ky-scale-in { from { opacity: 0; transform: rotateX(-12deg) scale(0.96); } to { opacity: 1; transform: rotateX(0) scale(1); } }
 @keyframes ky-scale-out { from { opacity: 1; transform: rotateX(0) scale(1); } to { opacity: 0; transform: rotateX(-8deg) scale(0.96); } }
 @keyframes ky-fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* Home product tour: fills the active tab while it waits to switch (paused with animation-play-state). */
+@keyframes ky-tab-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes ky-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes ky-sheet-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @keyframes ky-sheet-out { from { transform: translateX(0); } to { transform: translateX(100%); } }

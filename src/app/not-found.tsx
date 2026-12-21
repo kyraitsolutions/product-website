@@ -1,13 +1,19 @@
 import { ArrowRight, Home } from "lucide-react";
 import Link from "next/link";
 
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { productGroups } from "@/data/site";
 
 export default function NotFound() {
   const popular = productGroups.flatMap((g) => g.items).slice(0, 4);
+  // The root not-found sits outside (site), so it brings its own header and footer.
   return (
+    <>
+    <SiteHeader />
+    <main id="main">
     <section className="relative isolate overflow-hidden py-24 sm:py-32">
       <div className="ky-container text-center">
         <Reveal>
@@ -29,5 +35,8 @@ export default function NotFound() {
         </Reveal>
       </div>
     </section>
+    </main>
+    <SiteFooter />
+    </>
   );
 }

@@ -2,10 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import Script from "next/script";
 
-import { FloatingContact } from "@/components/layout/floating-contact";
 import { Providers } from "@/components/layout/providers";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pricing } from "@/data/pricing";
 import { brand, contact, social } from "@/data/site";
@@ -124,16 +121,17 @@ const jsonLd = [
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" suppressHydrationWarning className={`${montserrat.variable} ${inter.variable}`}>
-      <body className="min-h-dvh overflow-x-clip">
+      {/* suppressHydrationWarning: extensions such as Grammarly add data-gr-* attributes to <body>
+          before React loads. Only this tag's attributes are ignored, not its children. */}
+      <body className="min-h-dvh overflow-x-clip" suppressHydrationWarning>
         <JsonLd data={jsonLd} />
         <a href="#main" className="sr-only z-[100] rounded-lg bg-ky-primary px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Skip to content
         </a>
         <Providers>
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
-          <FloatingContact />
+          {/* Header, footer, floating buttons and the chatbot live in (site)/layout.tsx, so pages
+              outside that group (the thank-you page) render without them. */}
+          {children}
         </Providers>
 
         {/* Analytics (same IDs as the live site). */}
@@ -145,12 +143,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${env.clarityId}");`}
         </Script>
 
-        {/* Kyra's own website chatbot (built in Kyra), bottom-right. */}
-        {/* The config must exist before the loader runs, so it goes in first. */}
-        <Script id="kyra-chatbot-config" strategy="afterInteractive">
-          {`window.eazbotConfig={accountId:"6a7c854242116e6531df0bcb",chatbotId:"6a93035db874f632f99017ea"};`}
-        </Script>
-        <Script src={env.chatbotScriptUrl} strategy="lazyOnload" />
       </body>
     </html>
   );
