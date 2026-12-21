@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Check } from "lucide-react";
+import { Check, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -85,12 +85,22 @@ export function PricingPlans() {
                 {plan.cta.href === "register" ? <a href={appLinks.register}>{plan.cta.label}</a> : <Link href="/contact">{plan.cta.label}</Link>}
               </Button>
               <ul className="mt-8 space-y-3 text-sm">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex gap-3 text-ky-text">
-                    <Check className="mt-0.5 size-4 shrink-0 text-ky-primary-text" aria-hidden />
-                    {f}
-                  </li>
-                ))}
+                {plan.features.map((f) =>
+                  f.included ? (
+                    <li key={f.text} className="flex gap-3 text-ky-text">
+                      <Check className="mt-0.5 size-4 shrink-0 text-ky-primary-text" aria-hidden />
+                      {f.text}
+                    </li>
+                  ) : (
+                    <li key={f.text} className="flex gap-3 text-ky-text-secondary">
+                      <X className="mt-0.5 size-4 shrink-0 text-ky-text-disabled" aria-hidden />
+                      <span>
+                        <span className="sr-only">Not included: </span>
+                        {f.text}
+                      </span>
+                    </li>
+                  ),
+                )}
               </ul>
               <div className="mt-auto pt-8">
                 <p className="border-t border-ky-border pt-5 text-xs font-semibold uppercase tracking-wider text-ky-text-secondary">Paid add-ons</p>

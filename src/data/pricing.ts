@@ -1,12 +1,43 @@
 /** Plans: shown on the home page and on /pricing. Prices in ₹ per month. */
+type PlanId = "free" | "professional" | "enterprise";
+
+/**
+ * Every plan card lists these rows in this order, so plans compare line by line.
+ * Per plan: `true` = included (shows `label`), a string = included with that wording,
+ * `false` = not included (shows `label` with a cross, so visitors see what an upgrade adds).
+ */
+const featureRows: { label: string; plans: Record<PlanId, boolean | string> }[] = [
+  { label: "Accounts", plans: { free: "1 account", professional: "3 accounts", enterprise: "Unlimited accounts" } },
+  { label: "Chatbots", plans: { free: "3 chatbots", professional: "3 chatbots per account", enterprise: "3 chatbots per account" } },
+  { label: "CRM", plans: { free: "Basic CRM & contacts", professional: "Advanced CRM", enterprise: "Advanced CRM" } },
+  { label: "Chatbot automation", plans: { free: "Limited chatbot automation", professional: "Full chatbot automation", enterprise: "Unlimited automation" } },
+  { label: "Campaigns", plans: { free: "Manual campaigns", professional: "Campaign scheduler", enterprise: "Campaign scheduler" } },
+  { label: "Dashboard", plans: { free: "Basic dashboard", professional: "Analytics dashboard", enterprise: "Analytics dashboard" } },
+  { label: "Team access", plans: { free: false, professional: true, enterprise: true } },
+  { label: "AI lead summary", plans: { free: false, professional: true, enterprise: true } },
+  { label: "AI summary reports", plans: { free: false, professional: false, enterprise: true } },
+  { label: "Monthly auto reports", plans: { free: false, professional: false, enterprise: true } },
+  { label: "Revenue & data reports by email", plans: { free: false, professional: false, enterprise: true } },
+  { label: "Priority support", plans: { free: false, professional: false, enterprise: true } },
+  { label: "Dedicated account manager", plans: { free: false, professional: false, enterprise: true } },
+];
+
+export type PlanFeature = { text: string; included: boolean };
+
+const featuresFor = (id: PlanId): PlanFeature[] =>
+  featureRows.map(({ label, plans }) => {
+    const value = plans[id];
+    return { text: typeof value === "string" ? value : label, included: value !== false };
+  });
+
 export type Plan = {
-  id: string;
+  id: PlanId;
   name: string;
   description: string;
   price: { monthly: number; annually: number };
   cta: { label: string; href: "register" | "contact" };
   featured?: boolean;
-  features: string[];
+  features: PlanFeature[];
   addons: string[];
 };
 
@@ -25,7 +56,7 @@ export const pricing = {
       description: "Best to get started with CRM and chatbots",
       price: { monthly: 0, annually: 0 },
       cta: { label: "Start for free", href: "register" },
-      features: ["1 account", "3 chatbots", "Basic CRM & contacts", "Limited chatbot automation", "Manual campaigns", "Basic dashboard"],
+      features: featuresFor("free"),
       addons: ["Email marketing (pay per email)"],
     },
     {
@@ -35,16 +66,7 @@ export const pricing = {
       price: { monthly: 999, annually: 699 },
       cta: { label: "Get started", href: "register" },
       featured: true,
-      features: [
-        "3 accounts",
-        "3 chatbots per account",
-        "Advanced CRM",
-        "Full chatbot automation",
-        "Campaign scheduler",
-        "Team access",
-        "Analytics dashboard",
-        "AI lead summary",
-      ],
+      features: featuresFor("professional"),
       addons: ["Email marketing (pay per email)"],
     },
     {
@@ -53,20 +75,7 @@ export const pricing = {
       description: "Built for brands & high-volume businesses",
       price: { monthly: 1999, annually: 1499 },
       cta: { label: "Contact sales", href: "contact" },
-      features: [
-        "Unlimited accounts",
-        "3 chatbots per account",
-        "Advanced CRM",
-        "Campaign scheduler",
-        "Team access",
-        "Analytics dashboard",
-        "Unlimited automation",
-        "Monthly auto reports",
-        "Revenue & data reports by email",
-        "Priority support",
-        "Dedicated account manager",
-        "AI lead summary & AI summary reports",
-      ],
+      features: featuresFor("enterprise"),
       addons: ["Email marketing (pay per email)"],
     },
   ] satisfies Plan[],
