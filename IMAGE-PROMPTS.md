@@ -15,6 +15,46 @@ change any code.
 Keep each file under about 250 KB (`squoosh.app` or Figma's WebP export works). Next.js resizes
 images per device. File names must match exactly, in lower case.
 
+## Make them all in one go (paste this into the AI tool)
+
+Copy everything in the box below into the AI tool or agent, along with this whole file. It tells
+the tool to make every missing image in order without stopping to ask anything.
+
+```text
+You are making the missing images for the Kyra website. Work fully on your own.
+
+Rules:
+- Do NOT ask me any questions, offer choices, or ask what to do next. Never stop to wait for me.
+- Make ALL the images in the list below, one after another, in this order, without a pause.
+- Where something is unclear, choose the sensible option yourself and keep going.
+- For each image, use its prompt from this file plus the style paragraph its section names:
+  page banners use the "Bright, airy, premium corporate look" paragraph; product images use the
+  "House style" paragraph.
+- Size: page banners 1200 x 900, product images 1280 x 960. No text you can't read, no logos,
+  no watermarks.
+- Save each as .webp, under 250 KB, at exactly the path given, inside public/. If you can't
+  save files, show each image right after the line naming its path.
+- If an image fails, try once more with a simpler version of its prompt. If it fails again, skip
+  it, note why, and go straight on to the next one.
+- Don't change any code, and don't touch any other file.
+- Only after the last image, give one short table: path, done or skipped, and a note.
+
+Images to make (10):
+1.  public/images/banners/careers.webp           (Page banners: careers.webp)
+2.  public/images/banners/about.webp             (Page banners: about.webp)
+3.  public/images/banners/trust.webp             (Page banners: trust.webp)
+4.  public/images/banners/legal.webp             (Page banners: legal.webp)
+5.  public/images/products/ai-whatsapp-bot/hero.webp     (Product pages: ai-whatsapp-bot hero)
+6.  public/images/products/whatsapp-chatbot/hero.webp    (Product pages: whatsapp-chatbot hero)
+7.  public/images/products/whatsapp-forms/hero.webp      (Product pages: whatsapp-forms hero)
+8.  public/images/products/whatsapp-forms/step-1.webp    (Product pages: whatsapp-forms step-1)
+9.  public/images/products/whatsapp-forms/step-2.webp    (Product pages: whatsapp-forms step-2)
+10. public/images/products/whatsapp-forms/step-3.webp    (Product pages: whatsapp-forms step-3)
+
+Skip the About team photo (about/team.webp) and the team page photos: those must be real photos.
+Start with image 1 now.
+```
+
 ## House style (add this to every prompt)
 
 > Clean SaaS product illustration in the Kyra brand style. White and very light pink (#FFF0F6)
