@@ -100,7 +100,7 @@ waitlist forms will show an error.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | The CRM app. The Log in / Start free buttons go to `/login` and `/register` there |
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (used by the sitemap, OG tags and structured data) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL, `https://www.kyraitsolutions.com` (the address Vercel redirects to). Used by the sitemap, OG tags and structured data |
 | `NEXT_PUBLIC_LEAD_WEBHOOK_URL` / `_TOKEN` | Where the contact and waitlist forms send leads (Kyra lead webhook) |
 | `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID` | Google Analytics and Microsoft Clarity |
 | `NEXT_PUBLIC_API_URL` | The Kyra API (default `https://api.v1.kyraitsolutions.com`), for careers jobs and applications |

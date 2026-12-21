@@ -6,7 +6,7 @@ export const env = {
   /** The dashboard (crm-frontend). "Log in" and "Start free" go here. */
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "https://crm.kyraitsolutions.com",
   /** This website's own address, for canonical links, sitemap and social cards. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kyraitsolutions.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kyraitsolutions.com",
   /** Kyra webhook that turns the contact form into a lead in Kyra's own CRM. */
   leadWebhookUrl:
     process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL ??
