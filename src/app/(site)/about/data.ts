@@ -10,6 +10,7 @@ export const aboutData = {
     title: "We're building the future of lead intelligence",
     highlight: "lead intelligence",
     description: "Kyra was born from a simple frustration: traditional CRMs store data, but they don't understand it. We're changing that with AI that actually helps you sell.",
+    image: { src: "/images/banners/about.webp", alt: "A laptop showing the Kyra dashboard beside a phone with a WhatsApp chat", width: 1200, height: 900 } satisfies ImageData,
   },
   /** ⚠ Replace with real, verifiable numbers before going live. */
   stats: [

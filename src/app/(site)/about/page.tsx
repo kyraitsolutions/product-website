@@ -5,6 +5,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { ContactSection } from "@/components/sections/contact-section";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { FeatureGrid } from "@/components/sections/feature-grid";
+import { HeroImage } from "@/components/sections/hero-image";
 import { ImageSlot } from "@/components/sections/image-slot";
 import { PageHero } from "@/components/sections/page-hero";
 import { Eyebrow, Section, SectionHeading } from "@/components/sections/section-heading";
@@ -17,7 +18,7 @@ export const metadata: Metadata = pageMetadata({ title: d.seo.title, description
 export default function AboutPage() {
   return (
     <>
-      <PageHero {...d.hero}>
+      <PageHero {...d.hero} aside={<HeroImage image={d.hero.image} />}>
         <Stats items={d.stats} className="mt-4 max-w-3xl" />
       </PageHero>
 

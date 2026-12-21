@@ -30,6 +30,7 @@ export const careersData = {
     title: "Build the future with us",
     highlight: "with us",
     description: "We build products that help businesses automate operations, talk to customers and grow faster. Join a team where your ideas make a real impact.",
+    image: { src: "/images/banners/careers.webp", alt: "Colleagues working together in a bright office", width: 1200, height: 900 },
   },
   benefits: {
     heading: { title: "Why you'll love working here", description: "Great products come from empowered people, so we invest in our team's growth, well-being and success." },

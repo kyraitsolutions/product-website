@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { HeroImage } from "@/components/sections/hero-image";
 import { JobApplicationForm } from "@/components/sections/job-application-form";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { PageHero } from "@/components/sections/page-hero";
@@ -24,8 +25,8 @@ export default async function CareersPage() {
   const jobs = await getJobs();
   return (
     <>
-      <PageHero {...d.hero}>
-        <div className="flex flex-col justify-center gap-3 sm:flex-row">
+      <PageHero {...d.hero} aside={<HeroImage image={d.hero.image} />}>
+        <div className="flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg"><Link href="#openings">View open positions <ArrowRight aria-hidden /></Link></Button>
           <Button asChild size="lg" variant="secondary"><Link href="#culture">Life at Kyra</Link></Button>
         </div>

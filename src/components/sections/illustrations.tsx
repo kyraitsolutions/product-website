@@ -9,7 +9,7 @@ export type IllustrationKind = "chat-phone" | "team" | "dashboard";
 /** Picks an illustration from the image path: WhatsApp heroes → phone, about/team → people, rest → app window. */
 export function illustrationFor(src: string): IllustrationKind {
   if (/whatsapp/.test(src) && /hero/.test(src)) return "chat-phone";
-  if (/team|about/.test(src)) return "team";
+  if (/team|about|careers|contact/.test(src)) return "team";
   return "dashboard";
 }
 
@@ -164,73 +164,6 @@ function Dashboard({ className }: { className?: string }) {
         </g>
       ))}
       <path d="M440 18l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" className="fill-ky-brand-400" />
-    </svg>
-  );
-}
-
-/** Contact page banner: a support agent with a headset, surrounded by the ways to reach us. */
-export function ContactIllustration({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 520 420" role="img" aria-label="A Kyra support specialist ready to help by chat, email, phone or in person" className={className}>
-      {/* backdrop blob */}
-      <path d="M262 28c92 0 196 52 214 140s-40 196-150 220-232-6-268-96S66 92 150 52c34-16 72-24 112-24z" className="fill-ky-primary-subtle" />
-      <circle cx="262" cy="214" r="128" className="fill-ky-bg-surface" opacity=".7" />
-
-      {/* agent */}
-      <g transform="translate(262 150)">
-        <path d="M-92 220c0-64 40-104 92-104s92 40 92 104z" className="fill-ky-primary" />
-        <path d="M-26 118l26 34 26-34" fill="#fff" opacity=".9" />
-        <rect x="-16" y="80" width="32" height="40" rx="12" fill="#E9B48A" />
-        <circle cx="0" cy="40" r="56" fill="#F2C6A0" />
-        <path d="M-58 36c-4-48 26-76 62-76s62 26 58 72c-14-22-40-34-70-32-20 1-38 14-50 36z" fill="#2b1d16" />
-        <path d="M-58 36c-8 26-2 56 10 70-2-24 2-48 10-64z" fill="#2b1d16" />
-        <circle cx="-20" cy="46" r="5" fill="#1f2937" />
-        <circle cx="20" cy="46" r="5" fill="#1f2937" />
-        <path d="M-14 68c8 8 20 8 28 0" fill="none" stroke="#1f2937" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="-34" cy="60" r="7" fill="#F4A6A6" opacity=".6" />
-        <circle cx="34" cy="60" r="7" fill="#F4A6A6" opacity=".6" />
-        {/* headset */}
-        <path d="M-60 40c0-42 26-68 60-68s60 26 60 68" fill="none" strokeWidth="8" strokeLinecap="round" className="stroke-ky-text" />
-        <rect x="-70" y="30" width="20" height="34" rx="9" className="fill-ky-text" />
-        <rect x="50" y="30" width="20" height="34" rx="9" className="fill-ky-text" />
-        <path d="M60 62c0 24-18 34-40 34" fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-ky-text" />
-        <circle cx="16" cy="96" r="7" className="fill-ky-brand-400" />
-      </g>
-
-      {/* chat card */}
-      <g className="fill-ky-bg-surface stroke-ky-border" strokeWidth="1.5">
-        <rect x="18" y="70" width="150" height="74" rx="16" />
-        <rect x="360" y="52" width="140" height="64" rx="16" />
-        <rect x="22" y="268" width="138" height="64" rx="16" />
-        <rect x="370" y="262" width="132" height="70" rx="16" />
-      </g>
-      {/* chat */}
-      <circle cx="44" cy="96" r="13" fill="#25D366" opacity=".18" />
-      <path d="M37 96a7 7 0 1 1 3 5.6l-4 1 1-3.6A7 7 0 0 1 37 96z" fill="none" stroke="#16a34a" strokeWidth="2.2" strokeLinejoin="round" />
-      <rect x="66" y="88" width="84" height="8" rx="4" className="fill-ky-text/70" />
-      <rect x="66" y="102" width="60" height="6" rx="3" className="fill-ky-text-disabled/70" />
-      <rect x="34" y="120" width="54" height="14" rx="7" className="fill-ky-primary" />
-      <rect x="94" y="120" width="54" height="14" rx="7" className="fill-ky-bg-surface-sunken" />
-      {/* email */}
-      <rect x="378" y="70" width="34" height="26" rx="5" className="fill-ky-primary-subtle stroke-ky-primary" strokeWidth="2" />
-      <path d="M380 73l15 12 15-12" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="stroke-ky-primary" />
-      <rect x="422" y="74" width="62" height="7" rx="3.5" className="fill-ky-text/70" />
-      <rect x="422" y="87" width="44" height="6" rx="3" className="fill-ky-text-disabled/70" />
-      {/* phone */}
-      <circle cx="52" cy="300" r="16" className="fill-ky-info/15" />
-      <path d="M45 293c1 9 6 14 15 15l3-4-5-3-2 2c-3-1-5-3-6-6l2-2-3-5z" className="fill-ky-info" />
-      <rect x="78" y="290" width="66" height="7" rx="3.5" className="fill-ky-text/70" />
-      <rect x="78" y="304" width="46" height="6" rx="3" className="fill-ky-text-disabled/70" />
-      {/* pin */}
-      <path d="M402 278c-11 0-19 8-19 19 0 14 19 30 19 30s19-16 19-30c0-11-8-19-19-19z" className="fill-ky-primary" />
-      <circle cx="402" cy="296" r="6.5" fill="#fff" />
-      <rect x="432" y="286" width="56" height="7" rx="3.5" className="fill-ky-text/70" />
-      <rect x="432" y="300" width="40" height="6" rx="3" className="fill-ky-text-disabled/70" />
-
-      {/* sparkles + online dot */}
-      <path d="M190 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" className="fill-ky-brand-400" />
-      <path d="M340 370l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" className="fill-ky-brand-300" />
-      <circle cx="338" cy="182" r="10" className="fill-ky-success stroke-ky-bg-surface" strokeWidth="4" />
     </svg>
   );
 }

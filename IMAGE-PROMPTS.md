@@ -10,6 +10,7 @@ change any code.
 | Product pages (hero + steps) | 1280 × 960 (4:3) | `.webp` |
 | About story | 1280 × 960 (4:3) | `.webp` |
 | Team photos | square, at least 600 × 600 | `.webp` |
+| Page banners (beside the page title) | 1200 × 900 (4:3) | `.webp` |
 
 Keep each file under about 250 KB (`squoosh.app` or Figma's WebP export works). Next.js resizes
 images per device. File names must match exactly, in lower case.
@@ -33,6 +34,45 @@ for any screenshots, never real customer names, numbers or emails.
 
 ---
 
+## Still missing (as of 21 Dec 2026)
+
+Until a file is added, the page shows a drawn illustration in its place (never an empty box).
+
+| File in `public/images/` | Page | Prompt |
+| --- | --- | --- |
+| `banners/careers.webp` | Careers | Page banners below |
+| `banners/about.webp` | About (top) | Page banners below |
+| `banners/trust.webp` | Trust & Security | Page banners below |
+| `banners/legal.webp` | Privacy, Terms, Cookies, Refund, Data deletion | Page banners below |
+| `about/team.webp` | About (Our story) | About page below: use a real team photo |
+| `products/ai-whatsapp-bot/hero.webp` | AI WhatsApp Bot | Product pages below |
+| `products/whatsapp-chatbot/hero.webp` | WhatsApp Chatbot | Product pages below |
+| `products/whatsapp-forms/hero.webp`, `step-1.webp` … `step-3.webp` | WhatsApp Forms | Product pages below |
+| `banners/contact.webp` | Contact | **Done** (illustration made with Figma AI). To use a photo instead, see below |
+
+## Page banners: `public/images/banners/`
+
+The picture beside the title on inner pages. 1200 × 900, `.webp`, under 250 KB. Keep the main
+subject on the right two-thirds; the frame crops a little on phones. These are photos or 3D
+scenes, so **don't** add the house-style UI paragraph above; add this instead:
+
+> Bright, airy, premium corporate look. White and very light pink background tones with
+> magenta-pink #D6336C accents (one or two objects, not everything). Soft natural light, shallow
+> depth of field, true-to-life colours. No text, no logos, no watermark, no distorted hands.
+
+**Which tool:** Figma AI draws people as flat illustrations (it won't make photo-real people), so for
+the Contact and Careers photos use ChatGPT (image), Google Gemini / Imagen, Midjourney, or Adobe
+Firefly, or buy a stock photo (Unsplash, Pexels, Adobe Stock: search "Indian customer support
+headset office", "Indian startup team office"). Objects and 3D scenes (About, Trust, Legal) work in
+Figma AI too. A real photo of the Kyra team is always better than an AI one for About and Careers.
+
+| File | Prompt |
+| --- | --- |
+| `contact.webp` | Photorealistic DSLR photograph, not an illustration. 85mm lens, f/2, natural window light. A friendly Indian woman in her late 20s working in customer support, wearing a slim black headset with a microphone, smiling naturally and looking just past the camera. She sits at a light wooden desk with an open laptop in a bright modern office. Real skin texture, natural hair, light beige blazer over a white top. Blurred background: white walls, green plants, a hint of soft pink. A pink (#D6336C) coffee mug on the desk. Person on the right third, calm empty space on the left. Editorial corporate photography. |
+| `careers.webp` | Photorealistic candid photograph of four young Indian professionals (two women, two men, mid-20s to early 30s, business-casual) collaborating around a white table with laptops and sticky notes in a bright modern startup office in Noida. One person is explaining something on a laptop screen while the others smile and listen. Large windows, green plants, a soft pink (#D6336C) accent wall or cushions in the background. Warm, energetic, inclusive mood. 35mm lens, natural light, shallow depth of field. |
+| `about.webp` | Photorealistic close-up of a tidy modern desk: an open laptop showing a clean CRM dashboard with a pink (#D6336C) sidebar and colourful pipeline cards (no readable text), beside a smartphone showing a WhatsApp-style chat with green and white bubbles, a notebook, a pen and a small plant. Soft morning light from a window, very light pink and white tones. Product-photography style, slightly elevated three-quarter angle. No people. |
+| `trust.webp` | Clean 3D render on a white and very light pink background: a glossy pink (#D6336C) shield with a white padlock symbol floating above an open silver laptop, with soft translucent glass cards around it (a key, a checkmark, a cloud). Soft studio lighting, gentle shadows, premium fintech style, lots of white space. |
+| `legal.webp` | Clean 3D render on a white and very light pink background: a neat stack of white paper documents with a pink (#D6336C) wax seal and a fountain pen, a small checkmark badge floating beside them. Soft studio lighting, gentle shadows, minimal premium style, lots of white space. |
 ## Home page: `public/images/home/`
 
 | File | Prompt |

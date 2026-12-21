@@ -2,7 +2,11 @@ import { CalendarDays, ChevronDown, FileText } from "lucide-react";
 import Link from "next/link";
 
 import { Reveal } from "@/components/motion/reveal";
+import { HeroImage } from "./hero-image";
 import { PageHero } from "./page-hero";
+
+/** One banner for every legal page (privacy, terms, cookies, refunds, data deletion). */
+const LEGAL_IMAGE = { src: "/images/banners/legal.webp", alt: "Documents with a seal of approval", width: 1200, height: 900 };
 
 export type LegalSection = {
   id: string;
@@ -39,7 +43,7 @@ export function LegalDocument({ data }: { data: LegalData }) {
 
   return (
     <>
-      <PageHero eyebrow="Legal" title={data.title} description={data.description} className="pb-10 sm:pb-12">
+      <PageHero eyebrow="Legal" title={data.title} description={data.description} className="pb-10 sm:pb-12" aside={<HeroImage image={LEGAL_IMAGE} className="max-w-[440px]" />}>
         <p className="inline-flex items-center gap-2 rounded-full border border-ky-border bg-ky-bg-surface px-3.5 py-1.5 text-xs text-ky-text-secondary">
           <CalendarDays className="size-3.5" aria-hidden /> Last updated: {data.lastUpdated}
         </p>

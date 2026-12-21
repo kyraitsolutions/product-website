@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ContactSection } from "@/components/sections/contact-section";
-import { ContactIllustration } from "@/components/sections/illustrations";
+import { HeroImage } from "@/components/sections/hero-image";
 import { OfficeMap } from "@/components/sections/office-map";
 import { PageHero } from "@/components/sections/page-hero";
 import { pageMetadata } from "@/lib/seo";
@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({ title: d.seo.title, description
 export default function ContactPage() {
   return (
     <>
-      <PageHero {...d.hero} className="pb-8 sm:pb-10" aside={<ContactIllustration className="mx-auto h-auto w-full max-w-[500px]" />} />
+      <PageHero {...d.hero} className="pb-8 sm:pb-10" aside={<HeroImage image={d.hero.image} />} />
       <ContactSection showHeading={false} />
       <OfficeMap />
     </>

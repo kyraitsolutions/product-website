@@ -6,9 +6,12 @@ import Link from "next/link";
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Faq } from "@/components/sections/faq";
+import { HeroImage } from "@/components/sections/hero-image";
 import { PageHero } from "@/components/sections/page-hero";
 import { cn } from "@/lib/utils";
 import { data } from "./data";
+
+const TRUST_IMAGE = { src: "/images/banners/trust.webp", alt: "A padlock and shield over a laptop, standing for data security", width: 1200, height: 900 };
 
 export const metadata: Metadata = pageMetadata({ title: "Trust & Security", description: data.trustCenter.subtitle, path: "/trust-and-security" });
 
@@ -33,8 +36,8 @@ export default function TrustPage() {
 
   return (
     <>
-      <PageHero eyebrow="Trust Center" title={trustCenter.title} description={trustCenter.subtitle}>
-        <nav aria-label="Trust Center sections" className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2">
+      <PageHero eyebrow="Trust Center" title={trustCenter.title} description={trustCenter.subtitle} aside={<HeroImage image={TRUST_IMAGE} />}>
+        <nav aria-label="Trust Center sections" className="flex max-w-4xl flex-wrap gap-2">
           {sections.map((s) => {
             const Icon = ICONS[s.icon] ?? ShieldCheck;
             return (
