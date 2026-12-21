@@ -220,6 +220,33 @@
   p { text-wrap: pretty; }
   ::selection { background: var(--ky-brand-200); color: var(--ky-brand-950); }
   :focus-visible { outline: 2px solid var(--ky-ring); outline-offset: 2px; }
+
+  /* Scrollbar: slim, rounded, brand pink (page and every scrolling box). */
+  html {
+    --ky-scrollbar-track: var(--ky-bg-surface-sunken);
+    --ky-scrollbar-thumb: var(--ky-brand-300);
+    --ky-scrollbar-thumb-hover: var(--ky-brand-500);
+  }
+  html.dark {
+    --ky-scrollbar-thumb: color-mix(in srgb, var(--ky-brand-500) 55%, var(--ky-bg-surface));
+    --ky-scrollbar-thumb-hover: var(--ky-brand-500);
+  }
+  /* Chrome, Edge, Safari. */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--ky-scrollbar-track); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--ky-scrollbar-thumb);
+    border-radius: 999px;
+    /* The track-coloured border makes the pill look slimmer than its 10px hit area. */
+    border: 2px solid var(--ky-scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ky-scrollbar-thumb-hover); }
+  ::-webkit-scrollbar-corner { background: var(--ky-scrollbar-track); }
+  /* Firefox only allows colours and width. (Chrome would drop the rounded style above if it saw
+     scrollbar-color, so this is for Firefox only.) */
+  @supports (-moz-appearance: none) {
+    html { scrollbar-width: thin; scrollbar-color: var(--ky-scrollbar-thumb) var(--ky-scrollbar-track); }
+  }
 }
 
 @layer utilities {
