@@ -12,17 +12,16 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
 import { contact } from "@/data/site";
-import { applyUrl, getJobs } from "@/lib/careers";
-import { env } from "@/lib/env";
+import { applyUrl, getCareers } from "@/lib/careers";
 import { careersData as d } from "./data";
 
 export const metadata: Metadata = pageMetadata({ title: "Careers at Kyra IT Solutions, Noida", description: d.hero.description, path: "/careers" });
 
-// Rebuilt every 5 minutes, or at once when a job changes in the dashboard.
+// Rebuilt at most every 5 minutes, so dashboard changes show up within that time.
 export const revalidate = 300;
 
 export default async function CareersPage() {
-  const jobs = await getJobs();
+  const { fromDashboard, jobs } = await getCareers();
   return (
     <>
       <PageHero {...d.hero} aside={<HeroImage image={d.hero.image} />}>
@@ -82,13 +81,13 @@ export default async function CareersPage() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="font-ky-heading text-2xl font-semibold text-ky-text sm:text-3xl">{d.noRole.title}</h2>
           <p className="mt-3 leading-7 text-ky-text-secondary">{d.noRole.description}</p>
-          {!env.careersFromDashboard && (
+          {!fromDashboard && (
             <Button asChild size="lg" className="mt-7">
               <a href={`mailto:${contact.careersEmail}?subject=${encodeURIComponent("Resume: general application")}`}><Send aria-hidden /> {d.noRole.cta}</a>
             </Button>
           )}
         </Reveal>
-        {env.careersFromDashboard && (
+        {fromDashboard && (
           <div id="apply" className="mx-auto mt-10 max-w-3xl scroll-mt-24">
             <JobApplicationForm applyUrl={applyUrl} />
           </div>

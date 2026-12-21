@@ -18,12 +18,6 @@ export const env = {
     process.env.NEXT_PUBLIC_CHATBOT_SCRIPT_URL ?? "https://chatbot.kyraitsolutions.com/widget/chatbot-script.js",
   /** Kyra API (no /api at the end). The careers page reads jobs here and the job form sends applications here. */
   apiUrl: (process.env.NEXT_PUBLIC_API_URL ?? "https://api.v1.kyraitsolutions.com").replace(/\/+$/, ""),
-  /**
-   * "true": jobs come from the Kyra dashboard (Company › Careers) and each job has an application
-   * form. Anything else: the jobs in src/app/(site)/careers/data.ts and "apply by email".
-   * Turn it on only after the backend's careers release is live and the jobs are imported.
-   */
-  careersFromDashboard: process.env.NEXT_PUBLIC_CAREERS_FROM_DASHBOARD === "true",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "G-9ZL99B2QL2",
   clarityId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "xftnwo02br",
 };

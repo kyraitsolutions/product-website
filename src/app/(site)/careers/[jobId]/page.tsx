@@ -10,7 +10,7 @@ import { JobApplicationForm } from "@/components/sections/job-application-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { brand, contact } from "@/data/site";
-import { applyUrl, getJob, getJobs } from "@/lib/careers";
+import { applyUrl, getCareers, getJob } from "@/lib/careers";
 import { env } from "@/lib/env";
 
 // One static page per open role, rebuilt every 5 minutes (or at once when the dashboard asks).
@@ -18,7 +18,7 @@ import { env } from "@/lib/env";
 export const revalidate = 300;
 export const dynamicParams = true;
 export async function generateStaticParams() {
-  return (await getJobs()).map((job) => ({ jobId: job.id }));
+  return (await getCareers()).jobs.map((job) => ({ jobId: job.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/careers/[jobId]">): Promise<Metadata> {
@@ -37,8 +37,8 @@ export default async function JobPage({ params }: PageProps<"/careers/[jobId]">)
   const job = await getJob(jobId);
   if (!job) notFound();
 
-  // With the dashboard on, people apply with the form below; otherwise by email.
-  const withForm = env.careersFromDashboard;
+  // Jobs from the dashboard take applications with the form below; the built-in list, by email.
+  const withForm = (await getCareers()).fromDashboard;
   const applyHref = withForm ? "#apply" : `mailto:${contact.careersEmail}?subject=${encodeURIComponent(`Application: ${job.title}`)}`;
   const closes = job.closesAt ? new Date(job.closesAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : null;
   const lists = [

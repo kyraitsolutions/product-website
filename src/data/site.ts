@@ -21,6 +21,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+/** Kyra's own workspace in the Kyra dashboard: its chatbot, lead form and careers. */
+export const kyraWorkspaceId = "6a7c854242116e6531df0bcb";
+
 export const brand = {
   name: "Kyra",
   legalName: "Kyra IT Solutions Private Limited",
