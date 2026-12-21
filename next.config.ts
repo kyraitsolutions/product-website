@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
       { source: "/brand/:path*", headers: [publicAssetCache] },
     ];
   },
-  // Old URLs from the Vite site that now live elsewhere.
+  // Old URLs from the previous website that now live elsewhere.
   async redirects() {
     return [
       { source: "/features", destination: "/#features", permanent: true },
