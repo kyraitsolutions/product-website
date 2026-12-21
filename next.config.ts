@@ -10,6 +10,8 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Strict-Transport-Security", value: "max-age=63072000" },
+  // Keeps other sites' windows from reaching this one; popups (WhatsApp, social links) still work.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
 ];
 
@@ -20,6 +22,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false, // don't advertise the framework in an X-Powered-By header
   compress: true,
+  // Tailwind CSS is small, so put it inside each page instead of a separate render-blocking file.
+  experimental: { inlineCss: true },
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // optimised images: keep for 30 days

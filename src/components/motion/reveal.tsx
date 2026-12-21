@@ -14,18 +14,23 @@ const OFFSET: Record<Direction, { x?: number; y?: number }> = {
   none: {},
 };
 
-/** Fades and slides its children in the first time they scroll into view. */
+/**
+ * Fades and slides its children in the first time they scroll into view. Use fade={false}
+ * above the fold: the content is then visible in the first paint (only the slide animates),
+ * which keeps the page's largest paint fast and text readable from the start.
+ */
 export function Reveal({
   direction = "up",
   delay = 0,
   duration = 0.6,
+  fade = true,
   as = "div",
   ...props
-}: HTMLMotionProps<"div"> & { direction?: Direction; delay?: number; duration?: number; as?: "div" | "section" | "li" }) {
+}: HTMLMotionProps<"div"> & { direction?: Direction; delay?: number; duration?: number; fade?: boolean; as?: "div" | "section" | "li" }) {
   const Component = motion[as] as typeof motion.div;
   return (
     <Component
-      initial={{ opacity: 0, ...OFFSET[direction] }}
+      initial={{ opacity: fade ? 0 : 1, ...OFFSET[direction] }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
       transition={{ duration, delay, ease: EASE }}

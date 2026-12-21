@@ -54,6 +54,7 @@ export function PhoneCountrySelect({
       onChange={onChange}
       options={options}
       searchPlaceholder="Search country or code"
+      ariaLabel="Country code"
       minPanelWidth={300}
       className={cn("w-[124px] shrink-0", className)}
       renderValue={(o) => (

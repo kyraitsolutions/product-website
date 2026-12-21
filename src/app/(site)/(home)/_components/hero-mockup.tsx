@@ -96,7 +96,7 @@ export function HeroMockup() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-xs font-semibold text-ky-text">Priya Sharma</span>
-                <span className="block text-[11px] text-ky-success">● Online · WhatsApp</span>
+                <span className="block text-xs text-ky-success">● Online · WhatsApp</span>
               </span>
               <span className="hidden items-center gap-1 rounded-full bg-ky-primary-subtle px-2 py-1 text-[10px] font-semibold text-ky-primary-text sm:inline-flex">
                 <Bot className="size-3" /> AI agent replying

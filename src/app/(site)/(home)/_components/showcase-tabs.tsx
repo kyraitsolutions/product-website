@@ -50,7 +50,7 @@ export function ShowcaseTabs({ tabs, images }: { tabs: Tab[]; images: ReactNode[
               role="tab"
               id={`tab-${t.id}`}
               aria-selected={i === index}
-              aria-controls={`panel-${t.id}`}
+              aria-controls={i === index ? `panel-${t.id}` : undefined}
               onClick={() => { setIndex(i); setAutoplay(false); }}
               className={cn(
                 "relative shrink-0 overflow-hidden rounded-full px-4 py-2 text-sm font-medium transition-colors",

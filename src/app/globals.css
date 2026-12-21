@@ -32,7 +32,7 @@
   --ky-border: #E5E7EB;
   --ky-border-strong: #D1D5DB;
   --ky-text: #1F2937;
-  --ky-text-secondary: #6B7280;
+  --ky-text-secondary: #5F6673; /* 5.2:1 on the grey tab background (was #6B7280, 4.4:1) */
   --ky-text-disabled: #9CA3AF;
 
   --ky-primary: var(--ky-brand-solid);
@@ -45,7 +45,7 @@
   --ky-primary-subtle-border: var(--ky-brand-200);
   --ky-ring: color-mix(in srgb, var(--ky-brand-400) 50%, transparent);
 
-  --ky-success: #16A34A;
+  --ky-success: #15803D; /* 5:1 on white (was #16A34A, 3.3:1) */
   --ky-success-bg: #F0FDF4;
   --ky-warning: #B45309;
   --ky-warning-bg: #FFFBEB;

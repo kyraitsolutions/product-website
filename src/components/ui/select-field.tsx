@@ -30,6 +30,7 @@ export function SelectField({
   triggerClassName,
   renderValue,
   minPanelWidth = 220,
+  ariaLabel,
 }: {
   id?: string;
   name?: string;
@@ -46,6 +47,8 @@ export function SelectField({
   renderValue?: (option: SelectOption) => ReactNode;
   /** The open list is at least this wide (px), e.g. when the trigger is narrow but names are long. */
   minPanelWidth?: number;
+  /** Name for screen readers when there is no visible <label for={id}>. */
+  ariaLabel?: string;
 }) {
   const autoId = useId();
   const listId = `${id ?? autoId}-list`;
@@ -108,8 +111,9 @@ export function SelectField({
             id={id}
             type="button"
             role="combobox"
+            aria-label={ariaLabel}
             aria-expanded={open}
-            aria-controls={listId}
+            aria-controls={open ? listId : undefined}
             aria-haspopup="listbox"
             aria-invalid={invalid || undefined}
             aria-required={required || undefined}
