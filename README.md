@@ -111,5 +111,6 @@ Never commit `.env` or `.env.local`.
 
 ## Deploying
 
-Vercel builds the site with no extra settings (framework preset: Next.js). The live branch is
+`vercel.json` tells Vercel to build this as Next.js (the project was first set up for the old
+Vite site, which expected a `dist` folder). The live branch is
 `pre-prod`. Do the work on a feature branch and merge it only after a review.
