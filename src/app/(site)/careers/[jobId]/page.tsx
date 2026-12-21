@@ -1,34 +1,42 @@
-import { ArrowLeft, Briefcase, Building2, CheckCircle2, Clock, MapPin, Send } from "lucide-react";
+import { ArrowLeft, Briefcase, Building2, CalendarClock, CheckCircle2, Clock, IndianRupee, MapPin, Send } from "lucide-react";
 import type { Metadata } from "next";
 
-import { pageMetadata } from "@/lib/seo";
+import { jobPostingLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Reveal } from "@/components/motion/reveal";
+import { JobApplicationForm } from "@/components/sections/job-application-form";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
-import { contact } from "@/data/site";
-import { jobs } from "../data";
+import { brand, contact } from "@/data/site";
+import { applyUrl, getJob, getJobs } from "@/lib/careers";
+import { env } from "@/lib/env";
 
-// One static page per role; unknown ids are a 404.
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return jobs.map((job) => ({ jobId: job.id }));
+// One static page per open role, rebuilt every 5 minutes (or at once when the dashboard asks).
+// A job opened after the last build is built on its first visit; a closed one becomes a 404.
+export const revalidate = 300;
+export const dynamicParams = true;
+export async function generateStaticParams() {
+  return (await getJobs()).map((job) => ({ jobId: job.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/careers/[jobId]">): Promise<Metadata> {
   const { jobId } = await params;
-  const job = jobs.find((j) => j.id === jobId);
+  const job = await getJob(jobId);
   if (!job) return {};
   return pageMetadata({ title: `${job.title} | Careers`, description: job.overview, path: `/careers/${job.id}` });
 }
 
 export default async function JobPage({ params }: PageProps<"/careers/[jobId]">) {
   const { jobId } = await params;
-  const job = jobs.find((j) => j.id === jobId);
+  const job = await getJob(jobId);
   if (!job) notFound();
 
-  const applyHref = `mailto:${contact.careersEmail}?subject=${encodeURIComponent(`Application: ${job.title}`)}`;
+  // With the dashboard on, people apply with the form below; otherwise by email.
+  const withForm = env.careersFromDashboard;
+  const applyHref = withForm ? "#apply" : `mailto:${contact.careersEmail}?subject=${encodeURIComponent(`Application: ${job.title}`)}`;
+  const closes = job.closesAt ? new Date(job.closesAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : null;
   const lists = [
     { title: "Responsibilities", items: job.responsibilities },
     { title: "Requirements", items: job.requirements },
@@ -36,6 +44,7 @@ export default async function JobPage({ params }: PageProps<"/careers/[jobId]">)
 
   return (
     <div className="ky-container pb-24 pt-10 sm:pt-14">
+      <JsonLd data={jobPostingLd(env.siteUrl, { name: brand.name, legalName: brand.legalName, logo: `${env.siteUrl}/favicon.png` }, job)} />
       <Button asChild variant="ghost" size="sm" className="-ml-3">
         <Link href="/careers#openings"><ArrowLeft aria-hidden /> All roles</Link>
       </Button>
@@ -50,7 +59,8 @@ export default async function JobPage({ params }: PageProps<"/careers/[jobId]">)
                 [Briefcase, job.type],
                 [MapPin, job.location],
                 [Clock, job.experience],
-              ].map(([Icon, text]) => {
+                ...(job.salary ? [[IndianRupee, job.salary]] : []),
+              ].filter(([, text]) => text).map(([Icon, text]) => {
                 const I = Icon as typeof Briefcase;
                 return (
                   <li key={text as string} className="inline-flex items-center gap-1.5 rounded-full border border-ky-border bg-ky-bg-surface px-3 py-1.5 text-ky-text">
@@ -118,7 +128,9 @@ export default async function JobPage({ params }: PageProps<"/careers/[jobId]">)
                 [Briefcase, "Employment", job.type],
                 [Clock, "Experience", job.experience],
                 [MapPin, "Location", job.location],
-              ].map(([Icon, k, v]) => {
+                ...(job.salary ? [[IndianRupee, "Salary", job.salary]] : []),
+                ...(closes ? [[CalendarClock, "Apply by", closes]] : []),
+              ].filter(([, , v]) => v).map(([Icon, k, v]) => {
                 const I = Icon as typeof Briefcase;
                 return (
                   <div key={k as string} className="flex items-center gap-3">
@@ -134,10 +146,25 @@ export default async function JobPage({ params }: PageProps<"/careers/[jobId]">)
             <Button asChild size="lg" className="mt-6 w-full">
               <a href={applyHref}><Send aria-hidden /> Apply now</a>
             </Button>
-            <p className="mt-3 text-center text-xs text-ky-text-secondary">Email your resume to {contact.careersEmail}</p>
+            <p className="mt-3 text-center text-xs text-ky-text-secondary">{withForm ? "Takes about 3 minutes. Have your resume ready." : `Email your resume to ${contact.careersEmail}`}</p>
           </Reveal>
         </aside>
       </div>
+
+      {withForm && (
+        <section id="apply" aria-labelledby="apply-title" className="mt-16 scroll-mt-24 border-t border-ky-border pt-14">
+          <div className="mx-auto max-w-3xl">
+            <Reveal>
+              <p className="text-sm font-semibold text-ky-primary-text">Apply</p>
+              <h2 id="apply-title" className="mt-2 font-ky-heading text-2xl font-semibold text-ky-text sm:text-3xl">Apply for {job.title}</h2>
+              <p className="mt-3 leading-7 text-ky-text-secondary">Fill in the form and attach your resume. It goes straight to our hiring team.</p>
+            </Reveal>
+            <div className="mt-8">
+              <JobApplicationForm applyUrl={applyUrl} jobId={job.id} jobTitle={job.title} />
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -1,4 +1,7 @@
-/** /careers — page text and open roles. Add a role by copying one object in `jobs`; its `id` is the URL. */
+/**
+ * /careers page text. `jobs` below is only used while NEXT_PUBLIC_CAREERS_FROM_DASHBOARD is off;
+ * once it's on, jobs are managed in the Kyra dashboard (Company › Careers) and this list can go.
+ */
 import { GraduationCap, Heart, Sparkles, Users } from "lucide-react";
 
 export type Job = {
@@ -15,6 +18,10 @@ export type Job = {
   goodToHave?: string[];
   benefits: string[];
   hiringProcess?: string[];
+  /** From the dashboard only. */
+  salary?: string;
+  postedAt?: string | null;
+  closesAt?: string | null;
 };
 
 export const careersData = {

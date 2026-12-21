@@ -54,3 +54,29 @@ export function faqLd(items: { question: string; answer: string }[]) {
     mainEntity: items.map((q) => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: q.answer } })),
   };
 }
+
+/** schema.org JobPosting, so open roles can appear in Google's job search. */
+export function jobPostingLd(
+  siteUrl: string,
+  org: { name: string; legalName: string; logo: string },
+  job: { id: string; title: string; overview: string; responsibilities: string[]; requirements: string[]; type: string; location: string; postedAt?: string | null; closesAt?: string | null },
+) {
+  const remote = /remote/i.test(job.location);
+  const employment: Record<string, string> = { "Full Time": "FULL_TIME", "Part Time": "PART_TIME", Internship: "INTERN", Contract: "CONTRACTOR", Freelance: "CONTRACTOR" };
+  const list = (title: string, items: string[]) => (items.length ? `<p><strong>${title}</strong></p><ul>${items.map((i) => `<li>${i.replace(/</g, "&lt;")}</li>`).join("")}</ul>` : "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: job.title,
+    description: `<p>${job.overview.replace(/</g, "&lt;")}</p>${list("Responsibilities", job.responsibilities)}${list("Requirements", job.requirements)}`,
+    datePosted: (job.postedAt ?? new Date().toISOString()).slice(0, 10),
+    ...(job.closesAt ? { validThrough: job.closesAt } : {}),
+    employmentType: employment[job.type] ?? "OTHER",
+    hiringOrganization: { "@type": "Organization", name: org.legalName, sameAs: siteUrl, logo: org.logo },
+    ...(remote
+      ? { jobLocationType: "TELECOMMUTE", applicantLocationRequirements: { "@type": "Country", name: "India" } }
+      : { jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: job.location, addressCountry: "IN" } } }),
+    directApply: true,
+    url: `${siteUrl}/careers/${job.id}`,
+  };
+}

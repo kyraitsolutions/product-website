@@ -5,16 +5,23 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { JobApplicationForm } from "@/components/sections/job-application-form";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
 import { contact } from "@/data/site";
-import { careersData as d, jobs } from "./data";
+import { applyUrl, getJobs } from "@/lib/careers";
+import { env } from "@/lib/env";
+import { careersData as d } from "./data";
 
 export const metadata: Metadata = pageMetadata({ title: "Careers at Kyra IT Solutions, Noida", description: d.hero.description, path: "/careers" });
 
-export default function CareersPage() {
+// Rebuilt every 5 minutes, or at once when a job changes in the dashboard.
+export const revalidate = 300;
+
+export default async function CareersPage() {
+  const jobs = await getJobs();
   return (
     <>
       <PageHero {...d.hero}>
@@ -30,7 +37,7 @@ export default function CareersPage() {
       </Section>
 
       <Section id="openings">
-        <SectionHeading title={d.openings.title} description={`${d.openings.description} ${jobs.length} open roles.`} />
+        <SectionHeading title={d.openings.title} description={jobs.length ? `${d.openings.description} ${jobs.length} open ${jobs.length === 1 ? "role" : "roles"}.` : "No openings right now. New roles appear here first."} />
         {/* Card grid; each card opens the full role page with the description, requirements and apply button. */}
         <Stagger gap={0.04} className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {jobs.map((job) => (
@@ -62,16 +69,29 @@ export default function CareersPage() {
             </StaggerItem>
           ))}
         </Stagger>
+        {!jobs.length && (
+          <p className="mx-auto mt-8 max-w-xl text-center leading-7 text-ky-text-secondary">
+            We&apos;re not hiring for a specific role at the moment, but we&apos;re always glad to meet good people.{" "}
+            <Link href="#apply" className="font-semibold text-ky-primary-text underline-offset-4 hover:underline">Send us your resume</Link>.
+          </p>
+        )}
       </Section>
 
       <Section tone="muted">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="font-ky-heading text-2xl font-semibold text-ky-text sm:text-3xl">{d.noRole.title}</h2>
           <p className="mt-3 leading-7 text-ky-text-secondary">{d.noRole.description}</p>
-          <Button asChild size="lg" className="mt-7">
-            <a href={`mailto:${contact.careersEmail}?subject=${encodeURIComponent("Resume: general application")}`}><Send aria-hidden /> {d.noRole.cta}</a>
-          </Button>
+          {!env.careersFromDashboard && (
+            <Button asChild size="lg" className="mt-7">
+              <a href={`mailto:${contact.careersEmail}?subject=${encodeURIComponent("Resume: general application")}`}><Send aria-hidden /> {d.noRole.cta}</a>
+            </Button>
+          )}
         </Reveal>
+        {env.careersFromDashboard && (
+          <div id="apply" className="mx-auto mt-10 max-w-3xl scroll-mt-24">
+            <JobApplicationForm applyUrl={applyUrl} />
+          </div>
+        )}
       </Section>
     </>
   );

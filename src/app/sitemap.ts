@@ -2,9 +2,13 @@ import type { MetadataRoute } from "next";
 
 import { freeTools, legalLinks, productGroups } from "@/data/site";
 import { env } from "@/lib/env";
-import { jobs } from "./(site)/careers/data";
+import { getJobs } from "@/lib/careers";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Open jobs change between deploys, so the sitemap refreshes like the careers pages.
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const jobs = await getJobs();
   const paths = [
     "/",
     "/pricing",

@@ -24,7 +24,7 @@ prices, FAQs, links or images, edit only that file. You don't need to touch layo
 | WhatsApp link & QR tool | `src/app/product/whatsapp-link-qr/data.ts` |
 | Pricing `/pricing` | plans: `src/data/pricing.ts`; page text and FAQ: `src/app/pricing/data.ts` |
 | About, Contact, Team, Careers, AI Sales Agent | `src/app/<page>/data.ts` |
-| Job openings | `src/app/careers/data.ts` (`jobs`); each job gets its own `/careers/<id>` page |
+| Job openings | The Kyra dashboard, Company › Careers (see below). Without it: `src/app/(site)/careers/data.ts` |
 | Privacy, Terms, Cookies, Trust & Security | `src/app/<page>/data.ts` |
 | Menu, footer, contact details, social links, product list | `src/data/site.ts` |
 
@@ -37,17 +37,26 @@ Titles use `{ title, highlight }`. The `highlight` words appear in the brand gra
 menu and sitemap. To bring it back, set `TEAM_PAGE_LIVE = true` in `src/app/team/page.tsx`,
 restore the link in `companyLinks` (`src/data/site.ts`) and add `/team` back to `src/app/sitemap.ts`.
 
-### Later: careers connected to the dashboard
+### Careers: managed in the Kyra dashboard
 
-The Kyra dashboard has no jobs or careers module yet, so open roles live in
-`src/app/careers/data.ts` and applicants apply by email. When the dashboard gets one:
+Jobs and applications live in the Kyra dashboard, **Company › Careers** (Kyra's own workspace only).
+Set `NEXT_PUBLIC_CAREERS_FROM_DASHBOARD=true` to use it:
 
-- Post and close jobs from the dashboard; the website reads them from the API (rebuild or
-  revalidate on change) instead of `jobs` in `data.ts`.
-- Replace the email "Apply now" with an application form (name, email, phone, resume upload,
-  cover note) that creates an applicant in the dashboard.
-- Keep the URL shape `/careers/<id>` so existing links and the sitemap keep working.
+- The careers page and each `/careers/<job>` page show the dashboard's **open** jobs. Draft, closed
+  and expired jobs aren't shown, and their pages return 404. Pages refresh at most every 5 minutes,
+  and **at once** when someone saves a job (the dashboard calls `POST /api/careers/refresh` with
+  `CAREERS_REVALIDATE_SECRET`).
+- Each job page ends with an application form (name, email, phone, city, experience, notice period,
+  company, LinkedIn, portfolio, resume, a short note, consent). "Don't see the right role?" has the
+  same form for general applications. Applications go straight to the dashboard, and the resume is
+  emailed to HR (it isn't stored). The applicant gets a confirmation email.
+- Each job page carries Google "JobPosting" data, so open roles can show in Google's job search.
+- If the API can't be reached while building, the build stops rather than publishing an empty
+  careers page; an already-published page stays as it was.
 
+With the setting off (the default), jobs come from `src/app/(site)/careers/data.ts` and people apply
+by email, as before. Turn it on only after the backend's careers release is live and the 20 jobs are
+imported (`crm-backend/DEPLOY.md`). After that, `jobs` in `data.ts` can be deleted.
 **Adding a product:** copy one folder in `src/app/product/` (for example `lead-centre`),
 rename it, edit its `data.ts`, and add it to `productGroups` in `src/data/site.ts`. The menu,
 footer, related-products strip and sitemap then pick it up.
@@ -94,6 +103,9 @@ waitlist forms will show an error.
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL (used by the sitemap, OG tags and structured data) |
 | `NEXT_PUBLIC_LEAD_WEBHOOK_URL` / `_TOKEN` | Where the contact and waitlist forms send leads (Kyra lead webhook) |
 | `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID` | Google Analytics and Microsoft Clarity |
+| `NEXT_PUBLIC_API_URL` | The Kyra API (default `https://api.v1.kyraitsolutions.com`), for careers jobs and applications |
+| `NEXT_PUBLIC_CAREERS_FROM_DASHBOARD` | `true`: jobs and applications go through the dashboard (see Careers above). Default off |
+| `CAREERS_REVALIDATE_SECRET` | Long random value, the same as the backend's `CAREERS_WEBSITE_REVALIDATE_SECRET`. Server-only (no `NEXT_PUBLIC_`) |
 
 Never commit `.env` or `.env.local`.
 
