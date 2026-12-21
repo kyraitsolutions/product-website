@@ -25,7 +25,9 @@ export const aboutData = {
       "Every conversation with a customer tells you something useful: what they need, what they can spend and when they want to buy. Most CRMs leave that buried in chat logs.",
       "We started Kyra to close the gap between capturing a lead and understanding it: one platform where chatbots, WhatsApp, Instagram and email feed a CRM that qualifies leads for you.",
     ],
-    image: { src: "/images/about/team.webp", alt: "The Kyra team working together in the office", width: 1280, height: 960 } satisfies ImageData,
+    // No team photo yet, so this reuses the Careers banner (an AI scene, not the real team). When
+    // you have a real team photo, save it as /images/about/team.webp and point src back at it.
+    image: { src: "/images/banners/careers.webp", alt: "A small team working together around laptops in a bright office", width: 1200, height: 900 } satisfies ImageData,
   },
   missionVision: [
     {

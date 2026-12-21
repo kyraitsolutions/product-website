@@ -45,12 +45,12 @@ for any screenshots, never real customer names, numbers or emails.
 ## Still missing (as of 21 Dec 2026)
 
 Until a file is added, the page shows a drawn illustration or initials in its place (never an
-empty box). Only real photos are left; every AI image is done.
+empty box). Nothing is missing on any live page; the two rows below are optional real photos.
 
 | File in `public/images/` | Page | What it needs |
 | --- | --- | --- |
-| `about/team.webp` | About (Our story) | A real photo of the Kyra team (see About page below) |
-| `team/<name>.webp` | Team | Real head-and-shoulders photos (see Team page below) |
+| `about/team.webp` | About (Our story) | Optional. Uses the Careers banner picture until a real team photo exists; then save it here and point `story.image.src` in `src/app/(site)/about/data.ts` back to it |
+| `team/<name>.webp` | Team | Only if the Team page is turned on (it is hidden now: it still has placeholder names) |
 
 Done on 21 Dec 2026: the Careers, About, Trust and legal banners; the AI WhatsApp Bot and
 WhatsApp Chatbot heroes; WhatsApp Forms hero and steps 1–3. `banners/contact.webp` is a Figma AI
