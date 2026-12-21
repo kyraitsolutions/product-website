@@ -15,48 +15,16 @@ change any code.
 Keep each file under about 250 KB (`squoosh.app` or Figma's WebP export works). Next.js resizes
 images per device. File names must match exactly, in lower case.
 
-## Make them all in one go (paste this into the AI tool)
+## Make them all in one go
 
-Copy everything in the box below into the AI tool or agent, along with this whole file. It tells
-the tool to make every missing image in order without stopping to ask anything.
+All the AI images are done (21 Dec 2026). If you add new image slots later, paste the list of
+missing paths into an AI tool with this rule set: make every image in order without asking
+questions; use the prompt and style paragraph from this file; save each as `.webp` under 250 KB
+at its exact path, or, if the tool can't save files (Figma), place each on the canvas as its own
+frame named with its path; never report an image as done unless it is saved or on the canvas.
 
-```text
-You are making the missing images for the Kyra website. Work fully on your own.
-
-Rules:
-- Do NOT ask me any questions, offer choices, or ask what to do next. Never stop to wait for me.
-- Make ALL the images in the list below, one after another, in this order, without a pause.
-- Where something is unclear, choose the sensible option yourself and keep going.
-- For each image, use its prompt from this file plus the style paragraph its section names:
-  page banners use the "Bright, airy, premium corporate look" paragraph; product images use the
-  "House style" paragraph.
-- Size: page banners 1200 x 900, product images 1280 x 960. No text you can't read, no logos,
-  no watermarks.
-- Save each as .webp, under 250 KB, at exactly the path given, inside public/.
-- If you can't save files (for example inside Figma), put EACH image on the canvas as its own
-  frame of the size above, named with its path (for example "banners/careers.webp"), side by
-  side in one row. The images themselves must be on the canvas: a list or table saying "Done"
-  is not enough. Never report an image as done unless it is visible on the canvas or saved.
-- If an image fails, try once more with a simpler version of its prompt. If it fails again, skip
-  it, note why, and go straight on to the next one.
-- Don't change any code, and don't touch any other file.
-- Only after the last image, give one short table: path, done or skipped, and a note.
-
-Images to make (10):
-1.  public/images/banners/careers.webp           (Page banners: careers.webp)
-2.  public/images/banners/about.webp             (Page banners: about.webp)
-3.  public/images/banners/trust.webp             (Page banners: trust.webp)
-4.  public/images/banners/legal.webp             (Page banners: legal.webp)
-5.  public/images/products/ai-whatsapp-bot/hero.webp     (Product pages: ai-whatsapp-bot hero)
-6.  public/images/products/whatsapp-chatbot/hero.webp    (Product pages: whatsapp-chatbot hero)
-7.  public/images/products/whatsapp-forms/hero.webp      (Product pages: whatsapp-forms hero)
-8.  public/images/products/whatsapp-forms/step-1.webp    (Product pages: whatsapp-forms step-1)
-9.  public/images/products/whatsapp-forms/step-2.webp    (Product pages: whatsapp-forms step-2)
-10. public/images/products/whatsapp-forms/step-3.webp    (Product pages: whatsapp-forms step-3)
-
-Skip the About team photo (about/team.webp) and the team page photos: those must be real photos.
-Start with image 1 now.
-```
+Tools often save as PNG and add `.png` to the name (`hero.webp.png`). That's fine: convert to
+real WebP before committing (`squoosh.app`, or ask Claude), and never keep two copies.
 
 ## House style (add this to every prompt)
 
@@ -72,26 +40,21 @@ above and placed on a soft pink backdrop with a rounded window frame. Use the pr
 for AI tools (Midjourney, Firefly, Figma AI) or as a brief for a designer. Use a demo account
 for any screenshots, never real customer names, numbers or emails.
 
-> The two images left from the old site (`public/product/ai-chatbot-hero.jpg`,
-> `public/website-chatbot-hero.jpg`) use the old green style, so the new site doesn't use them.
-
 ---
 
 ## Still missing (as of 21 Dec 2026)
 
-Until a file is added, the page shows a drawn illustration in its place (never an empty box).
+Until a file is added, the page shows a drawn illustration or initials in its place (never an
+empty box). Only real photos are left; every AI image is done.
 
-| File in `public/images/` | Page | Prompt |
+| File in `public/images/` | Page | What it needs |
 | --- | --- | --- |
-| `banners/careers.webp` | Careers | Page banners below |
-| `banners/about.webp` | About (top) | Page banners below |
-| `banners/trust.webp` | Trust & Security | Page banners below |
-| `banners/legal.webp` | Privacy, Terms, Cookies, Refund, Data deletion | Page banners below |
-| `about/team.webp` | About (Our story) | About page below: use a real team photo |
-| `products/ai-whatsapp-bot/hero.webp` | AI WhatsApp Bot | Product pages below |
-| `products/whatsapp-chatbot/hero.webp` | WhatsApp Chatbot | Product pages below |
-| `products/whatsapp-forms/hero.webp`, `step-1.webp` … `step-3.webp` | WhatsApp Forms | Product pages below |
-| `banners/contact.webp` | Contact | **Done** (illustration made with Figma AI). To use a photo instead, see below |
+| `about/team.webp` | About (Our story) | A real photo of the Kyra team (see About page below) |
+| `team/<name>.webp` | Team | Real head-and-shoulders photos (see Team page below) |
+
+Done on 21 Dec 2026: the Careers, About, Trust and legal banners; the AI WhatsApp Bot and
+WhatsApp Chatbot heroes; WhatsApp Forms hero and steps 1–3. `banners/contact.webp` is a Figma AI
+illustration; to use a photo instead, see Page banners below.
 
 ## Page banners: `public/images/banners/`
 
