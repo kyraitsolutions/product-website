@@ -12,7 +12,7 @@ export function UseCases() {
             <span className="flex size-12 items-center justify-center rounded-ky-lg bg-ky-primary text-ky-primary-foreground transition-transform duration-300 group-hover:-rotate-6">
               <Icon className="size-5" aria-hidden />
             </span>
-            <h3 className="font-ky-heading text-lg font-semibold text-ky-text">{title}</h3>
+            <p className="font-ky-heading text-lg font-semibold text-ky-text">{title}</p>
           </div>
           <p className="mt-5 leading-7 text-ky-text-secondary">{description}</p>
           <ul className="mt-6 space-y-2.5">

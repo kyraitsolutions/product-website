@@ -25,7 +25,11 @@ export async function generateMetadata({ params }: PageProps<"/careers/[jobId]">
   const { jobId } = await params;
   const job = await getJob(jobId);
   if (!job) return {};
-  return pageMetadata({ title: `${job.title} | Careers`, description: job.overview, path: `/careers/${job.id}` });
+  // Overviews are often short; add the job facts so each page has a full, unique description.
+  const facts = `${job.type} ${job.title} job at Kyra IT Solutions, ${job.location}. ${job.experience} experience. Apply online.`;
+  const overview = job.overview.trim().replace(/\.?$/, ".");
+  const description = overview.length >= 110 ? overview : `${overview} ${facts}`;
+  return pageMetadata({ title: `${job.title} | Careers`, description: description.length <= 160 ? description : `${description.slice(0, 157).replace(/\s+\S*$/, "")}…`, path: `/careers/${job.id}` });
 }
 
 export default async function JobPage({ params }: PageProps<"/careers/[jobId]">) {

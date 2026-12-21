@@ -14,7 +14,7 @@ export function Steps({ items }: { items: StepItem[] }) {
             <span className="font-ky-heading text-sm font-semibold tabular-nums text-ky-primary-text">{String(i + 1).padStart(2, "0")}</span>
             <Icon className="size-5 text-ky-text-secondary" aria-hidden />
           </div>
-          <h3 className="mt-4 font-ky-heading text-base font-semibold text-ky-text">{title}</h3>
+          <p className="mt-4 font-ky-heading text-base font-semibold text-ky-text">{title}</p>
           {subtitle && <p className="mt-1 text-xs font-medium text-ky-text-secondary">{subtitle}</p>}
           <p className="mt-2 text-sm leading-6 text-ky-text-secondary">{description}</p>
         </StaggerItem>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect } from "react";
 
-import { countries, detectCountry, flagSrc } from "@/data/countries";
+import { countries, detectCountry, flagSrc, regionName } from "@/data/countries";
 import { cn } from "@/lib/utils";
 import { SelectField, type SelectOption } from "./select-field";
 
@@ -12,7 +12,7 @@ export function Flag({ code, className }: { code: string; className?: string }) 
   return (
     <Image
       src={flagSrc(code)}
-      alt=""
+      alt={`${regionName(code)} flag`}
       width={20}
       height={15}
       unoptimized

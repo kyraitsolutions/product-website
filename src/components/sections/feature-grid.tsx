@@ -51,7 +51,7 @@ export function FeatureGrid({
               <span className="rounded-ky-sm border border-ky-border px-2 py-0.5 text-[11px] font-medium text-ky-text-secondary">{tag}</span>
             )}
           </div>
-          <h3 className="mt-4 font-ky-heading text-[15px] font-semibold text-ky-text">{title}</h3>
+          <p className="mt-4 font-ky-heading text-[15px] font-semibold text-ky-text">{title}</p>
           <p className="mt-1.5 text-sm leading-6 text-ky-text-secondary">{description}</p>
         </StaggerItem>
       ))}

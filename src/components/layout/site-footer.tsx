@@ -36,10 +36,10 @@ export function SiteFooter() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.label}
                   className="flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-all hover:-translate-y-0.5 hover:border-ky-brand-400/60 hover:bg-ky-brand-700/30 hover:text-white"
                 >
                   <SocialIcon name={s.icon} className="size-4" />
+                  <span className="sr-only">{s.label}</span>
                 </a>
               </li>
             ))}
@@ -49,7 +49,7 @@ export function SiteFooter() {
         <div className="grid gap-10 sm:grid-cols-3">
           {footerColumns.map((col) => (
             <div key={col.title}>
-              <h2 className="font-ky-heading text-sm font-semibold text-white">{col.title}</h2>
+              <p className="font-ky-heading text-sm font-semibold text-white">{col.title}</p>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {col.links.map((link) => (
                   <li key={link.href}>

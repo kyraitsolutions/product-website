@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   title: { default: title, template: `%s | ${brand.name}` },
   description,
   applicationName: brand.product,
-  authors: [{ name: brand.company, url: env.siteUrl }],
   creator: brand.company,
   publisher: brand.company,
   category: "Business software",

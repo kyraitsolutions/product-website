@@ -38,8 +38,9 @@ export const homeData = {
 
   hero: {
     badge: "CRM for WhatsApp, Instagram and website leads",
-    title: "Capture, qualify and close leads from every chat",
-    highlight: "every chat",
+    // Holds the page title's keywords (WhatsApp CRM, chatbot, leads) for search engines.
+    title: "WhatsApp CRM & chatbot to capture, qualify and close leads",
+    highlight: "close leads",
     description:
       "Kyra answers enquiries on your website, WhatsApp and Instagram, asks the questions your sales team would ask, and saves every answer as a lead. Your team picks up from there in one shared inbox.",
     primaryCta: "Start free",

@@ -15,7 +15,7 @@ const DIAL =
 
 const POPULAR = 12;
 
-const regionName = (() => {
+export const regionName = (() => {
   try {
     const names = new Intl.DisplayNames(["en"], { type: "region" });
     return (code: string) => names.of(code) ?? code;

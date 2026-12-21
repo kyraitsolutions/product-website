@@ -61,7 +61,7 @@ export function PricingPlans() {
                   Most popular
                 </span>
               )}
-              <h3 className="font-ky-heading text-lg font-semibold text-ky-text">{plan.name}</h3>
+              <p className="font-ky-heading text-lg font-semibold text-ky-text">{plan.name}</p>
               <p className="mt-1.5 text-sm text-ky-text-secondary">{plan.description}</p>
               <div className="mt-6 flex items-end gap-1.5">
                 <span className="font-ky-heading text-4xl font-semibold tracking-tight text-ky-text">

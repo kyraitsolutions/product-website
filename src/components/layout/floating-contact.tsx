@@ -13,18 +13,18 @@ export function FloatingContact() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
         className="group relative flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110"
       >
         <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-[#25D366]/40 [animation-duration:2.4s]" />
         <SocialIcon name="whatsapp" className="relative size-6" />
+        <span className="sr-only">Chat with us on WhatsApp</span>
       </a>
       <a
         href={contact.phoneHref}
-        aria-label={`Call us on ${contact.phone}`}
         className="flex size-12 items-center justify-center rounded-full bg-ky-primary text-white shadow-lg ring-2 ring-white/70 transition-transform hover:scale-110 dark:ring-white/10"
       >
         <Phone className="size-5" aria-hidden />
+        <span className="sr-only">Call us on {contact.phone}</span>
       </a>
     </div>
   );

@@ -60,11 +60,13 @@ export function MobileNav() {
             <Accordion.Root type="multiple" defaultValue={["Conversations"]}>
               {sections.map((section) => (
                 <Accordion.Item key={section.id} value={section.id} className="border-b border-ky-border last:border-0">
-                  <Accordion.Header>
-                    <Accordion.Trigger className="group flex h-12 w-full items-center justify-between rounded-lg px-2 text-left text-[15px] font-semibold text-ky-text outline-none focus-visible:ring-2 focus-visible:ring-ky-ring">
-                      {section.label}
-                      <ChevronDown className="size-4 text-ky-text-secondary transition-transform duration-300 group-data-[state=open]:rotate-180" aria-hidden />
-                    </Accordion.Trigger>
+                  <Accordion.Header asChild>
+                    <div>
+                      <Accordion.Trigger className="group flex h-12 w-full items-center justify-between rounded-lg px-2 text-left text-[15px] font-semibold text-ky-text outline-none focus-visible:ring-2 focus-visible:ring-ky-ring">
+                        {section.label}
+                        <ChevronDown className="size-4 text-ky-text-secondary transition-transform duration-300 group-data-[state=open]:rotate-180" aria-hidden />
+                      </Accordion.Trigger>
+                    </div>
                   </Accordion.Header>
                   <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[ky-collapse_220ms_ease-out] data-[state=open]:animate-[ky-expand_260ms_ease-out]">
                     <ul className="pb-3">
