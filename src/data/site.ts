@@ -36,9 +36,9 @@ export const brand = {
 export const contact = {
   email: "support@kyraitsolutions.com",
   careersEmail: "support@kyraitsolutions.com",
-  phone: "+91 7906351589",
-  phoneHref: "tel:+917906351589",
-  whatsappNumber: "917906351589",
+  phone: "+91 80770 47639",
+  phoneHref: "tel:+918077047639",
+  whatsappNumber: "918077047639",
   whatsappMessage: "Hi, I'd like to know more about Kyra CRM.",
   address: ["Noida Sector 62, Delhi NCR", "Uttar Pradesh, India"],
   /** What the Contact page map searches for. Put the full office address (building, street) here to pin the exact door. */

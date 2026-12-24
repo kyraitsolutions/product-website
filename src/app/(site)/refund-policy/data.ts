@@ -52,7 +52,7 @@ export const data: LegalData = {
     {
       id: "contact",
       title: "Contact",
-      paragraphs: ["Kyra IT Solutions Private Limited, Sector 62, Noida, Uttar Pradesh, India. Email: support@kyraitsolutions.com. Phone: +91 7906351589."],
+      paragraphs: ["Kyra IT Solutions Private Limited, Sector 62, Noida, Uttar Pradesh, India. Email: support@kyraitsolutions.com. Phone: +91 80770 47639."],
     },
   ],
 };

@@ -24,7 +24,7 @@ export const data: LegalData = {
       id: "who-we-are",
       title: "Who we are",
       paragraphs: [
-        "Kyra IT Solutions Private Limited is a company registered in India, with its office at Sector 62, Noida, Uttar Pradesh, India. You can reach us at support@kyraitsolutions.com or +91 7906351589.",
+        "Kyra IT Solutions Private Limited is a company registered in India, with its office at Sector 62, Noida, Uttar Pradesh, India. You can reach us at support@kyraitsolutions.com or +91 80770 47639.",
         'For data about you as a Kyra account holder, we are the data fiduciary (controller). When a business uses Kyra to talk to its own customers, that business is the data fiduciary for its customers\' data and we process it on its behalf, as a data processor. If you are a customer of a business that uses Kyra, please contact that business first about your data.',
       ],
     },
@@ -176,7 +176,7 @@ export const data: LegalData = {
       title: "Grievance Officer",
       paragraphs: [
         "Under the Information Technology Act, 2000 and the DPDP Act, 2023, you can contact our Grievance Officer about any concern with how we handle your data:",
-        "Grievance Officer, Kyra IT Solutions Private Limited, Sector 62, Noida, Uttar Pradesh, India. Email: support@kyraitsolutions.com. Phone: +91 7906351589. We acknowledge complaints within 24 hours and resolve them within 15 days.",
+        "Grievance Officer, Kyra IT Solutions Private Limited, Sector 62, Noida, Uttar Pradesh, India. Email: support@kyraitsolutions.com. Phone: +91 80770 47639. We acknowledge complaints within 24 hours and resolve them within 15 days.",
       ],
     },
     {
