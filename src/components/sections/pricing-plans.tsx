@@ -122,20 +122,27 @@ export function PricingPlans({ plans = pricing.plans, annualSaving = pricing.ann
               )}
               <p className="font-ky-heading text-lg font-semibold text-ky-text">{plan.name}</p>
               {plan.description && <p className="mt-1.5 text-sm text-ky-text-secondary">{plan.description}</p>}
-              <div className="mt-6 flex flex-wrap items-end gap-x-1.5">
-                <span className="font-ky-heading text-3xl font-semibold tracking-tight text-ky-text sm:text-4xl">
-                  ₹
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.span key={price} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={{ duration: 0.25 }} className="inline-block">
-                      {price.toLocaleString("en-IN")}
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
-                <span className="pb-1 text-sm text-ky-text-secondary sm:pb-1.5">
-                  / month
-                  {price > 0 && shown === "annually" ? ", billed yearly" : ""}
-                </span>
-              </div>
+              {plan.trialDays ? (
+                <div className="mt-6 flex flex-wrap items-end gap-x-1.5">
+                  <span className="font-ky-heading text-3xl font-semibold tracking-tight text-ky-text sm:text-4xl">Free</span>
+                  <span className="pb-1 text-sm text-ky-text-secondary sm:pb-1.5">for {plan.trialDays} days, no card needed</span>
+                </div>
+              ) : (
+                <div className="mt-6 flex flex-wrap items-end gap-x-1.5">
+                  <span className="font-ky-heading text-3xl font-semibold tracking-tight text-ky-text sm:text-4xl">
+                    ₹
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span key={price} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={{ duration: 0.25 }} className="inline-block">
+                        {price.toLocaleString("en-IN")}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                  <span className="pb-1 text-sm text-ky-text-secondary sm:pb-1.5">
+                    / month
+                    {price > 0 && shown === "annually" ? ", billed yearly" : ""}
+                  </span>
+                </div>
+              )}
               <Button asChild variant={plan.featured ? "primary" : "secondary"} size="lg" className="mt-7 w-full">
                 {plan.cta.href === "register" ? <a href={appLinks.register}>{plan.cta.label}</a> : <Link href="/contact">{plan.cta.label}</Link>}
               </Button>

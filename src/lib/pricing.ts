@@ -21,6 +21,8 @@ type ApiPlan = {
   yearlySavingPercent: number;
   highlights: string[];
   limits: { key: string; text: string }[];
+  /** The admin's trial plan, when marked Public: a free-trial card. */
+  trial?: { days: number } | null;
   features: {
     key: string;
     label: string;
@@ -66,7 +68,7 @@ function toPlan(p: ApiPlan, addons: string[]): Plan {
     })),
     ...p.highlights.map((text) => ({ text, included: true })),
   ];
-  const cta = p.button || (p.price.monthly === 0 ? "Start for free" : "Get started");
+  const cta = p.button || (p.trial ? "Start free trial" : p.price.monthly === 0 ? "Start for free" : "Get started");
   return {
     id: p.code,
     name: p.name,
@@ -76,11 +78,12 @@ function toPlan(p: ApiPlan, addons: string[]): Plan {
       monthly: p.price.monthly,
       annually: p.price.annualPerMonth || p.price.monthly,
     },
-    cta: { label: cta, href: isContact(cta) ? "contact" : "register" },
+    cta: { label: cta, href: !p.trial && isContact(cta) ? "contact" : "register" },
     featured: p.featured,
     features,
-    // Add-ons marked "Show on pricing" in the admin (Billing › Add-ons), on every card.
-    addons,
+    // Add-ons marked "Show on pricing" in the admin (Billing › Add-ons), on every paid card.
+    addons: p.trial ? [] : addons,
+    trialDays: p.trial ? p.trial.days : undefined,
   };
 }
 

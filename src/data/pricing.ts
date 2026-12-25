@@ -41,6 +41,8 @@ export type Plan = {
   features: PlanFeature[];
   /** Listed under "Paid add-ons"; the block is hidden when empty. */
   addons: string[];
+  /** A free trial card ("Free for 14 days"), not a priced plan. */
+  trialDays?: number;
 };
 
 export const pricing = {
