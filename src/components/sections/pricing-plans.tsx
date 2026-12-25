@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Check, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
@@ -13,21 +13,53 @@ import { cn } from "@/lib/utils";
 
 type Period = "monthly" | "annually";
 
-/** Columns that suit the number of plans: 3 in a row, 4 in a row for 4 or 8, never one long row. */
-const gridFor = (count: number) =>
-  count <= 1
-    ? "mx-auto max-w-md"
-    : count === 2
-      ? "mx-auto max-w-4xl md:grid-cols-2"
-      : count === 3 || count === 5 || count === 6 || count === 9
-        ? "md:grid-cols-2 lg:grid-cols-3"
-        : "md:grid-cols-2 xl:grid-cols-4";
+/** Features shown before "Show all features", so 6+ plans don't make a wall of text. */
+const FEATURES_SHOWN = 8;
+
+/**
+ * Card widths for the number of plans (gap-5 = 1.25rem between cards). Rows are centred, so a
+ * leftover row (5 = 3 + 2, 7 = 4 + 3) sits in the middle instead of hanging on the left.
+ * Below md the cards are a swipe row instead (see `scroller`).
+ */
+function layoutFor(count: number) {
+  const half = "md:w-[calc((100%_-_1.25rem)/2)]";
+  const third = "lg:w-[calc((100%_-_2.5rem)/3)]";
+  const quarter = "xl:w-[calc((100%_-_3.75rem)/4)]";
+  if (count <= 1) return { container: "mx-auto max-w-md", card: "w-full" };
+  if (count === 2) return { container: "mx-auto max-w-4xl", card: half };
+  if (count === 3 || count === 5 || count === 6 || count === 9) return { container: "", card: cn(half, third) };
+  if (count === 4 || count === 7 || count === 8) return { container: "", card: cn(half, quarter) };
+  return { container: "", card: cn(half, third, quarter) };
+}
 
 /** Plan cards. `plans` come from the dashboard (src/lib/pricing.ts) or default to src/data/pricing.ts. */
 export function PricingPlans({ plans = pricing.plans, annualSaving = pricing.annualSaving }: { plans?: Plan[]; annualSaving?: string | null }) {
   const [period, setPeriod] = useState<Period>("monthly");
+  const [showAll, setShowAll] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const scroller = useRef<HTMLDivElement>(null);
   const hasYearly = plans.some((p) => p.price.annually !== p.price.monthly);
   const shown: Period = hasYearly ? period : "monthly";
+  const layout = layoutFor(plans.length);
+  const swipe = plans.length > 1;
+  const longest = Math.max(0, ...plans.map((p) => p.features.length));
+
+  // Phones: which card is in view, for the dots.
+  const onScroll = () => {
+    const el = scroller.current;
+    if (!el || !swipe) return;
+    const cards = Array.from(el.children) as HTMLElement[];
+    const middle = el.scrollLeft + el.clientWidth / 2;
+    let best = 0;
+    cards.forEach((card, i) => {
+      if (Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle) < Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - middle)) best = i;
+    });
+    setCurrent(best);
+  };
+  const goTo = (index: number) => {
+    const card = scroller.current?.children[index] as HTMLElement | undefined;
+    card?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  };
 
   return (
     <div>
@@ -42,7 +74,7 @@ export function PricingPlans({ plans = pricing.plans, annualSaving = pricing.ann
                 aria-checked={period === p}
                 onClick={() => setPeriod(p)}
                 className={cn(
-                  "relative z-10 flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors",
+                  "relative z-10 flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors sm:px-5",
                   period === p ? "text-ky-primary-foreground" : "text-ky-text-secondary hover:text-ky-text",
                 )}
               >
@@ -57,24 +89,41 @@ export function PricingPlans({ plans = pricing.plans, annualSaving = pricing.ann
         </div>
       )}
 
-      <Stagger className={cn("grid items-stretch gap-5", hasYearly && "mt-12", gridFor(plans.length))}>
+      <Stagger
+        ref={scroller}
+        onScroll={onScroll}
+        aria-label={swipe ? `${plans.length} plans` : undefined}
+        className={cn(
+          // Phones: one card at a time with the next one peeking in, swiped sideways (snaps to a card).
+          // pt-4 leaves room for the "Most popular" tag.
+          "flex items-stretch gap-5 pt-4",
+          swipe && "-mx-5 snap-x snap-mandatory scroll-px-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden",
+          // Tablet and up: wrapped rows, centred.
+          "md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0 md:pb-0",
+          hasYearly ? "mt-8" : "",
+          layout.container,
+        )}
+      >
         {plans.map((plan) => {
           const price = plan.price[shown];
+          const features = showAll ? plan.features : plan.features.slice(0, FEATURES_SHOWN);
           return (
             <StaggerItem
               key={plan.id}
               className={cn(
-                "relative flex flex-col rounded-ky-xl border bg-ky-bg-surface p-7 transition-shadow duration-300 sm:p-8",
+                "relative flex flex-col rounded-ky-xl border bg-ky-bg-surface p-6 transition-shadow duration-300 sm:p-8",
+                swipe && "w-[86%] max-w-[380px] shrink-0 snap-center md:max-w-none md:shrink",
+                layout.card,
                 plan.featured ? "border-ky-primary ring-1 ring-ky-primary" : "border-ky-border",
               )}
             >
               {plan.featured && (
-                <span className="absolute -top-3 left-7 inline-flex items-center rounded-ky-sm bg-ky-primary px-2.5 py-1 text-xs font-semibold text-ky-primary-foreground sm:left-8">Most popular</span>
+                <span className="absolute -top-3 left-6 inline-flex items-center rounded-ky-sm bg-ky-primary px-2.5 py-1 text-xs font-semibold text-ky-primary-foreground sm:left-8">Most popular</span>
               )}
               <p className="font-ky-heading text-lg font-semibold text-ky-text">{plan.name}</p>
-              <p className="mt-1.5 text-sm text-ky-text-secondary">{plan.description}</p>
-              <div className="mt-6 flex items-end gap-1.5">
-                <span className="font-ky-heading text-4xl font-semibold tracking-tight text-ky-text">
+              {plan.description && <p className="mt-1.5 text-sm text-ky-text-secondary">{plan.description}</p>}
+              <div className="mt-6 flex flex-wrap items-end gap-x-1.5">
+                <span className="font-ky-heading text-3xl font-semibold tracking-tight text-ky-text sm:text-4xl">
                   ₹
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span key={price} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={{ duration: 0.25 }} className="inline-block">
@@ -82,7 +131,7 @@ export function PricingPlans({ plans = pricing.plans, annualSaving = pricing.ann
                     </motion.span>
                   </AnimatePresence>
                 </span>
-                <span className="pb-1.5 text-sm text-ky-text-secondary">
+                <span className="pb-1 text-sm text-ky-text-secondary sm:pb-1.5">
                   / month
                   {price > 0 && shown === "annually" ? ", billed yearly" : ""}
                 </span>
@@ -91,7 +140,7 @@ export function PricingPlans({ plans = pricing.plans, annualSaving = pricing.ann
                 {plan.cta.href === "register" ? <a href={appLinks.register}>{plan.cta.label}</a> : <Link href="/contact">{plan.cta.label}</Link>}
               </Button>
               <ul className="mt-8 space-y-3 text-sm">
-                {plan.features.map((f) =>
+                {features.map((f) =>
                   f.included ? (
                     <li key={f.text} className="flex gap-3 text-ky-text">
                       <Check className="mt-0.5 size-4 shrink-0 text-ky-primary-text" aria-hidden />
@@ -108,6 +157,9 @@ export function PricingPlans({ plans = pricing.plans, annualSaving = pricing.ann
                   ),
                 )}
               </ul>
+              {!showAll && plan.features.length > FEATURES_SHOWN && (
+                <p className="mt-3 pl-7 text-xs text-ky-text-secondary">+{plan.features.length - FEATURES_SHOWN} more</p>
+              )}
               {plan.addons.length > 0 && (
                 <div className="mt-auto pt-8">
                   <p className="border-t border-ky-border pt-5 text-xs font-semibold uppercase tracking-wider text-ky-text-secondary">Paid add-ons</p>
@@ -125,6 +177,37 @@ export function PricingPlans({ plans = pricing.plans, annualSaving = pricing.ann
           );
         })}
       </Stagger>
+
+      {swipe && (
+        <div className="mt-5 flex items-center justify-center gap-2 md:hidden" aria-label="Choose a plan">
+          {plans.map((plan, i) => (
+            <button
+              key={plan.id}
+              type="button"
+              aria-label={`Show ${plan.name}`}
+              aria-current={current === i || undefined}
+              onClick={() => goTo(i)}
+              className="grid size-6 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ky-primary"
+            >
+              <span className={cn("block h-2 rounded-full transition-all", current === i ? "w-5 bg-ky-primary" : "w-2 bg-ky-border-strong")} />
+            </button>
+          ))}
+        </div>
+      )}
+
+      {longest > FEATURES_SHOWN && (
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            aria-expanded={showAll}
+            onClick={() => setShowAll((v) => !v)}
+            className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-ky-primary-text outline-none hover:bg-ky-bg-surface-sunken focus-visible:ring-2 focus-visible:ring-ky-primary"
+          >
+            {showAll ? "Show fewer features" : "Show all features"}
+            <ChevronDown className={cn("size-4 transition-transform", showAll && "rotate-180")} aria-hidden />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

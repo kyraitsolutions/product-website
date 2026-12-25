@@ -16,7 +16,7 @@ import { pricingPageData as d } from "./data";
 export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/pricing" });
 
 // Plan cards can come from the dashboard (src/lib/pricing.ts): rebuild at most every 5 minutes.
-export const revalidate = 300;
+export const revalidate = 60;
 
 export default async function PricingPage() {
   const { plans, annualSaving } = await getPricing();

@@ -22,7 +22,7 @@ prices, FAQs, links or images, edit only that file. You don't need to touch layo
 | Home `/` | `src/app/(home)/data.ts` |
 | Products `/product/*` | `src/app/product/<product>/data.ts` |
 | WhatsApp link & QR tool | `src/app/product/whatsapp-link-qr/data.ts` |
-| Pricing `/pricing` | plans: `src/data/pricing.ts`; page text and FAQ: `src/app/pricing/data.ts` |
+| Pricing `/pricing` | plans: the admin dashboard (Billing › Plans, refreshed every minute), `src/data/pricing.ts` only when the API can't be reached or `NEXT_PUBLIC_PRICING_FROM_DASHBOARD=false`; page text and FAQ: `src/app/pricing/data.ts` |
 | About, Contact, Team, Careers, AI Sales Agent | `src/app/<page>/data.ts` |
 | Job openings | The Kyra dashboard, Company › Careers (see below). Without it: `src/app/(site)/careers/data.ts` |
 | Privacy, Terms, Cookies, Trust & Security | `src/app/<page>/data.ts` |

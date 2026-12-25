@@ -3,13 +3,13 @@ import { pricing as filePricing, type Plan, type PlanFeature } from "@/data/pric
 import { env } from "@/lib/env";
 
 /**
- * Pricing cards. With NEXT_PUBLIC_PRICING_FROM_DASHBOARD=true they come from the admin dashboard
+ * Pricing cards. They come from the admin dashboard (unless NEXT_PUBLIC_PRICING_FROM_DASHBOARD=false)
  * (Billing › Plans: every active, public plan, in its order, with the features switched on in
- * Billing › Features, and the add-ons marked "Show on pricing"), so a new plan shows up here without a code change. Pages rebuild at most
- * every REVALIDATE seconds. Flag off, or the API unreachable / not deployed: src/data/pricing.ts,
+ * Billing › Features, and the add-ons marked "Show on pricing"), so a new plan shows up here without
+ * a code change, within REVALIDATE seconds. Flag "false", or the API unreachable / not deployed: src/data/pricing.ts,
  * so the pricing section is never empty and a build never fails because of it.
  */
-export const REVALIDATE = 300;
+export const REVALIDATE = 60;
 
 type ApiPlan = {
   code: string;
