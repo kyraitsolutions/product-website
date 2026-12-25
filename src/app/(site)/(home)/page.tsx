@@ -15,6 +15,7 @@ import { PricingPlans } from "@/components/sections/pricing-plans";
 import { Section, SectionHeading } from "@/components/sections/section-heading";
 import { Steps } from "@/components/sections/steps";
 import { pricing } from "@/data/pricing";
+import { getPricing } from "@/lib/pricing";
 import { ChannelMarquee } from "./_components/channel-marquee";
 import { Hero } from "./_components/hero";
 import { ShowcaseTabs } from "./_components/showcase-tabs";
@@ -24,7 +25,11 @@ import { homeData as d } from "./data";
 
 export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/", absoluteTitle: true });
 
-export default function HomePage() {
+// Plan cards can come from the dashboard (src/lib/pricing.ts): rebuild at most every 5 minutes.
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const { plans, annualSaving } = await getPricing();
   return (
     <>
       <JsonLd data={faqLd(d.faq.items)} />
@@ -93,7 +98,7 @@ export default function HomePage() {
       <Section id="pricing">
         <SectionHeading {...pricing.heading} />
         <div className="mt-10">
-          <PricingPlans />
+          <PricingPlans plans={plans} annualSaving={annualSaving} />
         </div>
       </Section>
 

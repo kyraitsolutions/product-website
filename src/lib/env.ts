@@ -18,6 +18,8 @@ export const env = {
     process.env.NEXT_PUBLIC_CHATBOT_SCRIPT_URL ?? "https://chatbot.kyraitsolutions.com/widget/chatbot-script.js",
   /** Kyra API (no /api at the end). The careers page reads jobs here and the job form sends applications here. */
   apiUrl: (process.env.NEXT_PUBLIC_API_URL ?? "https://api.v1.kyraitsolutions.com").replace(/\/+$/, ""),
+  /** Pricing cards from the admin dashboard's plans instead of src/data/pricing.ts. */
+  pricingFromDashboard: process.env.NEXT_PUBLIC_PRICING_FROM_DASHBOARD === "true",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "G-9ZL99B2QL2",
   clarityId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "xftnwo02br",
 };

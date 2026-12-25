@@ -8,20 +8,25 @@ import { PageHero } from "@/components/sections/page-hero";
 import { PricingPlans } from "@/components/sections/pricing-plans";
 import { Section, SectionHeading } from "@/components/sections/section-heading";
 import { pricing } from "@/data/pricing";
+import { getPricing } from "@/lib/pricing";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqLd, pageMetadata } from "@/lib/seo";
 import { pricingPageData as d } from "./data";
 
 export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/pricing" });
 
-export default function PricingPage() {
+// Plan cards can come from the dashboard (src/lib/pricing.ts): rebuild at most every 5 minutes.
+export const revalidate = 300;
+
+export default async function PricingPage() {
+  const { plans, annualSaving } = await getPricing();
   return (
     <>
       <JsonLd data={faqLd(d.faq)} />
       <PageHero {...pricing.heading} className="pb-6 sm:pb-8" />
       <section className="pb-20 pt-4">
         <div className="ky-container">
-          <PricingPlans />
+          <PricingPlans plans={plans} annualSaving={annualSaving} />
         </div>
       </section>
       <Section tone="muted">

@@ -31,13 +31,15 @@ const featuresFor = (id: PlanId): PlanFeature[] =>
   });
 
 export type Plan = {
-  id: PlanId;
+  /** PlanId for the plans below; the plan code when the cards come from the dashboard. */
+  id: string;
   name: string;
   description: string;
   price: { monthly: number; annually: number };
   cta: { label: string; href: "register" | "contact" };
   featured?: boolean;
   features: PlanFeature[];
+  /** Listed under "Paid add-ons"; the block is hidden when empty. */
   addons: string[];
 };
 
