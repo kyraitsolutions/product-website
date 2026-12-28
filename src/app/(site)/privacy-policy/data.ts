@@ -9,7 +9,7 @@ export const data: LegalData = {
   title: "Privacy Policy",
   description:
     "How Kyra IT Solutions collects, uses, shares and protects personal data, including data received from Google and Meta (WhatsApp, Facebook and Instagram).",
-  lastUpdated: "16 December 2026",
+  lastUpdated: "28 December 2026",
   intro: [
     'This Privacy Policy explains how Kyra IT Solutions Private Limited ("Kyra", "we", "us" or "our") handles personal data when you visit kyraitsolutions.com, use the Kyra CRM dashboard at crm.kyraitsolutions.com, use our chatbots, or contact us. Together these are our "Services".',
     "Kyra is a customer engagement platform. Businesses use it to manage leads, reply to customers on WhatsApp, Instagram, Facebook and website chat, run chatbots and send marketing messages.",
@@ -62,6 +62,8 @@ export const data: LegalData = {
       bullets: [
         "WhatsApp Business (business_management, whatsapp_business_management, whatsapp_business_messaging): your business account and phone number IDs, message templates, and messages sent and received on your WhatsApp Business number, so you can reply from the Kyra inbox and send approved templates.",
         "Facebook Pages (pages_show_list, pages_read_engagement, pages_manage_metadata): the list of Pages you manage and the ability to subscribe a Page to message and lead events, so those events reach Kyra.",
+        "Page comments and insights (pages_read_user_content, read_insights): comments and posts by people on your connected Page, and Page performance statistics, shown to your team in Kyra so they can reply and view reports.",
+        "Comment replies (pages_manage_engagement): replying to, hiding or deleting comments on your Page, only when someone on your team does so in Kyra.",
         "Lead Ads (leads_retrieval, pages_manage_ads): the answers people submit in your Facebook and Instagram lead forms, so each submission is saved as a lead in your Kyra account.",
         "Instagram (Instagram professional account linked to your Page): your account ID and direct messages, so you can reply from the Kyra inbox.",
       ],
@@ -70,7 +72,7 @@ export const data: LegalData = {
       id: "meta-data-use",
       title: "How we use Meta data",
       paragraphs: [
-        "We use data received from Meta only to provide the features you have connected: showing and sending messages, saving leads, and reporting on delivery and replies. We do not sell it, use it for advertising, share it with data brokers, or use it to build profiles of people across businesses.",
+        "We use data received from Meta only to provide the features you have connected: showing and sending messages, saving leads, showing and replying to comments on your Page, showing Page reports, and reporting on delivery and replies. We do not sell it, use it for advertising, share it with data brokers, or use it to build profiles of people across businesses.",
         "Each business's Meta data is kept separate and is visible only to that business's users in Kyra. You can disconnect a channel at any time from Settings in the dashboard, or remove Kyra from your Facebook Business Integrations settings. When you disconnect, we stop receiving new data, and you can ask us to delete what we already hold.",
       ],
     },
