@@ -38,7 +38,7 @@ export const data: ProductData = {
   },
   capabilities: {
     heading: { title: "Lead management essentials" },
-    items: ["Leads from every channel", "Stages & pipeline", "Owner assignment", "Lead timeline", "AI lead summary", "Filters & search", "CSV import with field mapping", "Export to CSV & PDF", "Role-based access"],
+    items: ["Leads from every channel", "City, device & campaign on every lead", "Lead channel & location reports", "Tags under the lead name", "Stages & pipeline", "Owner assignment", "Lead timeline", "AI lead summary", "Filters & search", "CSV import with field mapping", "Export to CSV & PDF", "Role-based access"],
   },
   faq: [
     { question: "Where do leads in Kyra come from?", answer: "From your website chatbots, WhatsApp, Instagram, Meta lead ads, lead forms and webhooks. Each lead records its source." },
