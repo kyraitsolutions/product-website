@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { CtaBanner } from "@/components/sections/cta-banner";
+import { HeroImage } from "@/components/sections/hero-image";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeading } from "@/components/sections/section-heading";
@@ -13,8 +14,8 @@ export const metadata: Metadata = pageMetadata({ title: data.seo.title, descript
 export default function WhatsappLinkQrPage() {
   return (
     <>
-      <PageHero {...data.hero} className="pb-10 sm:pb-12" />
-      <section className="pb-20">
+      <PageHero {...data.hero} aside={<HeroImage image={data.hero.image} />} />
+      <section className="pb-20 pt-4 sm:pt-6">
         <div className="ky-container">
           <LinkGenerator />
         </div>
