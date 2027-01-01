@@ -21,9 +21,10 @@ const publicAssetCache = { key: "Cache-Control", value: "public, max-age=86400, 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false, // don't advertise the framework in an X-Powered-By header
+  agentRules: false, // next dev doesn't write an AGENTS.md into the project
   compress: true,
   // Tailwind CSS is small, so put it inside each page instead of a separate render-blocking file.
-  experimental: { inlineCss: true },
+  experimental: { inlineCss: true, agentUpgrade: false },
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // optimised images: keep for 30 days

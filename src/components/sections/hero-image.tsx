@@ -4,7 +4,7 @@ import { ImageSlot, type ImageData } from "./image-slot";
 /**
  * The picture beside an inner page's title (PageHero `aside`). Framed like the product images.
  * Until the file exists in /public it shows an on-brand illustration, never an empty box.
- * Prompts for every banner: IMAGE-PROMPTS.md › Page banners.
+ * Banner images live in public/images/; each page names its file.
  */
 export function HeroImage({ image, className }: { image: ImageData; className?: string }) {
   return (

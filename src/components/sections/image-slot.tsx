@@ -16,7 +16,7 @@ export type ImageData = {
 /**
  * Shows the image once the file exists in /public. Until then it shows a tidy placeholder
  * with the expected path, so designers know exactly which file to drop in. The prompts for
- * every image are in IMAGE-PROMPTS.md. Runs at build time (static), so no cost per visit.
+ * every image are kept with the design files. Runs at build time (static), so no cost per visit.
  */
 export function ImageSlot({ image, className, priority, sizes }: { image: ImageData; className?: string; priority?: boolean; sizes?: string }) {
   const exists = existsSync(path.join(process.cwd(), "public", image.src));

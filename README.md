@@ -97,7 +97,7 @@ control, and works on phones. Don't use a native `<select>`. Buttons use `compon
 
 ## Images
 
-Put images in `public/images/...` at the paths listed in **[IMAGE-PROMPTS.md](IMAGE-PROMPTS.md)**.
+Put images in `public/images/...` at the paths the pages use (`src/components/sections/image-slot.tsx`).
 That file has a prompt for each image. A missing image shows a placeholder, so pages never break.
 Run a new build to pick up added images.
 
