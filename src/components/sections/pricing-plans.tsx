@@ -82,7 +82,7 @@ export function PricingPlans() {
                 <span className="pb-1.5 text-sm text-ky-text-secondary">/ month{price > 0 && period === "annually" ? ", billed yearly" : ""}</span>
               </div>
               <Button asChild variant={plan.featured ? "primary" : "secondary"} size="lg" className="mt-7 w-full">
-                {plan.cta.href === "register" ? <a href={appLinks.register}>{plan.cta.label}</a> : <Link href="/contact">{plan.cta.label}</Link>}
+                {plan.cta.href === "register" ? <a href={appLinks.register}>{plan.cta.label}</a> : <Link href="/contact-us">{plan.cta.label}</Link>}
               </Button>
               <ul className="mt-8 space-y-3 text-sm">
                 {plan.features.map((f) =>

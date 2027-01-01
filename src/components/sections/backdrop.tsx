@@ -5,12 +5,13 @@ import { cn } from "@/lib/utils";
 /**
  * Decorative SVG background for heroes and feature sections: a faded dot grid, two soft
  * brand glows and a thin orbit line. Pure inline SVG + CSS, so it costs no request and no
- * layout shift. Colours come from theme tokens, so it works in light and dark mode.
+ * layout shift. Colours come from theme tokens, so it works in light and dark mode. It fades out
+ * towards the bottom, so the next section never starts at a hard edge.
  */
 export function Backdrop({ variant = "dots", className }: { variant?: "dots" | "grid"; className?: string }) {
   const id = useId().replace(/:/g, "");
   return (
-    <div aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10 overflow-hidden", className)}>
+    <div aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]", className)}>
       <div className="absolute -left-40 -top-40 size-[520px] rounded-full bg-ky-brand-200/40 blur-3xl dark:bg-ky-brand-900/25" />
       <div className="absolute -right-32 top-1/3 size-[440px] rounded-full bg-ky-info/10 blur-3xl" />
       <svg className="absolute inset-0 size-full text-ky-border-strong/70 mask-[radial-gradient(ellipse_70%_60%_at_50%_30%,black,transparent)]">

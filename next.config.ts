@@ -47,7 +47,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/features", destination: "/#features", permanent: true },
-      { source: "/support", destination: "/contact", permanent: true },
+      { source: "/support", destination: "/contact-us", permanent: true },
+      // The Contact page moved to /contact-us; keep old links and search results working.
+      { source: "/contact", destination: "/contact-us", permanent: true },
+      // /product is the All products page; send the plural there too.
+      { source: "/products", destination: "/product", permanent: true },
+      { source: "/products/:slug", destination: "/product/:slug", permanent: true },
     ];
   },
 };

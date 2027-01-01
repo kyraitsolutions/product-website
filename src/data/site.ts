@@ -13,11 +13,16 @@ import {
   Link2,
   Mail,
   Megaphone,
+  MessageCircle,
+  MessagesSquare,
   Mic,
   Sparkles,
+  Target,
+  TrendingUp,
   Users,
   Webhook,
   Workflow,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 
@@ -64,35 +69,50 @@ export type NavItem = {
   external?: boolean;
 };
 
-export type NavGroup = { label: string; items: NavItem[] };
+/** A product group: its label, a one-line description and icon (Product menu rail, All products page). */
+export type NavGroup = { label: string; description?: string; icon?: LucideIcon; items: NavItem[] };
 
-/** Every product page. The header's Product menu and the footer are built from this list. */
+/** Every product page. The header's Product menu, the footer and the All products page are built from this list.
+ *  Each /product/<slug> page's own text is in src/app/(site)/product/_content/<slug>.ts. */
 export const productGroups: NavGroup[] = [
   {
     label: "Conversations",
+    description: "Talk to customers on WhatsApp, Instagram, Facebook and your website, with AI and no-code bots doing the first reply.",
+    icon: MessageCircle,
     items: [
       { title: "Unified Inbox", description: "WhatsApp, Instagram, Telegram & web chat in one inbox", href: "/product/unified-inbox", icon: Inbox, badge: "New" },
       { title: "AI WhatsApp Chatbot", description: "GPT-powered replies on WhatsApp, 24×7", href: "/product/ai-whatsapp-bot", icon: Brain },
       { title: "WhatsApp Chatbot", description: "No-code flows that automate WhatsApp chats", href: "/product/whatsapp-chatbot", icon: Bot },
       { title: "Website Chatbot", description: "Flow-based chatbot that captures leads", href: "/product/website-chatbot", icon: Workflow },
       { title: "AI Website Chatbot", description: "Answers from your own knowledge base", href: "/product/ai-chatbot", icon: Sparkles },
+      { title: "Facebook Pages", description: "Reply to comments and see Page insights", href: "/product/facebook-pages", icon: MessagesSquare, badge: "New" },
     ],
   },
   {
     label: "Grow & sell",
+    description: "Capture, track and convert leads, and reach customers with WhatsApp, email and Meta ad campaigns.",
+    icon: TrendingUp,
     items: [
       { title: "Lead Centre", description: "Every lead, its stage and its history in one place", href: "/product/lead-centre", icon: Users },
       { title: "WhatsApp Marketing", description: "Broadcast campaigns, templates & opt-ins", href: "/product/whatsapp-marketing", icon: Megaphone },
       { title: "Email Marketing", description: "Campaigns, automations & deliverability", href: "/product/email-marketing", icon: Mail },
       { title: "WhatsApp Forms", description: "Collect details inside a WhatsApp chat", href: "/product/whatsapp-forms", icon: FileText },
+      { title: "Meta Ads", description: "Create Facebook & Instagram ads, track spend", href: "/product/meta-ads", icon: Target, badge: "New" },
+      // Careers & Hiring (/product/careers-hiring) is hidden for now; see hiddenProducts in src/app/(site)/product/_content/index.ts.
       { title: "AI Sales Agent", description: "Answers calls and qualifies leads", href: "/ai-sales-agent", icon: Mic, badge: "Soon" },
     ],
   },
 ];
 
+/** The All products page: the "Products" button in the header links here, and so do the mobile menu and footer. */
+export const allProductsLink = { title: "All products", href: "/product" };
+
 export const freeTools: NavItem[] = [
   { title: "WhatsApp Link & QR", description: "Free wa.me link and QR code generator", href: "/product/whatsapp-link-qr", icon: Link2, badge: "Free" },
 ];
+
+/** Free tools as a group, for the Product menu rail and the All products page. */
+export const freeToolsGroup: NavGroup = { label: "Free tools", description: "Free for everyone, no sign-up needed.", icon: Wrench, items: freeTools };
 
 export const resourceItems: NavItem[] = [
   { title: "All features", description: "Everything Kyra does, at a glance", href: "/#features", icon: LayoutGrid },
@@ -105,7 +125,7 @@ export const companyLinks = [
   // Team page is hidden for now (the route 404s); add this link back with it.
   // { title: "Team", href: "/team" },
   { title: "Careers", href: "/careers" },
-  { title: "Contact", href: "/contact" },
+  { title: "Contact", href: "/contact-us" },
 ];
 
 export const legalLinks = [
@@ -118,7 +138,7 @@ export const legalLinks = [
 ];
 
 export const footerColumns = [
-  { title: "Products", links: [...productGroups.flatMap((g) => g.items), ...freeTools].map(({ title, href }) => ({ title, href })) },
+  { title: "Products", links: [allProductsLink, ...[...productGroups.flatMap((g) => g.items), ...freeTools].map(({ title, href }) => ({ title, href }))] },
   { title: "Company", links: [...companyLinks, { title: "Pricing", href: "/pricing" }] },
   { title: "Trust & Legal", links: legalLinks },
 ];

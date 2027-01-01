@@ -27,7 +27,7 @@ export function FaqSupportCard({ className }: { className?: string }) {
       </p>
       <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
         <Button asChild className="flex-1">
-          <Link href="/contact">Book a call <ArrowUpRight aria-hidden /></Link>
+          <Link href="/contact-us">Book a call <ArrowUpRight aria-hidden /></Link>
         </Button>
         <Button asChild variant="secondary" className="flex-1">
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"><SocialIcon name="whatsapp" className="size-4 text-[#25D366]" /> WhatsApp</a>

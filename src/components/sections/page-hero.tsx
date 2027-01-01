@@ -9,10 +9,19 @@ import { Backdrop } from "./backdrop";
 export type PageHeroData = { eyebrow?: string; title: string; highlight?: string; description?: string };
 
 /** Top of inner pages (About, Careers, legal…): left-aligned, plain background. */
-export function PageHero({ eyebrow, title, highlight, description, children, aside, className }: PageHeroData & { children?: ReactNode; aside?: ReactNode; className?: string }) {
+export function PageHero({
+  eyebrow,
+  title,
+  highlight,
+  description,
+  children,
+  aside,
+  backdrop,
+  className,
+}: PageHeroData & { children?: ReactNode; aside?: ReactNode; /** Replaces the default dot-grid background. */ backdrop?: ReactNode; className?: string }) {
   return (
     <section className={cn("relative isolate overflow-hidden pb-14 pt-14 sm:pb-16 sm:pt-20", className)}>
-      <Backdrop />
+      {backdrop ?? <Backdrop />}
       <div className={cn("ky-container", aside && "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-14")}>
         <div>
         <Reveal className="max-w-3xl">

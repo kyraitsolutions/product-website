@@ -1,14 +1,14 @@
 "use client";
 
 import { NavigationMenu } from "radix-ui";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
-import { companyLinks, freeTools, productGroups, resourceItems, type NavItem } from "@/data/site";
+import { allProductsLink, companyLinks, freeToolsGroup, productGroups, resourceItems, type NavItem } from "@/data/site";
 import { appLinks } from "@/lib/env";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "./mobile-nav";
@@ -60,23 +60,15 @@ export function SiteHeader() {
         <NavigationMenu.Root ref={rootRef} value={menu} onValueChange={onMenuChange} className="relative z-10 hidden flex-1 lg:flex" delayDuration={80}>
           <NavigationMenu.List className="flex items-center gap-1">
             <NavigationMenu.Item value="products">
-              <Trigger value="products" active={isActive("/product") || pathname === "/ai-sales-agent"}>Products</Trigger>
-              <NavigationMenu.Content className="ky-nav-content absolute left-0 top-0 w-[760px] p-3">
-                <div className="grid grid-cols-[1fr_1fr_220px] gap-2">
-                  {productGroups.map((group) => (
-                    <div key={group.label}>
-                      <p className="px-3 pb-1.5 pt-2 text-xs font-semibold uppercase tracking-wider text-ky-text-secondary">{group.label}</p>
-                      <ul>
-                        {group.items.map((item) => (
-                          <li key={item.href}>
-                            <MenuLink item={item} />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                  <FeaturedTool />
-                </div>
+              {/* "Products" opens the menu on hover and, when clicked, goes to the All products page. */}
+              <NavigationMenu.Trigger asChild data-menu="products">
+                <Link href={allProductsLink.href} className={triggerClass(isActive("/product") || pathname === "/ai-sales-agent")}>
+                  Products
+                  <ChevronDown aria-hidden className="size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                </Link>
+              </NavigationMenu.Trigger>
+              <NavigationMenu.Content className="ky-nav-content absolute left-0 top-0 w-[800px]">
+                <ProductsMenu />
               </NavigationMenu.Content>
             </NavigationMenu.Item>
 
@@ -150,7 +142,7 @@ export function SiteHeader() {
 }
 
 /** Panel widths (content width + 2px border), used to keep a panel inside the window. */
-const MENU_WIDTH: Record<string, number> = { products: 762, resources: 362, company: 262 };
+const MENU_WIDTH: Record<string, number> = { products: 802, resources: 362, company: 262 };
 
 function triggerClass(active?: boolean) {
   return cn(
@@ -206,14 +198,82 @@ function MenuBadge({ children }: { children: ReactNode }) {
   );
 }
 
-function FeaturedTool() {
-  const tool = freeTools[0];
+const menuGroups = [...productGroups, freeToolsGroup];
+
+/**
+ * Product menu: a rail of groups on the left; hovering or focusing a group shows its products on
+ * the right. Free tools show as one featured card.
+ */
+function ProductsMenu() {
+  const [active, setActive] = useState(0);
+  const group = menuGroups[active];
+  const isTools = group === freeToolsGroup;
+  return (
+    <div className="grid grid-cols-[236px_minmax(0,1fr)]">
+      <div className="border-r border-ky-border bg-ky-bg-surface-sunken/60 p-3" role="tablist" aria-orientation="vertical" aria-label="Product groups">
+        {menuGroups.map((g, i) => {
+          const Icon = g.icon;
+          const selected = i === active;
+          return (
+            <button
+              key={g.label}
+              type="button"
+              role="tab"
+              id={`ky-pm-tab-${i}`}
+              aria-selected={selected}
+              aria-controls="ky-pm-panel"
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              onClick={() => setActive(i)}
+              className={cn(
+                "group/tab mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left outline-none transition-colors last:mb-0 focus-visible:ring-2 focus-visible:ring-ky-ring",
+                selected ? "bg-ky-bg-surface shadow-ky-xs" : "hover:bg-ky-bg-surface/70",
+              )}
+            >
+              {Icon && (
+                <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors", selected ? "bg-ky-primary text-ky-primary-foreground" : "bg-ky-bg-surface text-ky-text-secondary")}>
+                  <Icon className="size-4" aria-hidden />
+                </span>
+              )}
+              <span className="min-w-0 flex-1">
+                <span className={cn("block text-sm font-semibold", selected ? "text-ky-text" : "text-ky-text-secondary")}>{g.label}</span>
+                <span className="text-xs text-ky-text-secondary">{g.items.length} {g.items.length === 1 ? "tool" : "products"}</span>
+              </span>
+              <ChevronRight className={cn("size-4 shrink-0 transition-all", selected ? "translate-x-0 text-ky-primary-text opacity-100" : "-translate-x-1 opacity-0")} aria-hidden />
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Fixed height, so the panel doesn't jump when switching groups. */}
+      <div id="ky-pm-panel" role="tabpanel" aria-labelledby={`ky-pm-tab-${active}`} className="flex h-[400px] flex-col p-5">
+        <p className="font-ky-heading text-[15px] font-semibold text-ky-text">{group.label}</p>
+        {group.description && <p className="mt-1 max-w-md text-xs leading-5 text-ky-text-secondary">{group.description}</p>}
+        {isTools ? (
+          <div className="mt-5 grid grid-cols-2 items-start gap-3">
+            {group.items.map((tool) => <FeaturedTool key={tool.href} tool={tool} />)}
+          </div>
+        ) : (
+          <ul className="mt-4 grid grid-cols-2 gap-x-2 gap-y-1">
+            {group.items.map((item) => (
+              <li key={item.href}>
+                <MenuLink item={item} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function FeaturedTool({ tool }: { tool: NavItem }) {
   const Icon = tool.icon;
   return (
     <NavigationMenu.Link asChild>
       <Link
         href={tool.href}
-        className="group relative flex flex-col justify-between overflow-hidden rounded-xl bg-ky-bg-sidebar p-4 text-white outline-none focus-visible:ring-2 focus-visible:ring-ky-ring"
+        className="group relative flex flex-col justify-between overflow-hidden rounded-xl bg-ky-bg-sidebar p-5 text-white outline-none focus-visible:ring-2 focus-visible:ring-ky-ring"
       >
         <span className="relative">
           <span className="inline-flex rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">Free tool</span>

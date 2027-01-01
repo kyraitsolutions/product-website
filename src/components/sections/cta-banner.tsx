@@ -34,7 +34,7 @@ export function CtaBanner({
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="ghost" className="w-full text-white hover:bg-white/10 sm:w-auto">
-                  <Link href="/contact">
+                  <Link href="/contact-us">
                     <CalendarCheck aria-hidden /> {secondary}
                   </Link>
                 </Button>

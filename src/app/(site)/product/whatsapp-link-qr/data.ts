@@ -11,6 +11,7 @@ export const data = {
     title: "WhatsApp link & QR code generator",
     highlight: "QR code",
     description: "Create a WhatsApp chat link and QR code for your business in seconds. Put it on your website, ads, menus or visiting cards.",
+    image: { src: "/images/banners/whatsapp-link-qr.webp", alt: "A QR code stand on a shop counter beside a phone that has opened a WhatsApp chat", width: 1200, height: 900 },
   },
   form: {
     title: "Create your WhatsApp link",
