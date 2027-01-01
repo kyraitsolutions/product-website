@@ -1,31 +1,40 @@
 "use client";
 
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
-import { env } from "@/lib/env";
+import { Turnstile } from "@/components/ui/turnstile";
 import { leadSource } from "@/lib/lead-tracking";
 import { cn } from "@/lib/utils";
 
 /** Email-only signup that lands in Kyra's CRM as a lead tagged with `interest`. */
 export function WaitlistForm({ interest, placeholder = "Your work email", button = "Notify me", tone = "light" }: { interest: string; placeholder?: string; button?: string; tone?: "light" | "dark" }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const email = String(new FormData(e.currentTarget).get("email") ?? "");
+    const form = new FormData(e.currentTarget);
+    const email = String(form.get("email") ?? "");
     setStatus("sending");
     try {
-      const res = await fetch(env.leadWebhookUrl, {
+      // Checked and forwarded to Kyra's CRM by this site's /api/lead (bots, speed, Turnstile, limits).
+      const res = await fetch("/api/lead", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.leadWebhookToken}` },
-        body: JSON.stringify({ name: email.split("@")[0], email, phone: "", message: `Waitlist: ${interest}`, mobile: "", description: "", company: "", title: "", website: "", customFields: { service: interest }, ...leadSource() }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "waitlist", email, service: interest, company_website: String(form.get("company_website") ?? ""), startedAt: startedAt.current, turnstileToken, ...leadSource() }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
     } catch {
+      setTurnstileReset((n) => n + 1);
       setStatus("error");
     }
   }
@@ -39,7 +48,7 @@ export function WaitlistForm({ interest, placeholder = "Your work email", button
   }
 
   return (
-    <form onSubmit={onSubmit} className="w-full max-w-md">
+    <form onSubmit={onSubmit} className="relative w-full max-w-md">
       <div className="flex flex-col gap-2 sm:flex-row">
         <label htmlFor={`wl-${interest}`} className="sr-only">Email</label>
         <Input id={`wl-${interest}`} name="email" type="email" required autoComplete="email" placeholder={placeholder} className="h-12" />
@@ -47,6 +56,11 @@ export function WaitlistForm({ interest, placeholder = "Your work email", button
           {button} <ArrowRight aria-hidden />
         </Button>
       </div>
+      {/* Honeypot for bots: hidden from people and screen readers. */}
+      <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+        <input name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+      <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} className="mt-2" />
       {status === "error" && <p role="alert" className="mt-2 text-sm text-ky-danger">Couldn&apos;t sign you up. Please try again.</p>}
     </form>
   );

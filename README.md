@@ -105,18 +105,34 @@ Run a new build to pick up added images.
 
 Copy `.env.example` to `.env.local` for local work. In Vercel, set the same variables under
 Project → Settings → Environment Variables. Most have the live values as defaults, but
-**`NEXT_PUBLIC_LEAD_WEBHOOK_TOKEN` has no default and must be set**, or the contact and
-waitlist forms will show an error.
+**`LEAD_WEBHOOK_TOKEN` has no default and must be set**, or the contact and waitlist forms will
+show an error. It is server-only (no `NEXT_PUBLIC_`): the forms post to `/api/lead` on this site,
+which checks the lead and forwards it to Kyra, so the token never reaches the browser.
 
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_APP_URL` | The CRM app. The Log in / Start free buttons go to `/login` and `/register` there |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL, `https://www.kyraitsolutions.com` (the address Vercel redirects to). Used by the sitemap, OG tags and structured data |
-| `NEXT_PUBLIC_LEAD_WEBHOOK_URL` / `_TOKEN` | Where the contact and waitlist forms send leads (Kyra lead webhook) |
+| `LEAD_WEBHOOK_URL` / `LEAD_WEBHOOK_TOKEN` | Server only. Where `/api/lead` forwards checked contact and waitlist leads (Kyra lead webhook) |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile bot check on the forms (set both, or neither) |
 | `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID` | Google Analytics and Microsoft Clarity |
 | `NEXT_PUBLIC_API_URL` | The Kyra API (default `https://api.v1.kyraitsolutions.com`), for careers jobs and applications |
 
 Never commit `.env` or `.env.local`.
+
+## Bots and fake leads
+
+- **Crawlers** (`src/proxy.ts` + `src/app/robots.ts`, kept in step): only crawlers that bring
+  visitors or ad revenue may read the site. That is Google (search, ads, Merchant), Bing, DuckDuckGo,
+  ChatGPT search (`OAI-SearchBot`, `ChatGPT-User`), Perplexity, and Meta / LinkedIn link previews.
+  AI training crawlers (GPTBot, ClaudeBot, CCBot, Bytespider, meta-externalagent and others), SEO
+  scrapers, headless browsers and scripts get 403.
+- **Forms** (`src/app/api/lead/route.ts` + `src/lib/lead-guard.ts`): the contact and waitlist forms
+  post to `/api/lead`, never straight to the CRM. It refuses other sites (403), drops bots without
+  telling them (hidden honeypot field, sent in under 2.5 s, link spam), limits each visitor to 5
+  leads per 10 minutes (429), and checks Cloudflare Turnstile when its keys are set. Only then does
+  it forward the lead, with the visitor's IP and browser, to the Kyra lead webhook.
+- The careers form still posts to the Kyra API, which has its own honeypot and hourly limit.
 
 ## Deploying
 

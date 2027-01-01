@@ -2,15 +2,15 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Send } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { SelectField } from "@/components/ui/select-field";
+import { Turnstile } from "@/components/ui/turnstile";
 import { PhoneCountrySelect } from "@/components/ui/phone-country-select";
 import { dialFor } from "@/data/countries";
 import { contact, services } from "@/data/site";
-import { env } from "@/lib/env";
 import { leadSource } from "@/lib/lead-tracking";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -37,7 +37,10 @@ function sentRecently(key: string) {
   }
 }
 
-/** Sends the enquiry to Kyra's own CRM through its lead webhook, then opens the thank-you page. */
+/**
+ * Sends the enquiry to this site's /api/lead, which checks it (bots, speed, Turnstile, limits) and
+ * forwards it to Kyra's own CRM; then opens the thank-you page.
+ */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   // A ref, not state: it blocks a second submit in the same tick, before React re-renders.
@@ -45,6 +48,14 @@ export function ContactForm() {
   const [country, setCountry] = useState("IN");
   const [service, setService] = useState("");
   const [serviceError, setServiceError] = useState(false);
+  const [errorText, setErrorText] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  // When the form appeared: bots send in under a second, people take longer.
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -68,26 +79,27 @@ export function ContactForm() {
     sending.current = true;
     setStatus("sending");
     try {
-      const res = await fetch(env.leadWebhookUrl, {
+      const res = await fetch("/api/lead", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.leadWebhookToken}` },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          kind: "contact",
           name: form.get("name"),
           email: form.get("email"),
           phone,
-          message: String(form.get("message") ?? "").trim() || "Interested in your service",
-          // Same shape the live site sends; the webhook expects these keys.
-          mobile: "",
-          description: "",
-          company: "",
-          title: "",
-          website: "",
-          customFields: { service },
+          message: String(form.get("message") ?? "").trim(),
+          service,
+          company_website: String(form.get("company_website") ?? ""),
+          startedAt: startedAt.current,
+          turnstileToken,
           // The page and referrer, for the lead's "Where they came from" card (Kyra adds city and device).
           ...leadSource(),
         }),
       });
-      if (!res.ok) throw new Error(`Webhook replied ${res.status}`);
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { message?: string };
+        throw new Error(data.message || "");
+      }
       try {
         localStorage.setItem(SENT_KEY, JSON.stringify({ key, at: Date.now() }));
       } catch {
@@ -98,8 +110,10 @@ export function ContactForm() {
       // A full page load (not client routing): the thank-you page has no chatbot, and analytics
       // records a clean page view for the conversion.
       window.location.assign(THANK_YOU);
-    } catch {
+    } catch (error) {
       sending.current = false;
+      setErrorText(error instanceof Error ? error.message : "");
+      setTurnstileReset((n) => n + 1);
       setStatus("error");
     }
   }
@@ -159,13 +173,14 @@ export function ContactForm() {
               <label htmlFor="cf-company-website">Leave this empty</label>
               <input id="cf-company-website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
+            <Turnstile onToken={setTurnstileToken} resetKey={turnstileReset} className="sm:col-span-2" />
             <div className="sm:col-span-2">
               <Button type="submit" disabled={status === "sending"} size="lg" className="w-full" loading={status === "sending"} loadingText="Sending…">
                 <Send aria-hidden /> Send message
               </Button>
               {status === "error" && (
                 <p role="alert" className="mt-3 text-center text-sm text-ky-danger">
-                  Couldn&apos;t send right now. Please email{" "}
+                  {errorText ? `${errorText} ` : "Couldn't send right now. "}Or email{" "}
                   <a className="underline" href={`mailto:${contact.email}`}>{contact.email}</a> or call {contact.phone}.
                 </p>
               )}
