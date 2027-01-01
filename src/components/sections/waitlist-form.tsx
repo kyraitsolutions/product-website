@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
 import { env } from "@/lib/env";
-import { leadTracking } from "@/lib/lead-tracking";
+import { leadSource } from "@/lib/lead-tracking";
 import { cn } from "@/lib/utils";
 
 /** Email-only signup that lands in Kyra's CRM as a lead tagged with `interest`. */
@@ -21,7 +21,7 @@ export function WaitlistForm({ interest, placeholder = "Your work email", button
       const res = await fetch(env.leadWebhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.leadWebhookToken}` },
-        body: JSON.stringify({ name: email.split("@")[0], email, phone: "", message: `Waitlist: ${interest}`, mobile: "", description: "", company: "", title: "", website: "", customFields: { service: interest }, tracking: leadTracking() }),
+        body: JSON.stringify({ name: email.split("@")[0], email, phone: "", message: `Waitlist: ${interest}`, mobile: "", description: "", company: "", title: "", website: "", customFields: { service: interest }, ...leadSource() }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
