@@ -7,17 +7,15 @@ import { CtaBanner } from "@/components/sections/cta-banner";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section, SectionHeading } from "@/components/sections/section-heading";
 import { JsonLd } from "@/components/seo/json-ld";
-import { freeTools, productGroups, type NavItem } from "@/data/site";
+import { freeToolsGroup, productGroups, type NavItem } from "@/data/site";
 import { env } from "@/lib/env";
 import { breadcrumbLd, pageMetadata } from "@/lib/seo";
+import { ProductsHeroArt, RingsBackdrop } from "./_components/products-hero-art";
 import { productsData as d } from "./data";
 
 export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/product" });
 
-const groups = [
-  ...productGroups.map((g) => ({ id: slugify(g.label), label: g.label, description: d.groupDescriptions[g.label], items: g.items })),
-  { id: "free-tools", label: d.freeTools.title, description: d.freeTools.description, items: freeTools },
-];
+const groups = [...productGroups, freeToolsGroup].map((g) => ({ id: slugify(g.label), label: g.label, description: g.description, items: g.items }));
 
 function slugify(text: string) {
   return text.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -41,7 +39,7 @@ export default function ProductsPage() {
   return (
     <>
       <JsonLd data={ld} />
-      <PageHero {...d.hero} className="pb-8 sm:pb-10">
+      <PageHero {...d.hero} className="pb-8 sm:pb-10" backdrop={<RingsBackdrop />} aside={<ProductsHeroArt audiences={d.audiences} />}>
         {/* Jump links to each group: plain anchors, so they work without JavaScript. */}
         <nav aria-label="Product groups" className="flex flex-wrap gap-2">
           {groups.map((g) => (

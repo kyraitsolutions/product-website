@@ -162,6 +162,10 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+/* All products hero: channels circle the Kyra hub; lead lines flow towards it. */
+@keyframes ky-orbit { to { transform: rotate(360deg); } }
+@keyframes ky-orbit-reverse { to { transform: rotate(-360deg); } }
+@keyframes ky-flow { to { stroke-dashoffset: -28; } }
 @keyframes ky-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
