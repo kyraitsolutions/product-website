@@ -7,7 +7,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { pageMetadata } from "@/lib/seo";
 import { contactData as d } from "./data";
 
-export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/contact" });
+export const metadata: Metadata = pageMetadata({ title: d.seo.title, description: d.seo.description, path: "/contact-us" });
 
 export default function ContactPage() {
   return (

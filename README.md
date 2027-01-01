@@ -20,10 +20,12 @@ prices, FAQs, links or images, edit only that file. You don't need to touch layo
 | Page | Edit |
 | --- | --- |
 | Home `/` | `src/app/(home)/data.ts` |
-| Products `/product/*` | `src/app/product/<product>/data.ts` |
+| All products `/product` | page text: `src/app/(site)/product/data.ts`; cards: `productGroups` in `src/data/site.ts` |
+| Products `/product/<slug>` | `src/app/(site)/product/_content/<slug>.ts` |
 | WhatsApp link & QR tool | `src/app/product/whatsapp-link-qr/data.ts` |
 | Pricing `/pricing` | plans: `src/data/pricing.ts`; page text and FAQ: `src/app/pricing/data.ts` |
-| About, Contact, Team, Careers, AI Sales Agent | `src/app/<page>/data.ts` |
+| Contact `/contact-us` | `src/app/(site)/contact-us/data.ts` (the old `/contact` redirects here) |
+| About, Team, Careers, AI Sales Agent | `src/app/<page>/data.ts` |
 | Job openings | The Kyra dashboard, Company › Careers (see below). Without it: `src/app/(site)/careers/data.ts` |
 | Privacy, Terms, Cookies, Trust & Security | `src/app/<page>/data.ts` |
 | Menu, footer, contact details, social links, product list | `src/data/site.ts` |
@@ -57,9 +59,18 @@ While Careers isn't live for the workspace (backend not deployed yet, or switche
 API answers 404 and the site falls back to the jobs in `src/app/(site)/careers/data.ts` with "apply by
 email", so the page is never empty. Once it is live, `jobs` in `data.ts` can be deleted.
 
-**Adding a product:** copy one folder in `src/app/product/` (for example `lead-centre`),
-rename it, edit its `data.ts`, and add it to `productGroups` in `src/data/site.ts`. The menu,
-footer, related-products strip and sitemap then pick it up.
+**Product pages:** every `/product/<slug>` page is built by one dynamic route,
+`src/app/(site)/product/[slug]/page.tsx`, from that product's file in `src/app/(site)/product/_content/`.
+Unknown slugs return 404. The WhatsApp Link & QR tool keeps its own folder because it has a generator.
+
+**Adding a product:** copy one file in `src/app/(site)/product/_content/` (for example `lead-centre.ts`),
+rename it to the new slug, edit it, add it to `products` in `_content/index.ts`, and add it to
+`productGroups` in `src/data/site.ts`. The menu, footer, All products page, related-products strip
+and sitemap then pick it up.
+
+**Hiding a product:** add its slug to `hiddenProducts` in `_content/index.ts` and take it out of
+`productGroups`. Its page returns 404 and leaves the sitemap; its content file stays. Careers & Hiring
+(`/product/careers-hiring`) is hidden this way for now.
 
 ## Folder layout
 

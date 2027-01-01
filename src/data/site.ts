@@ -7,7 +7,6 @@ import {
   BookOpen,
   Bot,
   Brain,
-  Briefcase,
   FileText,
   Inbox,
   LayoutGrid,
@@ -69,7 +68,8 @@ export type NavItem = {
 
 export type NavGroup = { label: string; items: NavItem[] };
 
-/** Every product page. The header's Product menu and the footer are built from this list. */
+/** Every product page. The header's Product menu, the footer and the All products page are built from this list.
+ *  Each /product/<slug> page's own text is in src/app/(site)/product/_content/<slug>.ts. */
 export const productGroups: NavGroup[] = [
   {
     label: "Conversations",
@@ -90,11 +90,14 @@ export const productGroups: NavGroup[] = [
       { title: "Email Marketing", description: "Campaigns, automations & deliverability", href: "/product/email-marketing", icon: Mail },
       { title: "WhatsApp Forms", description: "Collect details inside a WhatsApp chat", href: "/product/whatsapp-forms", icon: FileText },
       { title: "Meta Ads", description: "Create Facebook & Instagram ads, track spend", href: "/product/meta-ads", icon: Target, badge: "New" },
-      { title: "Careers & Hiring", description: "Jobs on your site, applications, LinkedIn", href: "/product/careers-hiring", icon: Briefcase, badge: "New" },
+      // Careers & Hiring (/product/careers-hiring) is hidden for now; see hiddenProducts in src/app/(site)/product/_content/index.ts.
       { title: "AI Sales Agent", description: "Answers calls and qualifies leads", href: "/ai-sales-agent", icon: Mic, badge: "Soon" },
     ],
   },
 ];
+
+/** The All products page, linked from the Product menu, mobile menu and footer. */
+export const allProductsLink = { title: "All products", href: "/product" };
 
 export const freeTools: NavItem[] = [
   { title: "WhatsApp Link & QR", description: "Free wa.me link and QR code generator", href: "/product/whatsapp-link-qr", icon: Link2, badge: "Free" },
@@ -111,7 +114,7 @@ export const companyLinks = [
   // Team page is hidden for now (the route 404s); add this link back with it.
   // { title: "Team", href: "/team" },
   { title: "Careers", href: "/careers" },
-  { title: "Contact", href: "/contact" },
+  { title: "Contact", href: "/contact-us" },
 ];
 
 export const legalLinks = [
@@ -124,7 +127,7 @@ export const legalLinks = [
 ];
 
 export const footerColumns = [
-  { title: "Products", links: [...productGroups.flatMap((g) => g.items), ...freeTools].map(({ title, href }) => ({ title, href })) },
+  { title: "Products", links: [allProductsLink, ...[...productGroups.flatMap((g) => g.items), ...freeTools].map(({ title, href }) => ({ title, href }))] },
   { title: "Company", links: [...companyLinks, { title: "Pricing", href: "/pricing" }] },
   { title: "Trust & Legal", links: legalLinks },
 ];

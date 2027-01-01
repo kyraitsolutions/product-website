@@ -39,7 +39,7 @@ export function Hero() {
                 </a>
               </Button>
               <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
-                <Link href="/contact">
+                <Link href="/contact-us">
                   <CalendarCheck aria-hidden /> {hero.secondaryCta}
                 </Link>
               </Button>

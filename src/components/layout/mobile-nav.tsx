@@ -1,14 +1,14 @@
 "use client";
 
 import { Accordion, Dialog } from "radix-ui";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, LayoutGrid, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
-import { companyLinks, freeTools, productGroups, resourceItems, type NavItem } from "@/data/site";
+import { allProductsLink, companyLinks, freeTools, productGroups, resourceItems, type NavItem } from "@/data/site";
 import { appLinks } from "@/lib/env";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
@@ -57,6 +57,16 @@ export function MobileNav() {
           </div>
 
           <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3" aria-label="Main">
+            <Link
+              href={allProductsLink.href}
+              className={cn(
+                "mb-1 flex h-12 items-center justify-between rounded-lg px-2 text-[15px] font-semibold text-ky-text transition-colors hover:bg-ky-bg-surface-sunken",
+                pathname === allProductsLink.href && "text-ky-primary-text",
+              )}
+            >
+              <span className="inline-flex items-center gap-2"><LayoutGrid className="size-4 text-ky-primary-text" aria-hidden /> {allProductsLink.title}</span>
+              <ArrowRight className="size-4 text-ky-text-secondary" aria-hidden />
+            </Link>
             <Accordion.Root type="multiple" defaultValue={["Conversations"]}>
               {sections.map((section) => (
                 <Accordion.Item key={section.id} value={section.id} className="border-b border-ky-border last:border-0">

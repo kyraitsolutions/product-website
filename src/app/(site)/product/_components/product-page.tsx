@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 import type { ProductData } from "./types";
 import { Backdrop } from "@/components/sections/backdrop";
 
-/** One layout for every product page; each page passes its own data.ts. */
+/** One layout for every product page: /product/[slug] passes that product's _content/<slug>.ts. */
 export function ProductPage({ data, href }: { data: ProductData; href: string }) {
   const { hero, benefits, steps, capabilities, faq, cta } = data;
   const all = productGroups.flatMap((g) => g.items);
@@ -27,6 +27,7 @@ export function ProductPage({ data, href }: { data: ProductData; href: string })
   const ld: object[] = [
     breadcrumbLd(env.siteUrl, [
       { name: "Home", path: "/" },
+      { name: "Products", path: "/product" },
       { name, path: href },
     ]),
   ];
@@ -67,7 +68,7 @@ export function ProductPage({ data, href }: { data: ProductData; href: string })
                 </a>
               </Button>
               <Button asChild size="lg" variant="secondary">
-                <Link href="/contact"><CalendarCheck aria-hidden /> {hero.secondaryCta ?? "Book a demo"}</Link>
+                <Link href="/contact-us"><CalendarCheck aria-hidden /> {hero.secondaryCta ?? "Book a demo"}</Link>
               </Button>
             </Reveal>
           </div>

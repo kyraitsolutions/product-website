@@ -1,14 +1,14 @@
 "use client";
 
 import { NavigationMenu } from "radix-ui";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
-import { companyLinks, freeTools, productGroups, resourceItems, type NavItem } from "@/data/site";
+import { allProductsLink, companyLinks, freeTools, productGroups, resourceItems, type NavItem } from "@/data/site";
 import { appLinks } from "@/lib/env";
 import { cn } from "@/lib/utils";
 import { MobileNav } from "./mobile-nav";
@@ -76,6 +76,17 @@ export function SiteHeader() {
                     </div>
                   ))}
                   <FeaturedTool />
+                </div>
+                <div className="mt-2 border-t border-ky-border pt-2">
+                  <NavigationMenu.Link asChild>
+                    <Link
+                      href={allProductsLink.href}
+                      className="group flex h-10 items-center justify-between rounded-lg px-3 text-sm font-semibold text-ky-primary-text outline-none transition-colors hover:bg-ky-bg-surface-sunken focus-visible:bg-ky-bg-surface-sunken"
+                    >
+                      <span className="inline-flex items-center gap-2"><LayoutGrid className="size-4" aria-hidden /> View {allProductsLink.title.toLowerCase()}</span>
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                    </Link>
+                  </NavigationMenu.Link>
                 </div>
               </NavigationMenu.Content>
             </NavigationMenu.Item>
