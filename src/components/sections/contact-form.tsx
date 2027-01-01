@@ -11,6 +11,7 @@ import { PhoneCountrySelect } from "@/components/ui/phone-country-select";
 import { dialFor } from "@/data/countries";
 import { contact, services } from "@/data/site";
 import { env } from "@/lib/env";
+import { leadTracking } from "@/lib/lead-tracking";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -82,6 +83,8 @@ export function ContactForm() {
           title: "",
           website: "",
           customFields: { service },
+          // Page, campaign and first visit, for the lead's "Where they came from" card.
+          tracking: leadTracking(),
         }),
       });
       if (!res.ok) throw new Error(`Webhook replied ${res.status}`);
