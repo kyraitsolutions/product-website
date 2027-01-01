@@ -12,6 +12,16 @@ export function leadSource() {
   return {
     source_url: window.location.href,
     // Client-side navigation keeps the referrer of the first page load: where the visitor came from.
-    referrer: document.referrer,
+    referrer: externalReferrer(),
   };
+}
+
+/** The referrer only when it's another site: a click between this site's own pages isn't a source. */
+function externalReferrer() {
+  try {
+    const ref = document.referrer;
+    return ref && new URL(ref).host !== window.location.host ? ref : "";
+  } catch {
+    return "";
+  }
 }
